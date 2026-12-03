@@ -15,16 +15,18 @@ interface Props {
 }
 
 const { photo, plate = false, priority = false, class: className } = Astro.props;
-const { src, alt } = photos[photo];
+const { src, alt, shape } = photos[photo];
+const landscape = shape === "landscape";
 ---
 
-<div class:list={["photo", className]}>
+<div class:list={["photo", { "photo--landscape": landscape }, className]}>
   <Frame as="figure" size="md" innerClass="photo__mat">
     <Image
       src={src}
       alt={alt}
-      widths={[320, 480, 640]}
-      sizes="(max-width: 700px) 80vw, 320px"
+      width={landscape ? 960 : 640}
+      widths={landscape ? [480, 720, 960] : [320, 480, 640]}
+      sizes={landscape ? "(max-width: 700px) 90vw, 480px" : "(max-width: 700px) 80vw, 320px"}
       format="webp"
       quality={80}
       loading={priority ? "eager" : "lazy"}
@@ -58,6 +60,18 @@ const { src, alt } = photos[photo];
   .photo :global(.photo__mat) {
     aspect-ratio: 4 / 5;
     padding: 6px;
+  }
+
+  .photo--landscape {
+    max-width: 520px;
+  }
+
+  .photo--landscape :global(.photo__mat) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo.photo--landscape :global(.photo__img) {
+    object-position: center;
   }
 
   .photo :global(.photo__img) {

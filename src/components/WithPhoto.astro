@@ -3,20 +3,22 @@ import PhotoPlaceholder from "./PhotoPlaceholder.astro";
 import Photo from "./Photo.astro";
 import type { PhotoKey } from "@/lib/photos";
 
-// A page introduction beside a framed photo. With `photo`, a real photo;
-// without it, a placeholder labeled `label`.
+// Text beside a framed photo. With `photo`, a real photo; without it, a
+// placeholder labeled `label`. `priority` (default true, for page tops) loads
+// the photo first; pass false when it sits further down the page.
 interface Props {
   photo?: PhotoKey;
   label?: string;
+  priority?: boolean;
 }
-const { photo, label = "Example photo" } = Astro.props;
+const { photo, label = "Example photo", priority = true } = Astro.props;
 ---
 
 <div class="intro">
   <div class="intro__text prose">
     <slot />
   </div>
-  {photo ? <Photo photo={photo} class="intro__photo" priority /> : <PhotoPlaceholder class="intro__photo" label={label} />}
+  {photo ? <Photo photo={photo} class="intro__photo" priority={priority} /> : <PhotoPlaceholder class="intro__photo" label={label} />}
 </div>
 
 <style>
