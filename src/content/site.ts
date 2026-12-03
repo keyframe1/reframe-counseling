@@ -46,7 +46,7 @@ export const site = {
   crisis: {
     short: "In crisis? Call or text 988, any time.",
     full:
-      "Re-Frame Counseling is not a crisis service, and email and contact forms are not monitored around the clock. If you're in crisis or thinking about harming yourself, call 911, call or text 988 to reach the Suicide and Crisis Lifeline, call CopeLine at 211, or go to your nearest emergency room.",
+      "Re-Frame Counseling is not a crisis service, and email and messages are not monitored around the clock. If you're in crisis or thinking about harming yourself, call 911, call or text 988 to reach the Suicide and Crisis Lifeline, call CopeLine at 211, or go to your nearest emergency room.",
   },
   insurance: [
     "Aetna",

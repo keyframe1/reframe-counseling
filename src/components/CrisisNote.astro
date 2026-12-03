@@ -1,6 +1,7 @@
 ---
+import CrisisText from "./CrisisText.astro";
 // The crisis line. With slot content (the Contact page) it shows that copy in a
-// panel. Without it (the footer) it shows the footer's crisis line from copy.md.
+// panel. Without it (the footer) it shows site.crisis.full.
 interface Props {
   variant?: "panel" | "footer";
 }
@@ -10,10 +11,7 @@ const { variant = "panel" } = Astro.props;
 {
   variant === "footer" ? (
     <p class="crisis crisis--footer">
-      <strong>In crisis?</strong> Re-Frame Counseling is not a crisis service, and email and messages are
-      not monitored around the clock. Call <a href="tel:911">911</a>, call or text{" "}
-      <a href="tel:988">988</a> for the Suicide and Crisis Lifeline, call CopeLine at{" "}
-      <a href="tel:211">211</a>, or go to your nearest emergency room.
+      <strong>In crisis?</strong> <CrisisText />
     </p>
   ) : (
     <section class="crisis crisis--panel prose">

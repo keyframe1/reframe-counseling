@@ -1,0 +1,14 @@
+---
+import { site } from "@/content/site";
+
+// site.crisis.full, with 911, 988 and 211 as tappable phone links.
+// `block` wraps it in a paragraph (for MDX, where it sits on its own line).
+interface Props {
+  block?: boolean;
+}
+const { block = false } = Astro.props;
+const parts: string[] = site.crisis.full.split(/\b(911|988|211)\b/);
+const Tag = block ? "p" : Fragment;
+---
+
+<Tag>{parts.map((part, i) => (i % 2 === 1 ? <a href={`tel:${part}`}>{part}</a> : part))}</Tag>

@@ -17,3 +17,6 @@ npm-debug.log*
 # OS and editor
 .DS_Store
 .idea/
+
+# local Claude Code config
+.claude/

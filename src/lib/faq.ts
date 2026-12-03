@@ -5,6 +5,7 @@ export type FaqItem = { q: string; a: string };
 // Facts that MDX components render, so the schema text matches the page.
 const componentText: Record<string, string> = {
   LicensingBoard: site.licensingBoard,
+  CrisisText: site.crisis.full,
   Phone: site.phone.display,
   Email: site.email,
   Address: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
@@ -12,7 +13,7 @@ const componentText: Record<string, string> = {
 
 function toPlainText(mdx: string): string {
   return mdx
-    .replace(/<(\w+)\s*\/>/g, (_m, name: string) => componentText[name] ?? "")
+    .replace(/<(\w+)(?:\s[^>]*?)?\s*\/>/g, (_m, name: string) => componentText[name] ?? "")
     .replace(/<\/?[A-Za-z][^>]*>/g, "")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
