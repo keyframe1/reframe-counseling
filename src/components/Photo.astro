@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import Frame from "./Frame.astro";
+import { photos, type PhotoKey } from "@/lib/photos";
+
+// One of Melissa's real photos in a small frame.
+interface Props {
+  photo: PhotoKey;
+  class?: string;
+}
+
+const { photo, class: className } = Astro.props;
+const { src, alt } = photos[photo];
+---
+
+<Frame as="figure" size="md" class:list={["photo", className]} innerClass="photo__mat">
+  <Image
+    src={src}
+    alt={alt}
+    widths={[320, 480, 640]}
+    sizes="(max-width: 700px) 80vw, 300px"
+    format="webp"
+    quality={80}
+    loading="eager"
+    class="photo__img"
+  />
+</Frame>
+
+<style>
+  .photo {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .photo :global(.photo__mat) {
+    aspect-ratio: 4 / 5;
+    padding: 6px;
+  }
+
+  .photo :global(.photo__img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+</style>

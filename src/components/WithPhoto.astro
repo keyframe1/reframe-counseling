@@ -1,18 +1,22 @@
 ---
 import PhotoPlaceholder from "./PhotoPlaceholder.astro";
+import Photo from "./Photo.astro";
+import type { PhotoKey } from "@/lib/photos";
 
-// A page introduction beside a framed photo.
+// A page introduction beside a framed photo. With `photo`, a real photo;
+// without it, a placeholder labeled `label`.
 interface Props {
+  photo?: PhotoKey;
   label?: string;
 }
-const { label = "Example photo" } = Astro.props;
+const { photo, label = "Example photo" } = Astro.props;
 ---
 
 <div class="intro">
   <div class="intro__text prose">
     <slot />
   </div>
-  <PhotoPlaceholder class="intro__photo" label={label} />
+  {photo ? <Photo photo={photo} class="intro__photo" /> : <PhotoPlaceholder class="intro__photo" label={label} />}
 </div>
 
 <style>
