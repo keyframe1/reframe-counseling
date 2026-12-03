@@ -1,0 +1,66 @@
+---
+import Frame from "./Frame.astro";
+import PhotoPlaceholder from "./PhotoPlaceholder.astro";
+// The home hero sits inside one large frame. It is the site's only motion:
+// a short fade and lift on load, skipped under prefers-reduced-motion.
+---
+
+<Frame size="lg" class="hero" innerClass="hero__mat">
+  <div class="hero__text">
+    <slot />
+  </div>
+  <PhotoPlaceholder class="hero__photo" label="Example photo" />
+</Frame>
+
+<style>
+  .hero {
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-5);
+    animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero {
+      animation: none;
+    }
+  }
+
+  .hero :global(.hero__mat) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: clamp(2rem, 1rem + 3vw, 2.75rem);
+    align-items: center;
+    padding: clamp(1.5rem, 0.5rem + 4.5vw, 3.5rem);
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .hero__text :global(h1 + p) {
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    max-width: 40ch;
+  }
+
+  .hero__text :global(p) {
+    max-width: 52ch;
+  }
+
+  .hero :global(.hero__photo) {
+    justify-self: center;
+  }
+</style>

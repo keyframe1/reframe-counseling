@@ -1,0 +1,96 @@
+---
+// The Re-Frame Method as five small framed steps. Wraps the ordered list
+// from the page's MDX, so the step wording stays in the content file.
+// Step 3 (Re-Frame) gets the gilt finish.
+---
+
+<div class="method">
+  <slot />
+</div>
+
+<style>
+  .method :global(ol) {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    counter-reset: step;
+  }
+
+  @media (min-width: 560px) {
+    .method :global(ol) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .method :global(li:last-child) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - var(--space-4) / 2);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .method :global(ol) {
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--space-3);
+    }
+
+    .method :global(li:last-child) {
+      grid-column: auto;
+      width: auto;
+    }
+
+    .method :global(li) {
+      padding-inline: calc(var(--matpad-sm) + var(--space-1));
+    }
+  }
+
+  /* Each step is a small frame: moulding (border), slate mat (background),
+     cream inner mat with a bevel line (the ::after layer behind the text). */
+  .method :global(li) {
+    counter-increment: step;
+    position: relative;
+    isolation: isolate;
+    border: var(--moulding-sm) solid;
+    border-color: var(--frame-walnut);
+    background: var(--mat);
+    box-shadow: var(--frame-shadow-sm);
+    padding: calc(var(--matpad-sm) + var(--space-3)) calc(var(--matpad-sm) + var(--space-2));
+    text-align: center;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+
+  .method :global(li:nth-child(3)) {
+    border-color: var(--frame-gilt);
+  }
+
+  .method :global(li)::after {
+    content: "";
+    position: absolute;
+    inset: var(--matpad-sm);
+    z-index: -1;
+    background: var(--mat-inner);
+    box-shadow: var(--bevel);
+  }
+
+  .method :global(li)::before {
+    content: counter(step);
+    display: block;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .method :global(li strong) {
+    display: block;
+    font-family: var(--hf);
+    font-weight: var(--hw);
+    font-size: 1.3rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    margin-bottom: var(--space-1);
+  }
+</style>

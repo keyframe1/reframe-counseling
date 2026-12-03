@@ -1,0 +1,22 @@
+# Decisions
+
+Each decision with its reason. Newest at the bottom.
+
+## 2026-12-03
+
+- **Astro over Next.js.** Static marketing site, no app features, fastest pages, and a clean path to Keystatic editing.
+- **Fully static output, no database, no auth, no server endpoints.** Nothing on the site needs them, and less running code means less to secure.
+- **Copy in an MDX content collection, shared facts in `site.ts`.** The copy doc stays the source of truth and each page maps to one file Keystatic can edit later. Phone, email, address, hours, insurance, booking link and page titles are typed once in `site.ts` and rendered by small components (`<Phone />`, `<Email />`, `<Address />`, `<HoursList />`, `<InsuranceList />`, `<LicensingBoard />`, `<BookButton />`).
+- **MDX files don't import components.** They're passed in by the page route, so the files stay plain enough for Keystatic.
+- **No health information collected.** No contact form, intake forms or symptom questions. Booking and intake happen in Headway.
+- **No tracking pixels, tag managers, Google Analytics or Clarity. Vercel Web Analytics only.** Tracking code on a therapy site can count as sharing health information.
+- **No embedded third-party widgets.** Link out to Headway instead, which also keeps the Content-Security-Policy strict.
+- **Strict Content-Security-Policy with no inline scripts or styles.** Astro is set to never inline CSS or JS (`build.inlineStylesheets: "never"`, `assetsInlineLimit: 0`), so the policy needs no `'unsafe-inline'`.
+- **Clean URLs.** Astro builds `about.html` and so on, and Vercel's `cleanUrls` serves them at `/about`. Canonical URLs and the sitemap use the same form.
+- **Crisis line (988) in the footer of every page; Good Faith Estimate on Fees & Insurance and summarized in the footer.** Required for a therapy practice and easy to find from anywhere.
+- **Real photos only, no testimonials.** Until Melissa's photos arrive, framed placeholders labeled "Example photo". Never AI-generated people, offices or testimonials.
+- **Not indexable during preview.** Every page gets `noindex, nofollow` and `robots.txt` disallows everything until `PUBLIC_SITE_INDEXABLE` is `"true"` on launch day.
+- **Frame Shop design for the preview, kept swappable.** Melissa hasn't picked a direction. All colors, fonts and frame finishes are tokens in `src/styles/tokens.css`.
+- **Self-hosted fonts through Fontsource.** No Google Fonts requests at runtime, so no visitor data goes to Google.
+- **One motion moment.** The home hero frame settles in on load and nothing else animates. Skipped under `prefers-reduced-motion`.
+- **Mobile menu is the only client-side script.** Without JavaScript the menu stays open as a plain list, so navigation always works.

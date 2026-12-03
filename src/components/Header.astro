@@ -1,0 +1,267 @@
+---
+import { site, pages } from "@/content/site";
+import BookButton from "./BookButton.astro";
+import LogoMark from "./LogoMark.astro";
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const links = pages.filter((p) => p.placement === "header" && p.launch);
+---
+
+<header class="header" data-header>
+  <div class="wrap header__bar">
+    <a class="logo" href="/">
+      <LogoMark />
+      <span class="logo__text">
+        <span class="logo__name">{site.name}</span>
+        <span class="logo__loc">{site.address.city}, {site.address.region}</span>
+      </span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      Menu
+    </button>
+    <div class="header__book">
+      <BookButton size="sm" />
+    </div>
+  </div>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <div class="wrap">
+      <ul class="nav__list">
+        {
+          links.map((p) => (
+            <li>
+              <a href={p.slug} aria-current={current === p.slug ? "page" : undefined}>
+                {p.nav}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav__book">
+        <BookButton />
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Mobile menu: the only client-side script on the site.
+  // Without JS the nav simply stays open as a list.
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+  const nav = document.getElementById("site-nav");
+
+  if (header && button && nav) {
+    header.dataset.js = "";
+    button.hidden = false;
+
+    const setOpen = (open: boolean): void => {
+      button.setAttribute("aria-expanded", String(open));
+      header.toggleAttribute("data-open", open);
+    };
+
+    button.addEventListener("click", () => {
+      setOpen(button.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.hasAttribute("data-open")) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    window.matchMedia("(min-width: 900px)").addEventListener("change", (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .header {
+    padding-top: var(--space-4);
+  }
+
+  .header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .logo:hover {
+    color: var(--ink);
+  }
+
+  .logo__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo__name {
+    font-family: var(--hf);
+    font-weight: var(--hw);
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+    line-height: 1.1;
+  }
+
+  .logo__loc {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .nav__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .nav__list a {
+    display: inline-block;
+    padding: var(--space-1) 0;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 1rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav__list a:hover {
+    border-bottom-color: var(--line);
+  }
+
+  .nav__list a[aria-current="page"] {
+    border-bottom-color: var(--walnut);
+    font-weight: 600;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  /* Wide screens: name and booking button on top, links in a row below. */
+  @media (min-width: 900px) {
+    .nav {
+      margin-top: var(--space-3);
+    }
+
+    .nav .wrap {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: var(--space-1);
+    }
+
+    .nav__list {
+      justify-content: space-between;
+    }
+
+    .nav__book {
+      display: none;
+    }
+  }
+
+  /* Narrow screens */
+  @media (max-width: 899.98px) {
+    .header__book {
+      display: none;
+    }
+
+    .nav {
+      margin-top: var(--space-3);
+    }
+
+    .nav .wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding-block: var(--space-3) var(--space-4);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav__list {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav__list a {
+      padding: var(--space-2) 0;
+      font-size: 1.0625rem;
+    }
+
+    /* With JS: collapse behind the Menu button */
+    .header[data-js] .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      font: 600 1rem/1 var(--bf);
+      color: var(--ink);
+      background: transparent;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--r);
+      cursor: pointer;
+    }
+
+    .header[data-js] .menu-toggle:hover {
+      background: var(--paper);
+    }
+
+    .header[data-js]:not([data-open]) .nav {
+      display: none;
+    }
+  }
+
+  .menu-toggle__bars,
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    position: relative;
+  }
+
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-toggle__bars::before {
+    top: -6px;
+  }
+
+  .menu-toggle__bars::after {
+    top: 6px;
+  }
+
+  .header[data-open] .menu-toggle__bars {
+    background: transparent;
+  }
+
+  .header[data-open] .menu-toggle__bars::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .header[data-open] .menu-toggle__bars::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+</style>

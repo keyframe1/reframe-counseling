@@ -1,0 +1,18 @@
+---
+import Frame from "./Frame.astro";
+// A framed call to action, set off from the page.
+---
+
+<Frame as="aside" size="md" finish="white" class="callout" innerClass="callout__mat prose">
+  <slot />
+</Frame>
+
+<style>
+  .callout {
+    margin-block: var(--space-5) var(--space-3);
+  }
+
+  .callout :global(.callout__mat) {
+    padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  }
+</style>

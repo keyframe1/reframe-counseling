@@ -1,0 +1,22 @@
+---
+// Marks copy that is still to come. Shown only in development, never in a build.
+const show = import.meta.env.DEV;
+---
+
+{
+  show && (
+    <aside class="placeholder">
+      <strong>Placeholder (dev only):</strong> <slot />
+    </aside>
+  )
+}
+
+<style>
+  .placeholder {
+    max-width: var(--measure);
+    padding: var(--space-3) var(--space-4);
+    border: 2px dashed var(--notice-line);
+    background: var(--notice-bg);
+    font-size: var(--fs-small);
+  }
+</style>

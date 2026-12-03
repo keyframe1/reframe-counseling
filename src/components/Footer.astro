@@ -1,0 +1,123 @@
+---
+import { site, pages } from "@/content/site";
+import CrisisNote from "./CrisisNote.astro";
+
+const a = site.address;
+const t = site.therapist;
+const footerLinks = pages.filter((p) => p.placement === "footer" && p.launch);
+const mEd = t.education.find((e) => e.startsWith("M.Ed."));
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <CrisisNote variant="footer" />
+
+    <div class="footer__cols">
+      <div class="footer__col">
+        <p class="footer__name">{site.name}</p>
+        <p>{`${a.street}, ${a.city}, ${a.region} ${a.postalCode}`}</p>
+        <p>
+          <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
+        </p>
+        <p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <p>
+          {t.name}, {t.credentials}, {t.license}. {t.emdr}.{mEd ? ` ${mEd}.` : ""}
+        </p>
+        <p>Licensing board: {site.licensingBoard}.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="More information">
+        <ul class="footer__links">
+          {
+            footerLinks.map((p) => (
+              <li>
+                <a href={p.slug}>{p.nav}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer__note">
+      My focus is on the individual, families, and others the individual client chooses to bring into
+      session. I work with clients individually, and on occasion I provide family counseling if deemed
+      appropriate. Sessions are 60 minutes, in person in Metairie and by telehealth across Louisiana.
+      Re-Frame Counseling serves clients within Louisiana only.
+    </p>
+
+    <p class="footer__note">
+      Good Faith Estimate: if you don't have insurance or aren't using it, you have the right to a Good
+      Faith Estimate of what your care will cost, and you can dispute a bill that is at least $400 more
+      than your estimate. See <a href="/fees-insurance#good-faith-estimate">Fees & Insurance</a> for the
+      full notice.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-7);
+    background: var(--ftbg);
+    color: var(--fton);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    border-top: var(--moulding-sm) solid;
+    border-top-color: var(--walnut);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-6);
+  }
+
+  .footer :global(a) {
+    color: var(--fton-link);
+  }
+
+  .footer :global(a:hover) {
+    color: var(--on);
+  }
+
+  .footer :global(:focus-visible) {
+    outline-color: var(--focus-on-dark);
+  }
+
+  .footer__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-5);
+  }
+
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .footer__name {
+    font-family: var(--hf);
+    font-weight: var(--hw);
+    font-size: 1.25rem;
+  }
+
+  .footer__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .footer__note {
+    max-width: 90ch;
+  }
+</style>

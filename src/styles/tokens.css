@@ -1,0 +1,82 @@
+/*
+  Design tokens. Frame Shop (d01 in docs/design-directions.json).
+  Swap a design direction by changing values here; components only read these.
+*/
+:root {
+  /* Color */
+  --bg: #dcdcd8;          /* wall gray page ground */
+  --ink: #2a2826;
+  --muted: #55595e;
+  --accent: #2a2826;      /* primary button */
+  --accent-hover: #44403c;
+  --on: #fafaf7;          /* text on accent */
+  --line: #aeaaa1;
+  --ph: #c3c8cc;
+  --ftbg: #4e3524;        /* footer walnut */
+  --fton: #fafaf7;
+  --fton-link: #f1e3cf;
+  --fton-line: rgba(250, 250, 247, 0.35);
+  --link: #3f5366;
+  --link-hover: #2a3846;
+  --paper: #fafaf7;       /* cream */
+  --walnut: #5a3e2b;
+  --band: #cfd3d6;        /* alternate section ground */
+  --focus: #1f4f7a;
+  --focus-on-dark: #f3d9a0;
+  --notice-bg: #f3ead7;
+  --notice-line: #a9874a;
+
+  /* Type */
+  --hf: "Brygada 1918", Georgia, serif;
+  --bf: "Commissioner", Arial, sans-serif;
+  --hw: 500;
+  --fs-body: 1.125rem;    /* 18px */
+  --fs-small: 0.9375rem;  /* 15px */
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+  --fs-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.25rem);
+  --fs-h3: clamp(1.3rem, 1.2rem + 0.5vw, 1.5rem);
+  --fs-lede: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --lh: 1.6;
+  --measure: 68ch;
+
+  /* Shape and space */
+  --r: 2px;
+  --wrap: 1120px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: clamp(3rem, 2rem + 4vw, 4.5rem);
+
+  /* Frame: moulding finishes (top, right, bottom, left for mitered light) */
+  --frame-walnut: #6b4a33 #50382a #43301f #5f422e;
+  --frame-gilt: #d1b06c #a9874a #8f7038 #bf9c5c;
+  --frame-white: #f7f5f0 #dedad2 #d0cbc1 #e9e5dd;
+  --mat: #8597a8;         /* slate mat */
+  --mat-inner: #fafaf7;   /* cream inner mat */
+  --bevel: inset 0 0 0 5px #ffffff, inset 0 0 0 6px #c8c5be;
+  --frame-shadow-lg: 0 14px 30px rgba(40, 30, 20, 0.22);
+  --frame-shadow-sm: 0 6px 14px rgba(40, 30, 20, 0.18);
+
+  /* Moulding widths (thinner on phones, see below) */
+  --moulding-lg: 18px;
+  --moulding-md: 12px;
+  --moulding-sm: 10px;
+  --matpad-lg: 36px;
+  --matpad-md: 20px;
+  --matpad-sm: 14px;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --moulding-lg: 10px;
+    --moulding-md: 8px;
+    --moulding-sm: 7px;
+    --matpad-lg: 12px;
+    --matpad-md: 10px;
+    --matpad-sm: 9px;
+  }
+}

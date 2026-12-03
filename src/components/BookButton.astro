@@ -1,0 +1,46 @@
+---
+import { site } from "@/content/site";
+
+interface Props {
+  size?: "md" | "sm";
+  class?: string;
+}
+
+const { size = "md", class: className } = Astro.props;
+---
+
+<a class:list={["btn", `btn--${size}`, className]} href={site.booking.url}>{site.booking.label}</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 48px;
+    padding: 0 22px;
+    font-family: var(--bf);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--r);
+    background: var(--accent);
+    color: var(--on);
+    box-shadow: 0 0 0 0 transparent;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--accent-hover);
+    color: var(--on);
+    box-shadow: 0 3px 0 0 var(--line);
+  }
+
+  .btn--sm {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 0.9375rem;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+// Picture-frame moulding around a slate mat around a cream inner mat.
+interface Props {
+  size?: "sm" | "md" | "lg";
+  finish?: "walnut" | "gilt" | "white";
+  as?: "div" | "figure" | "li" | "section" | "aside";
+  class?: string;
+  innerClass?: string;
+  // Lets a parent's scoped styles reach the frame (Astro passes data-astro-cid-*).
+  [key: `data-${string}`]: string | boolean | undefined;
+}
+
+const {
+  size = "md",
+  finish = "walnut",
+  as: Tag = "div",
+  class: className,
+  innerClass,
+  ...rest
+} = Astro.props;
+---
+
+<Tag class:list={["frame", `frame--${size}`, `frame--${finish}`, className]} {...rest}>
+  <div class:list={["frame__mat", innerClass]}>
+    <slot />
+  </div>
+</Tag>
+
+<style>
+  .frame {
+    --mw: var(--moulding-md);
+    --mp: var(--matpad-md);
+    border: var(--mw) solid;
+    border-color: var(--frame-walnut);
+    background: var(--mat);
+    padding: var(--mp);
+    box-shadow: var(--frame-shadow-sm);
+    margin: 0;
+  }
+
+  .frame--lg {
+    --mw: var(--moulding-lg);
+    --mp: var(--matpad-lg);
+    box-shadow: var(--frame-shadow-lg);
+  }
+
+  .frame--sm {
+    --mw: var(--moulding-sm);
+    --mp: var(--matpad-sm);
+  }
+
+  .frame--gilt {
+    border-color: var(--frame-gilt);
+  }
+
+  .frame--white {
+    border-color: var(--frame-white);
+  }
+
+  .frame__mat {
+    background: var(--mat-inner);
+    box-shadow: var(--bevel);
+    height: 100%;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+// A numbered sequence with large step numbers and a rule above each step.
+---
+
+<div class="flow">
+  <slot />
+</div>
+
+<style>
+  .flow :global(ol) {
+    list-style: none;
+    padding: 0;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: var(--space-4) var(--space-5);
+    counter-reset: flow;
+  }
+
+  .flow :global(li) {
+    counter-increment: flow;
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--line);
+  }
+
+  .flow :global(li)::before {
+    content: counter(flow);
+    display: block;
+    font-family: var(--hf);
+    font-weight: var(--hw);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--muted);
+    margin-bottom: var(--space-1);
+  }
+</style>

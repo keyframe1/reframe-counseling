@@ -1,0 +1,7 @@
+---
+import { site } from "@/content/site";
+---
+
+<ul>
+  {site.hours.map((h) => <li>{h.days}: {h.display}</li>)}
+</ul>

@@ -1,0 +1,35 @@
+---
+import PhotoPlaceholder from "./PhotoPlaceholder.astro";
+
+// A page introduction beside a framed photo.
+interface Props {
+  label?: string;
+}
+const { label = "Example photo" } = Astro.props;
+---
+
+<div class="intro">
+  <div class="intro__text prose">
+    <slot />
+  </div>
+  <PhotoPlaceholder class="intro__photo" label={label} />
+</div>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: center;
+    margin-bottom: var(--space-3);
+  }
+
+  .intro__text :global(h1 + p) {
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+  }
+
+  .intro :global(.intro__photo) {
+    justify-self: center;
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { pages, type PageEntry } from "@/content/site";
+import { faqSchema } from "@/lib/schema";
+import { parseFaq } from "@/lib/faq";
+import Address from "@/components/Address.astro";
+import BookButton from "@/components/BookButton.astro";
+import Callout from "@/components/Callout.astro";
+import CrisisNote from "@/components/CrisisNote.astro";
+import Email from "@/components/Email.astro";
+import Flow from "@/components/Flow.astro";
+import Hero from "@/components/Hero.astro";
+import HoursList from "@/components/HoursList.astro";
+import InsuranceList from "@/components/InsuranceList.astro";
+import LicensingBoard from "@/components/LicensingBoard.astro";
+import MethodSteps from "@/components/MethodSteps.astro";
+import Phone from "@/components/Phone.astro";
+import Placeholder from "@/components/Placeholder.astro";
+import Section from "@/components/Section.astro";
+import WithPhoto from "@/components/WithPhoto.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("pages");
+  const launched = pages.filter((p) => p.launch);
+
+  for (const entry of entries) {
+    if (!pages.some((p) => p.slug === entry.data.slug)) {
+      throw new Error(`src/content/pages/${entry.id}.mdx has slug "${entry.data.slug}", which isn't in site.ts`);
+    }
+  }
+
+  return launched.map((page) => {
+    const entry = entries.find((e) => e.data.slug === page.slug);
+    if (!entry) throw new Error(`No MDX file in src/content/pages has slug "${page.slug}"`);
+    return {
+      params: { slug: page.slug === "/" ? undefined : page.slug.slice(1) },
+      props: { page, entry },
+    };
+  });
+}
+
+type Entry = Awaited<ReturnType<typeof getCollection<"pages">>>[number];
+interface Props {
+  page: PageEntry;
+  entry: Entry;
+}
+
+const { page, entry } = Astro.props;
+const { Content } = await render(entry);
+
+// Components the MDX files can use without importing them.
+const components = {
+  Address,
+  BookButton,
+  Callout,
+  CrisisNote,
+  Email,
+  Flow,
+  Hero,
+  HoursList,
+  InsuranceList,
+  LicensingBoard,
+  MethodSteps,
+  Phone,
+  Placeholder,
+  Section,
+  WithPhoto,
+};
+
+const faq = page.slug === "/faq" ? faqSchema(parseFaq(entry.body ?? "")) : null;
+const pageClass = page.slug === "/" ? "page page--home" : "page";
+---
+
+<BaseLayout page={page}>
+  {faq && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />}
+  <div class:list={["wrap", "prose", pageClass]}>
+    <Content components={components} />
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: var(--space-6);
+  }
+
+  .page--home {
+    padding-top: var(--space-4);
+  }
+</style>

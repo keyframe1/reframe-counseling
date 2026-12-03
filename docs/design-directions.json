@@ -1,0 +1,254 @@
+[
+  {
+    "id": "d01",
+    "name": "Frame Shop",
+    "googleFontsQuery": "family=Brygada+1918:wght@400;500;600&family=Commissioner:wght@400;500;600",
+    "tokens": {
+      "--bg": "#dcdcd8",
+      "--ink": "#2a2826",
+      "--muted": "#55595e",
+      "--accent": "#2a2826",
+      "--on": "#fafaf7",
+      "--line": "#aeaaa1",
+      "--ph": "#c3c8cc",
+      "--ftbg": "#4e3524",
+      "--fton": "#fafaf7",
+      "--link": "#3f5366",
+      "--hf": "'Brygada 1918',Georgia,serif",
+      "--bf": "'Commissioner',Arial,sans-serif",
+      "--hw": "500",
+      "--r": "2px"
+    }
+  },
+  {
+    "id": "d02",
+    "name": "Haint Blue",
+    "googleFontsQuery": "family=Young+Serif&family=Albert+Sans:wght@400;500;600",
+    "tokens": {
+      "--bg": "#f5f7f6",
+      "--ink": "#2e4a45",
+      "--muted": "#536864",
+      "--accent": "#2e4a45",
+      "--on": "#f5f7f6",
+      "--line": "#9cc4c0",
+      "--ph": "#e4eeec",
+      "--ftbg": "#2e4a45",
+      "--fton": "#f5f7f6",
+      "--link": "#2e4a45",
+      "--hf": "'Young Serif',Georgia,serif",
+      "--bf": "'Albert Sans',Arial,sans-serif",
+      "--hw": "400",
+      "--r": "999px"
+    }
+  },
+  {
+    "id": "d03",
+    "name": "Transom",
+    "googleFontsQuery": "family=Gilda+Display&family=Gantari:wght@400;500;600",
+    "tokens": {
+      "--bg": "#fbf6f2",
+      "--ink": "#4a2c3a",
+      "--muted": "#74566a",
+      "--accent": "#4a2c3a",
+      "--on": "#fbf6f2",
+      "--line": "#ddbfb4",
+      "--ph": "#f1e2dc",
+      "--ftbg": "#4a2c3a",
+      "--fton": "#fbf6f2",
+      "--link": "#8f5a50",
+      "--hf": "'Gilda Display',Georgia,serif",
+      "--bf": "'Gantari',Arial,sans-serif",
+      "--hw": "400",
+      "--r": "999px"
+    }
+  },
+  {
+    "id": "d04",
+    "name": "Reading Lamp",
+    "googleFontsQuery": "family=Castoro:ital@0;1&family=Radio+Canada:wght@400;500;600",
+    "tokens": {
+      "--bg": "#f8efe4",
+      "--ink": "#3b2a2a",
+      "--muted": "#6f5a56",
+      "--accent": "#85566a",
+      "--on": "#fbf5ee",
+      "--line": "#e2c7b8",
+      "--ph": "#efdccd",
+      "--ftbg": "#3b2a2a",
+      "--fton": "#f8efe4",
+      "--link": "#85566a",
+      "--hf": "'Castoro',Georgia,serif",
+      "--bf": "'Radio Canada',Arial,sans-serif",
+      "--hw": "400",
+      "--r": "999px"
+    }
+  },
+  {
+    "id": "d05",
+    "name": "Shutters",
+    "googleFontsQuery": "family=Gelasio:wght@400;500;600&family=Red+Hat+Text:wght@400;500;600",
+    "tokens": {
+      "--bg": "#f6f6f4",
+      "--ink": "#2b2d2f",
+      "--muted": "#5a5e62",
+      "--accent": "#3d6573",
+      "--on": "#ffffff",
+      "--line": "#cfc7d6",
+      "--ph": "#e6e2ea",
+      "--ftbg": "#2b2d2f",
+      "--fton": "#f6f6f4",
+      "--link": "#3d6573",
+      "--hf": "'Gelasio',Georgia,serif",
+      "--bf": "'Red Hat Text',Arial,sans-serif",
+      "--hw": "500",
+      "--r": "4px"
+    }
+  },
+  {
+    "id": "d06",
+    "name": "Sitting Room",
+    "googleFontsQuery": "family=Fanwood+Text:ital@0;1&family=Mukta:wght@400;500;600",
+    "tokens": {
+      "--bg": "#efe7da",
+      "--ink": "#3a2f27",
+      "--muted": "#695d52",
+      "--accent": "#5f7257",
+      "--on": "#ffffff",
+      "--line": "#cdbba3",
+      "--ph": "#e2d6c4",
+      "--ftbg": "#3a2f27",
+      "--fton": "#efe7da",
+      "--link": "#9b5a3c",
+      "--hf": "'Fanwood Text',Georgia,serif",
+      "--bf": "'Mukta',Arial,sans-serif",
+      "--hw": "400",
+      "--r": "10px"
+    }
+  },
+  {
+    "id": "d07",
+    "name": "Index Cards",
+    "googleFontsQuery": "family=Petrona:wght@400;500;600&family=Ysabeau+Office:wght@400;500;600",
+    "tokens": {
+      "--bg": "#f1ebdd",
+      "--ink": "#26292b",
+      "--muted": "#5a5f62",
+      "--accent": "#26292b",
+      "--on": "#fffdf7",
+      "--line": "#c4574f",
+      "--ph": "#e2d8c2",
+      "--ftbg": "#26292b",
+      "--fton": "#fffdf7",
+      "--link": "#a8453e",
+      "--hf": "'Petrona',Georgia,serif",
+      "--bf": "'Ysabeau Office',Arial,sans-serif",
+      "--hw": "500",
+      "--r": "3px"
+    }
+  },
+  {
+    "id": "d08",
+    "name": "Bookbinder",
+    "googleFontsQuery": "family=Alegreya:wght@400;500;700&family=Alegreya+Sans:wght@400;500;700",
+    "tokens": {
+      "--bg": "#f1f2ee",
+      "--ink": "#2b3247",
+      "--muted": "#565c6d",
+      "--accent": "#3d4a6b",
+      "--on": "#f6efe0",
+      "--line": "#c99a3b",
+      "--ph": "#e2e0d8",
+      "--ftbg": "#2b3247",
+      "--fton": "#f1f2ee",
+      "--link": "#3e7c7b",
+      "--hf": "'Alegreya',Georgia,serif",
+      "--bf": "'Alegreya Sans',Arial,sans-serif",
+      "--hw": "500",
+      "--r": "3px"
+    }
+  },
+  {
+    "id": "d09",
+    "name": "Cyanotype",
+    "googleFontsQuery": "family=Sorts+Mill+Goudy:ital@0;1&family=Readex+Pro:wght@400;500;600",
+    "tokens": {
+      "--bg": "#f7f8f6",
+      "--ink": "#1c2e40",
+      "--muted": "#4a5b6b",
+      "--accent": "#1f4e79",
+      "--on": "#ffffff",
+      "--line": "#5b8db8",
+      "--ph": "#dde7f0",
+      "--ftbg": "#1f4e79",
+      "--fton": "#ffffff",
+      "--link": "#1f4e79",
+      "--hf": "'Sorts Mill Goudy',Georgia,serif",
+      "--bf": "'Readex Pro',Arial,sans-serif",
+      "--hw": "400",
+      "--r": "4px"
+    }
+  },
+  {
+    "id": "d10",
+    "name": "Field Notebook",
+    "googleFontsQuery": "family=Familjen+Grotesk:wght@400;500;600;700",
+    "tokens": {
+      "--bg": "#ffffff",
+      "--ink": "#2a2d30",
+      "--muted": "#55595e",
+      "--accent": "#2a2d30",
+      "--on": "#ffffff",
+      "--line": "#2a2d30",
+      "--ph": "#f3f0ea",
+      "--ftbg": "#2a2d30",
+      "--fton": "#ffffff",
+      "--link": "#2c5f75",
+      "--hf": "'Familjen Grotesk',Arial,sans-serif",
+      "--bf": "'Familjen Grotesk',Arial,sans-serif",
+      "--hw": "700",
+      "--r": "8px"
+    }
+  },
+  {
+    "id": "d11",
+    "name": "Embroidery Hoop",
+    "googleFontsQuery": "family=Piazzolla:opsz,wght@8..30,400;8..30,500&family=Golos+Text:wght@400;500;600",
+    "tokens": {
+      "--bg": "#e8e3d9",
+      "--ink": "#2a2a2a",
+      "--muted": "#635d53",
+      "--accent": "#4f6f93",
+      "--on": "#ffffff",
+      "--line": "#4f6f93",
+      "--ph": "#f4f1ea",
+      "--ftbg": "#4f6f93",
+      "--fton": "#ffffff",
+      "--link": "#3f5f82",
+      "--hf": "'Piazzolla',Georgia,serif",
+      "--bf": "'Golos Text',Arial,sans-serif",
+      "--hw": "400",
+      "--r": "999px"
+    }
+  },
+  {
+    "id": "d12",
+    "name": "Plainspoken",
+    "googleFontsQuery": "family=Overpass:wght@400;500;700;800",
+    "tokens": {
+      "--bg": "#ffffff",
+      "--ink": "#1d1f22",
+      "--muted": "#5c6167",
+      "--accent": "#2f5daa",
+      "--on": "#ffffff",
+      "--line": "#1d1f22",
+      "--ph": "#eef0f2",
+      "--ftbg": "#1d1f22",
+      "--fton": "#ffffff",
+      "--link": "#2f5daa",
+      "--hf": "'Overpass',Arial,sans-serif",
+      "--bf": "'Overpass',Arial,sans-serif",
+      "--hw": "800",
+      "--r": "4px"
+    }
+  }
+]

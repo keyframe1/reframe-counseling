@@ -1,0 +1,22 @@
+---
+import { site } from "@/content/site";
+---
+
+<ul class="insurance">
+  {site.insurance.map((plan) => <li>{plan}</li>)}
+</ul>
+
+<style>
+  .insurance {
+    max-width: none;
+    columns: 2 18rem;
+    column-gap: var(--space-6);
+    display: block;
+    padding-left: 1.25em;
+  }
+
+  .insurance li {
+    break-inside: avoid;
+    margin-bottom: var(--space-2);
+  }
+</style>

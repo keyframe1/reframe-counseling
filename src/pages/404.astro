@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BookButton from "@/components/BookButton.astro";
+import Frame from "@/components/Frame.astro";
+import { site } from "@/content/site";
+---
+
+<BaseLayout title={`Page not found | ${site.name}`} description="This page doesn't exist." noindex>
+  <div class="wrap notfound">
+    <Frame size="lg" innerClass="notfound__mat">
+      <h1>This page isn't here.</h1>
+      <p>It may have moved, or the link may be wrong.</p>
+      <p>
+        Go to the <a href="/">home page</a>, or <a href="/contact">contact Melissa</a>.
+      </p>
+      <BookButton />
+    </Frame>
+  </div>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-top: var(--space-6);
+    max-width: 760px;
+  }
+
+  .notfound :global(.notfound__mat) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: clamp(1.5rem, 0.5rem + 4vw, 3.5rem);
+  }
+</style>
