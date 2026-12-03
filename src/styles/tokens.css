@@ -25,6 +25,10 @@
   --focus-on-dark: #f3d9a0;
   --notice-bg: #f3ead7;
   --notice-line: #a9874a;
+  --marker: #6b4a33;      /* list bullets */
+  --gilt-line: #bf9c5c;   /* thin gilt bead along the footer top */
+  /* A soft picture light falling on the wall at the top of the page */
+  --wall-light: radial-gradient(ellipse 90% 520px at 50% 0, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%);
 
   /* Type */
   --hf: "Brygada 1918", Georgia, serif;
@@ -57,13 +61,35 @@
   --frame-white: #f7f5f0 #dedad2 #d0cbc1 #e9e5dd;
   --mat: #8597a8;         /* slate mat */
   --mat-inner: #fafaf7;   /* cream inner mat */
-  --bevel: inset 0 0 0 5px #ffffff, inset 0 0 0 6px #c8c5be;
-  --frame-shadow-lg: 0 14px 30px rgba(40, 30, 20, 0.22);
-  --frame-shadow-sm: 0 6px 14px rgba(40, 30, 20, 0.18);
+  /* Cream mat: white bevel, thin cut line, and the cut edge against the slate mat */
+  --bevel: inset 0 0 0 5px #ffffff, inset 0 0 0 6px #c8c5be, 0 0 0 1px rgba(40, 30, 20, 0.16),
+    0 1px 2px rgba(40, 30, 20, 0.14);
+  /* Frames hang on the wall: a tight contact shadow plus a soft ambient one */
+  --frame-shadow-lg: 0 2px 3px rgba(40, 30, 20, 0.22), 0 22px 40px -8px rgba(40, 30, 20, 0.32);
+  --frame-shadow-sm: 0 1px 2px rgba(40, 30, 20, 0.22), 0 10px 18px -4px rgba(40, 30, 20, 0.26);
+  /* The moulding's lip shading the slate mat just inside it */
+  --frame-lip-shadow: inset 0 3px 5px -2px rgba(20, 12, 6, 0.45), inset 0 0 2px rgba(20, 12, 6, 0.3);
+
+  /* Moulding profile, outer edge to inner lip: rounded outer edge, a lit crown,
+     then a cove falling into the dark rabbet. Laid over the finish colors. */
+  --moulding-profile: rgba(0, 0, 0, 0.3) 0%, rgba(255, 255, 255, 0.16) 18%,
+    rgba(255, 255, 255, 0.05) 38%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.14) 78%,
+    rgba(0, 0, 0, 0.42) 100%;
+  /* Wood grain: tiny tileable SVG noise, stretched along each side's length */
+  --grain-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='48'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.42' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.07 0 0 0 0 0.03 1.9 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42 0.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.07 0 0 0 0 0.03 1.9 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-walnut: 0.85;
+  --grain-gilt: 0.25;
+  --grain-white: 0.12;
+
+  /* Brass nameplate under the hero photo */
+  --plate-bg: linear-gradient(180deg, #e2c98f 0%, #d1b06c 45%, #c8a660 100%);
+  --plate-edge: #8f7038;
+  --plate-shine: inset 0 1px 0 rgba(255, 255, 255, 0.45);
 
   /* Moulding widths (thinner on phones, see below) */
-  --moulding-lg: 18px;
-  --moulding-md: 12px;
+  --moulding-lg: 22px;
+  --moulding-md: 14px;
   --moulding-sm: 10px;
   --matpad-lg: 36px;
   --matpad-md: 20px;

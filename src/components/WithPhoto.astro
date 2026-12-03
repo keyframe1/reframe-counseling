@@ -16,7 +16,7 @@ const { photo, label = "Example photo" } = Astro.props;
   <div class="intro__text prose">
     <slot />
   </div>
-  {photo ? <Photo photo={photo} class="intro__photo" /> : <PhotoPlaceholder class="intro__photo" label={label} />}
+  {photo ? <Photo photo={photo} class="intro__photo" priority /> : <PhotoPlaceholder class="intro__photo" label={label} />}
 </div>
 
 <style>

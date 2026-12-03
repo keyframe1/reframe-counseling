@@ -17,7 +17,6 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-4);
-    counter-reset: step;
   }
 
   @media (min-width: 560px) {
@@ -48,16 +47,16 @@
     }
   }
 
-  /* Each step is a small frame: moulding (border), slate mat (background),
-     cream inner mat with a bevel line (the ::after layer behind the text). */
+  /* Each step is a small frame: moulding (border, shaded by ::before), slate mat
+     (background), cream inner mat with a bevel line (::after, behind the text). */
   .method :global(li) {
-    counter-increment: step;
+    list-style: decimal inside;
     position: relative;
     isolation: isolate;
     border: var(--moulding-sm) solid;
     border-color: var(--frame-walnut);
     background: var(--mat);
-    box-shadow: var(--frame-shadow-sm);
+    box-shadow: var(--frame-shadow-sm), var(--frame-lip-shadow);
     padding: calc(var(--matpad-sm) + var(--space-3)) calc(var(--matpad-sm) + var(--space-2));
     text-align: center;
     font-size: var(--fs-small);
@@ -77,11 +76,23 @@
     box-shadow: var(--bevel);
   }
 
-  .method :global(li)::before {
-    content: counter(step);
-    display: block;
+  .method :global(li)::marker {
+    content: counter(list-item);
     font-size: 0.875rem;
     color: var(--muted);
+  }
+
+  .method :global(li)::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--moulding-sm) * -1);
+    pointer-events: none;
+    --s: var(--moulding-sm);
+    background:
+      linear-gradient(to bottom, var(--moulding-profile)) top / 100% var(--s) no-repeat,
+      linear-gradient(to top, var(--moulding-profile)) bottom / 100% var(--s) no-repeat,
+      linear-gradient(to right, var(--moulding-profile)) left center / var(--s) calc(100% - 2 * var(--s)) no-repeat,
+      linear-gradient(to left, var(--moulding-profile)) right center / var(--s) calc(100% - 2 * var(--s)) no-repeat;
   }
 
   .method :global(li strong) {

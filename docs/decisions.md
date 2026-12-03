@@ -21,5 +21,8 @@ Each decision with its reason. Newest at the bottom.
 - **One motion moment.** The home hero frame settles in on load and nothing else animates. Skipped under `prefers-reduced-motion`.
 - **Mobile menu is the only client-side script.** Without JavaScript the menu stays open as a plain list, so navigation always works.
 - **Booking links go straight to Headway's free-consultation picker** (`/book?type=INTAKE_CALL`), not her profile, so it's one click fewer. No `startDate` in the link, because a fixed date goes stale; Headway shows the next open days on its own.
-- **Each real photo is used once.** The headshot is on About only. Photos live in `src/assets/photos/` and are listed in `src/lib/photos.ts`, so Astro resizes them to small WebP files and MDX pages refer to them by name.
+- **Each real photo is used once, except the headshot.** The headshot is on Home (hero) and About, by Anthony's call: a solo practice is about her, and her face should greet visitors on the first page. Photos live in `src/assets/photos/` and are listed in `src/lib/photos.ts`, so Astro resizes them to small WebP files and MDX pages refer to them by name.
 - **One booking button per page, plus the header's.** The home hero button and the 404 button were dropped because they repeated the header's button and, on Home, the copy's own Call to action button.
+- **Frame detail is drawn in CSS, not images.** Each moulding side is a mitered piece with a profile gradient and a tiny inline SVG grain (a few hundred bytes, no extra requests). Shadows are a contact shadow plus a soft ambient one. Keeps the look rich without slowing pages.
+- **Brass nameplate under the hero photo.** Her name and credentials from `site.ts`, styled like a gallery label. It fits the frame-shop idea and tells visitors who she is at a glance.
+- **On phones the hero photo comes first, smaller.** So a face is above the fold before the headline.

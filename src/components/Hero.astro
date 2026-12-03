@@ -1,6 +1,6 @@
 ---
 import Frame from "./Frame.astro";
-import PhotoPlaceholder from "./PhotoPlaceholder.astro";
+import Photo from "./Photo.astro";
 // The home hero sits inside one large frame. It is the site's only motion:
 // a short fade and lift on load, skipped under prefers-reduced-motion.
 ---
@@ -9,7 +9,7 @@ import PhotoPlaceholder from "./PhotoPlaceholder.astro";
   <div class="hero__text">
     <slot />
   </div>
-  <PhotoPlaceholder class="hero__photo" label="Example photo" />
+  <Photo photo="headshot" class="hero__photo" plate priority />
 </Frame>
 
 <style>
@@ -62,5 +62,14 @@ import PhotoPlaceholder from "./PhotoPlaceholder.astro";
 
   .hero :global(.hero__photo) {
     justify-self: center;
+  }
+
+  /* Phones: her photo comes first, smaller, so a face greets visitors above the fold. */
+  @media (max-width: 699px) {
+    .hero :global(.hero__photo) {
+      order: -1;
+      max-width: 250px;
+      gap: var(--space-3);
+    }
   }
 </style>
