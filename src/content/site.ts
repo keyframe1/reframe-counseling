@@ -41,6 +41,8 @@ export const site = {
   profiles: {
     psychologyToday: "https://www.psychologytoday.com/us/therapists/melissa-robles-metairie-la/1578952",
     headway: "https://care.headway.co/providers/melissa-robles",
+    instagram: "https://www.instagram.com/re.frame.counseling/",
+    facebook: "https://www.facebook.com/p/Re-Frame-Counseling-61596638057892/",
   },
   licensingBoard:
     "Louisiana LPC Board of Examiners, 11410 Lake Sherwood Ave., Suite A, Baton Rouge, LA 70809, (225) 295-8444",

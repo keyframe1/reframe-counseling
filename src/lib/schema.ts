@@ -35,7 +35,12 @@ export function practiceSchema(): JsonLd {
           closes: h.closes,
         })),
         founder: { "@id": personId },
-        sameAs: [site.profiles.psychologyToday, site.profiles.headway],
+        sameAs: [
+          site.profiles.psychologyToday,
+          site.profiles.headway,
+          site.profiles.instagram,
+          site.profiles.facebook,
+        ],
       },
       {
         "@type": "Person",

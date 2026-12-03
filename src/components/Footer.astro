@@ -5,6 +5,11 @@ import CrisisNote from "./CrisisNote.astro";
 const a = site.address;
 const t = site.therapist;
 const footerLinks = pages.filter((p) => p.placement === "footer" && p.launch);
+// Plain outbound links only: no embeds, widgets or scripts from these sites.
+const social = [
+  { label: "Instagram", url: site.profiles.instagram },
+  { label: "Facebook", url: site.profiles.facebook },
+];
 const mEd = t.education.find((e) => e.startsWith("M.Ed."));
 ---
 
@@ -41,6 +46,17 @@ const mEd = t.education.find((e) => e.startsWith("M.Ed."));
             ))
           }
         </ul>
+        <p class="footer__follow">
+          <span>Follow</span>
+          {
+            social.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.label}
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            ))
+          }
+        </p>
       </nav>
     </div>
 
@@ -116,6 +132,19 @@ const mEd = t.education.find((e) => e.startsWith("M.Ed."));
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
+  }
+
+  .footer__follow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--fton-line);
+  }
+
+  .footer__follow span:first-child {
+    color: var(--fton);
   }
 
   .footer__note {
