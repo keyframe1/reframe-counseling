@@ -30,13 +30,23 @@ const { variant = "panel" } = Astro.props;
     border-radius: var(--r-box);
   }
 
+  /* Footer: no box, a gilt rule on the left, full-strength text. Links stay
+     underlined so the numbers read as tappable. */
   .crisis--footer {
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--fton-line);
-    border-radius: var(--r-box);
+    max-width: 90ch;
+    padding-left: var(--space-4);
+    border-left: 2px solid var(--gilt-on-dark);
+    color: var(--fton);
   }
 
   .crisis--footer strong {
     font-weight: 600;
+  }
+
+  .crisis.crisis--footer :global(a) {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 </style>

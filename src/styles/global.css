@@ -13,6 +13,14 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Keep anchored headings clear of the sticky header. */
+  scroll-padding-top: calc(var(--header-h-small) + var(--space-4));
+}
+
+@media (min-width: 1200px) {
+  html {
+    scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  }
 }
 
 body {
@@ -29,6 +37,14 @@ body {
 
 main {
   flex: 1;
+}
+
+/* Room for the mobile Book/Call bar (MobileBar.astro), so it never covers the
+   footer or the crisis note. */
+@media (max-width: 767.98px) {
+  footer.footer {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
 }
 
 h1,
@@ -96,6 +112,11 @@ strong {
   max-width: var(--wrap);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* A middle-dot separator in a line of text, with even space on both sides. */
+.sep {
+  margin-inline: 0.45em;
 }
 
 .visually-hidden {
@@ -255,7 +276,7 @@ strong {
    so content is always visible without JavaScript. The script adds .is-in to a
    [data-reveal] container once, and sets --i on each item for the stagger.
    data-reveal="items" reveals the container's list items; "self" the element. */
-html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="self"], .page--topics > .section) {
+html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="items"] > dl > div, [data-reveal="self"], .page--topics > .section) {
   opacity: 0;
   transform: translateY(var(--rise));
   transition:
@@ -265,13 +286,13 @@ html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="self"], .pag
   transition-delay: calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger)), 0s;
 }
 
-html.js :is([data-reveal="items"].is-in > :is(ol, ul) > li, [data-reveal="self"].is-in, .page--topics > .section.is-in) {
+html.js :is([data-reveal="items"].is-in > :is(ol, ul) > li, [data-reveal="items"].is-in > dl > div, [data-reveal="self"].is-in, .page--topics > .section.is-in) {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="self"], .page--topics > .section) {
+  html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="items"] > dl > div, [data-reveal="self"], .page--topics > .section) {
     opacity: 1;
     transform: none;
     transition: none;

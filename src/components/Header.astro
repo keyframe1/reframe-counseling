@@ -44,6 +44,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
 <script>
   // Mobile menu: a disclosure button. Without JS the nav simply stays open as a list.
+  // Also marks the header as scrolled so it can shrink.
   const header = document.querySelector<HTMLElement>("[data-header]");
   const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
   const nav = document.getElementById("site-nav");
@@ -68,6 +69,14 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
       }
     });
 
+    // Shrinks the sticky header after 80px of scrolling (CSS skips the shrink
+    // under reduced motion).
+    const onScroll = (): void => {
+      header.toggleAttribute("data-scrolled", window.scrollY > 80);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
     window.matchMedia("(min-width: 1200px)").addEventListener("change", (event) => {
       if (event.matches) setOpen(false);
     });
@@ -76,23 +85,28 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
 <style>
   .header {
-    border-bottom: 1px solid var(--line);
-    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gilt);
   }
 
   .header__bar {
     width: 100%;
     max-width: var(--wrap-wide);
     margin-inline: auto;
-    padding: var(--space-3) var(--gutter);
+    padding: var(--space-2) var(--gutter);
+    min-height: var(--header-h-small);
     display: grid;
     align-items: center;
-    gap: var(--space-3) var(--space-4);
+    gap: var(--space-2) var(--space-4);
     grid-template-columns: 1fr auto;
     grid-template-areas:
       "logo toggle"
-      "nav nav"
-      "book book";
+      "nav nav";
   }
 
   .logo {
@@ -137,10 +151,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
   .header__book {
     grid-area: book;
-  }
-
-  .header__book :global(.btn) {
-    width: 100%;
+    display: none;
   }
 
   .nav__list {
@@ -152,7 +163,8 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
   }
 
   .nav__list a {
-    display: block;
+    position: relative;
+    display: inline-block;
     padding: var(--space-2) 0;
     color: var(--ink);
     text-decoration: none;
@@ -160,15 +172,25 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     font-weight: 500;
   }
 
-  .nav__list a:hover {
-    color: var(--link-hover);
+  /* A thin gilt underline that grows from the center on hover, focus and the
+     current page. */
+  .nav__list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.3em;
+    height: 1.5px;
+    background: var(--gilt);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s var(--ease-out);
   }
 
-  .nav__list a[aria-current="page"] {
-    text-decoration: underline;
-    text-decoration-color: var(--gilt);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.45em;
+  .nav__list a:hover::after,
+  .nav__list a:focus-visible::after,
+  .nav__list a[aria-current="page"]::after {
+    transform: scaleX(1);
   }
 
   .menu-toggle {
@@ -200,13 +222,20 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
       display: none;
     }
 
+    .header[data-open] .nav {
+      max-height: calc(100dvh - var(--header-h-small));
+      overflow-y: auto;
+      padding-bottom: var(--space-2);
+    }
+
     .header[data-open] .nav__list li + li {
       border-top: 1px solid var(--line);
     }
   }
 
-  /* Tablets: logo, Menu and Book share one row. */
-  @media (min-width: 600px) and (max-width: 1199.98px) {
+  /* Tablets: logo, Menu and Book share one row. Under 768px the Book button
+     lives in the bottom bar instead (MobileBar.astro). */
+  @media (min-width: 768px) and (max-width: 1199.98px) {
     .header__bar {
       grid-template-columns: 1fr auto auto;
       grid-template-areas:
@@ -214,8 +243,8 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
         "nav nav nav";
     }
 
-    .header__book :global(.btn) {
-      width: auto;
+    .header__book {
+      display: block;
     }
   }
 
@@ -224,7 +253,12 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     .header__bar {
       grid-template-columns: auto 1fr auto;
       grid-template-areas: "logo nav book";
-      padding-block: var(--space-4);
+      min-height: var(--header-h);
+      padding-block: 0;
+    }
+
+    .header__book {
+      display: block;
     }
 
     .nav {
@@ -233,16 +267,23 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
     .nav__list {
       flex-direction: row;
-      gap: var(--space-4);
+      gap: var(--space-5);
     }
 
     .nav__list a {
-      padding: var(--space-1) 0;
+      padding: var(--space-2) 0;
       font-size: 1rem;
     }
+  }
 
-    .header__book :global(.btn) {
-      width: auto;
+  /* Shrinks after scrolling, except under reduced motion. */
+  @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+    .header__bar {
+      transition: min-height 0.3s var(--ease-out);
+    }
+
+    .header[data-scrolled] .header__bar {
+      min-height: var(--header-h-small);
     }
   }
 

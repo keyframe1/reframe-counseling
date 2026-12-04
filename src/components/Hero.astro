@@ -1,14 +1,27 @@
 ---
+import { site } from "@/content/site";
+import BookButton from "./BookButton.astro";
 import Photo from "./Photo.astro";
-// The home hero: a full-width blush band, text and her photo side by side.
-// Its content settles in on load (short fade and lift), skipped under
-// prefers-reduced-motion.
+
+// The home hero: a full-width blush band with soft light falling from the top
+// left, text and her photo side by side. Its content settles in on load (short
+// fade and lift), skipped under prefers-reduced-motion. The light layer is
+// static and decorative.
+const t = site.therapist;
 ---
 
 <div class="hero bleed">
+  <div class="hero__light" aria-hidden="true"></div>
   <div class="hero__inner">
     <div class="hero__text">
+      <p class="hero__eyebrow">
+        {t.name}, {t.credentials}<span class="sep" aria-hidden="true">·</span><span class="visually-hidden">, </span>{site.address.city}, Louisiana
+      </p>
       <slot />
+      <div class="hero__actions">
+        <BookButton />
+        <a class="hero__call" href={`tel:${site.phone.tel}`}>or call {site.phone.display}</a>
+      </div>
     </div>
     <Photo photo="headshot" class="hero__photo" plate priority />
   </div>
@@ -16,8 +29,27 @@ import Photo from "./Photo.astro";
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     background: var(--ph);
     padding-block: clamp(3rem, 1.5rem + 5vw, 6rem);
+  }
+
+  .hero__light {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--light-shafts);
+  }
+
+  .hero__light::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--grain);
+    opacity: var(--grain-opacity);
   }
 
   .hero__inner {
@@ -54,6 +86,15 @@ import Photo from "./Photo.astro";
     gap: var(--space-4);
   }
 
+  .hero__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
   .hero__text :global(h1) {
     max-width: 12ch;
   }
@@ -65,6 +106,27 @@ import Photo from "./Photo.astro";
   .hero__text :global(h1 + p) {
     font-size: var(--fs-lede);
     line-height: 1.5;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .hero__actions :global(.btn) {
+    align-self: center;
+  }
+
+  .hero__call {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hero__call:hover {
+    color: var(--link-hover);
   }
 
   /* Phones and tablets: photo first, at a modest size. */

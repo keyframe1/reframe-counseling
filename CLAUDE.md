@@ -13,7 +13,7 @@ Preview phase. The site deploys to a Vercel URL so Melissa can review it. It mus
 - Page copy lives in an Astro content collection: `src/content/pages/*.mdx` (via `@astrojs/mdx`), split from `content/copy.md`. Shared facts (phone, address, hours, license, insurance list, booking link, page titles) live in `src/content/site.ts` and are imported, never retyped.
 - Styling: CSS custom properties in `src/styles/tokens.css` plus scoped `<style>` in `.astro` components. No Tailwind. Components never hard-code colors or font names.
 - Fonts: self-hosted through Fontsource (`@fontsource/brygada-1918`, `@fontsource/commissioner`). No Google Fonts requests at runtime.
-- JavaScript: none by default. Two small scripts only: the mobile menu (in `Header.astro`) and the scroll reveal (`public/reveal.js`, loaded in `<head>` so its `.js` class is set before first paint). No animation libraries.
+- JavaScript: none by default. Two small scripts only: the header (mobile menu and the scrolled state, in `Header.astro`) and the scroll reveal (`public/reveal.js`, loaded in `<head>` so its `.js` class is set before first paint). No animation libraries.
 - Hosting: Vercel (static). Security headers in `vercel.json`. DNS at GoDaddy (untouched until launch).
 - Analytics: Vercel Web Analytics only (`@vercel/analytics`).
 - Later: Keystatic as an editor so Melissa can change hours, insurance and wording herself. Keep content in the collection format Keystatic reads (Markdown/MDX with frontmatter) so it can be added without restructuring.
@@ -24,10 +24,10 @@ Preview phase. The site deploys to a Vercel URL so Melissa can review it. It mus
 - No Meta, Google Ads, TikTok or other tracking pixels or tag managers. No Google Analytics, no Microsoft Clarity. Tracking code on a therapy site can count as sharing health information.
 - No embedded third-party widgets (Headway, maps, video). Link out instead.
 - The crisis line (988) appears in the footer of every page.
-- The Good Faith Estimate notice stays on Fees & Insurance and is summarized in the footer.
+- The full Good Faith Estimate notice stays on Fees & Insurance (`#good-faith-estimate`), and the footer's bottom bar links to it.
 - Real photos only. Until Melissa's photos arrive, use framed placeholders labeled "Example photo". Never AI-generated people, offices or testimonials. No testimonials at all.
 - Name, address and phone come from `site.ts` everywhere.
-- Booking buttons say "Book a Free Consultation" and go to `site.booking.url` (Headway, free 15-minute consultation).
+- Booking buttons say "Book a Free Consultation" and go to `site.booking.url` (Headway, free 15-minute consultation). The one exception is the phone bottom bar, where space allows only "Book" (its accessible name is the full label).
 
 ## Content
 
@@ -48,12 +48,15 @@ Transom (`d03` in `docs/design-directions.json`) replaced Frame Shop (`d01`) on 
 - Fonts: Gilda Display (400) for h1, h2, the topic names in the editorial lists (h3), large numerals and the logo wordmark. Gantari (400, 500, 600) for everything else: other h3s, body, nav, buttons, labels. Body 18px minimum, line-height 1.6, text max 65ch.
 - Colors (d03): ground `#fbf6f2`, ink `#4a2c3a`, muted `#74566a`, accent `#4a2c3a`, line `#ddbfb4`, blush `#f1e2dc` (`--ph`), footer `#4a2c3a` with `#fbf6f2` text. Link `#88554b` (d03's `#8f5a50` darkened to pass 4.5:1 on blush). Muted gilt `--gilt` `#9b7b45` for the fanlight, the photo mat line, the active nav underline and the method path (3:1 on ground and blush).
 - Shape: buttons and the menu toggle 6px radius (`--r`). Panels `--r-box`. Photos 4px.
-- Fanlight motif: drawn from code in `src/lib/fanlight.ts` (outer semicircle, inner arc at 88%, hub, 7 equal spokes, 1.25px non-scaling stroke in `--gilt`). Used in two places only: inside the logo, and once per page (56px) above the closing call to action. Not in section dividers, not over the hero.
-- Logo: an arch-topped door in `--ink` with a small fanlight in the arch and "R" in Gilda Display. `LogoMark.astro` and the favicon (`src/pages/favicon.svg.ts`) use the same geometry. Wordmark in Gilda Display, "Metairie, LA" in Gantari caps, letterspaced 0.08em. Her real logo replaces it later.
-- Header: logo left, nav and Book button right in one row from 1200px. Below that, a disclosure Menu button and the Book button stay visible (on phones the Book button gets its own row).
-- Home hero: a full-width blush band, text 55% and photo 45%, photo first on phones. Photos are plain rectangles with a thin gilt line offset 14px down and right behind them.
+- Fanlight motif: drawn from code in `src/lib/fanlight.ts`. "full" (closing call to action, 96px): double outer arch, inner arch, hub with a second ring, 7 equal spokes ending in small bosses, and tinted glass panes (`--glass-blush`, `--glass-gold`, `--glass-plum` at `--glass-opacity`) under gilt leading. "mark" (logo and favicon): the door's arch plus a gilt arch inside it, spokes and soft panes. Not in section dividers, not over the hero.
+- Logo: an arch-topped door in `--ink` with the "mark" fanlight and "R" in Gilda Display. `LogoMark.astro` (with `tone="light"` for the footer) and the favicon (`src/pages/favicon.svg.ts`) share the geometry. Wordmark in Gilda Display, "Metairie, LA" in Gantari caps, letterspaced 0.08em. Her real logo replaces it later.
+- Header: sticky, 88px on desktop shrinking to 68px after 80px of scrolling (no shrink under reduced motion), `--bg` at 92% with a light blur, 1px gilt hairline below. Logo left, nav and Book button right in one row from 1200px; nav underlines grow from the center in gilt. Below 1200px a disclosure Menu button; below 768px the Book button moves to the bottom bar.
+- Phone bottom bar (`MobileBar.astro`, under 768px): Book and Call, hidden while the menu is open; the footer gets matching bottom padding.
+- Footer: crisis note first (no box, a gilt rule on the left, full-strength text), then three columns (brand, contact and social icons; Pages; name and license), then a bottom bar (copyright, Louisiana only, Good Faith Estimate link). Social icons are inline Simple Icons SVGs in `SocialIcon.astro`.
+- Home hero: a full-width blush band with a static light layer (warm shafts from the top left plus faint paper grain, `--light-shafts`, `--grain`), an eyebrow line, the h1 and intro, the Book button and an "or call" link. Text 55%, photo 45%, photo first on phones. Photos are plain rectangles with a thin gilt line offset 14px down and right behind them and a gilt keyline 6px inside the edge.
+- Home sections: What brings people here (`Topics`), a compact Re-Frame Method path (`<MethodSteps compact>`, names only, linking to `/about#approach`), Fees & insurance beside Visit (`Columns`, `Directions` builds a plain Google Maps link from `site.ts`), the consultation callout, Good to know.
 - Page rhythm: content pages are a grid with full-width bands (`.page` in `global.css`). `Section`s alternate ground and blush, padding 64px on phones to 96px on desktop. What I Help With is the exception: an editorial two-column list with hairlines and no bands. Every page ends with `ClosingCta.astro` (fanlight, the consultation line from `site.booking.invite`, the Book button).
-- Re-Frame Method: a connected path of five numbered nodes (vertical on phones), step 3 filled blush with a gilt ring, and a return loop labeled "and again". What to expect: a four-column row with hairlines and large numerals. `Topics.astro` turns a "Topic: description" Markdown list into the editorial two-column list, splitting at the colon.
+- Re-Frame Method: a connected path of five numbered nodes (vertical on phones), step 3 filled blush with a gilt ring, and a return loop labeled "and again". What to expect: a four-column row with hairlines and large numerals. `Topics.astro` turns a "Topic: description" Markdown list into the editorial two-column list, splitting at the colon. `FactList.astro` does the same for "**Label:** text" lists as a `<dl>` (About, At a glance).
 - Motion: the hero settles in on load, and a few things fade up once as they scroll into view (method path and its line drawing, What to expect, topic lists, What I Help With rows). 400 to 700ms, 12px at most, ease-out, nothing loops or parallaxes. Content is fully visible without JS, and under `prefers-reduced-motion` nothing moves.
 - Responsive: check at 1440px and 375px.
 

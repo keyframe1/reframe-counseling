@@ -1,0 +1,72 @@
+---
+import { site } from "@/content/site";
+
+// Phones (under 768px): a slim bar fixed to the bottom with Book and Call.
+// Hidden while the mobile menu is open. The page gets matching bottom padding
+// (global.css) so the bar never covers the footer or the crisis note.
+---
+
+<nav class="mobile-bar" aria-label="Book or call">
+  <a class="mobile-bar__btn mobile-bar__btn--book" href={site.booking.url} aria-label={site.booking.label}>Book</a>
+  <a class="mobile-bar__btn mobile-bar__btn--call" href={`tel:${site.phone.tel}`} aria-label={`Call ${site.phone.display}`}>Call</a>
+</nav>
+
+<style>
+  .mobile-bar {
+    display: none;
+  }
+
+  @media (max-width: 767.98px) {
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--gutter) calc(var(--space-1) + env(safe-area-inset-bottom));
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--gilt);
+    }
+
+    /* Out of the way while the menu is open. */
+    :global(body:has(.header[data-open])) .mobile-bar {
+      display: none;
+    }
+  }
+
+  .mobile-bar__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: var(--r);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .mobile-bar__btn--book {
+    background: var(--accent);
+    color: var(--on);
+  }
+
+  .mobile-bar__btn--book:hover {
+    background: var(--accent-hover);
+    color: var(--on);
+  }
+
+  .mobile-bar__btn--call {
+    border: 1.25px solid var(--ink);
+    color: var(--ink);
+  }
+
+  .mobile-bar__btn--call:hover {
+    background: var(--ph);
+    color: var(--ink);
+  }
+</style>

@@ -4,9 +4,14 @@
 // back toward step 1 to show it's a cycle. Wraps the ordered list from the
 // page's MDX, so the step wording stays in the content file.
 // Step 3 (Re-Frame) is the emphasized node.
+// `compact` (Home) is for a list of step names only: smaller nodes, tighter spacing.
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
 ---
 
-<div class="method" data-reveal="items">
+<div class:list={["method", { "method--compact": compact }]} data-reveal="items">
   <svg class="method__line method__line--h" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d="M0 1 H100" pathLength="1" />
   </svg>
@@ -35,6 +40,26 @@
     position: relative;
     margin-top: var(--space-4);
     max-width: none;
+  }
+
+  .method--compact {
+    --node: 52px;
+  }
+
+  .method--compact :global(ol) {
+    gap: var(--space-3);
+  }
+
+  .method--compact :global(li strong) {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 959.98px) {
+    .method--compact :global(li) {
+      display: flex;
+      align-items: center;
+      padding-top: 0;
+    }
   }
 
   .method svg {

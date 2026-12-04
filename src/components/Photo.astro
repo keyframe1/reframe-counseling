@@ -4,7 +4,7 @@ import { photos, type PhotoKey } from "@/lib/photos";
 import { site } from "@/content/site";
 
 // One of Melissa's real photos: a plain rectangle with a thin gilt "mat" line
-// offset down and to the right behind it. `plate` adds her name as a caption.
+// offset down and to the right behind it, and a keyline just inside its edge. `plate` adds her name as a caption.
 // `priority` loads it first (use for the photo at the top of a page).
 interface Props {
   photo: PhotoKey;
@@ -33,6 +33,7 @@ const landscape = shape === "landscape";
       fetchpriority={priority ? "high" : "auto"}
       class="photo__img"
     />
+    <span class="photo__keyline" aria-hidden="true"></span>
   </div>
   {
     plate && (
@@ -75,6 +76,15 @@ const landscape = shape === "landscape";
     z-index: -1;
     border: 1px solid var(--gilt);
     border-radius: var(--r-sm);
+  }
+
+  /* A thin gilt keyline 6px inside the photo edge. */
+  .photo__keyline {
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--gilt);
+    border-radius: 2px;
+    pointer-events: none;
   }
 
   .photo :global(.photo__img) {

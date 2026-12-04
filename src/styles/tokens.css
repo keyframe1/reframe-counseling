@@ -22,7 +22,29 @@
   --surface: #fffdfb;     /* panels and photo mats */
   --gilt: #9b7b45;        /* fanlight strokes: muted gilt, 3:1 on --bg and --ph */
   --marker: var(--gilt);  /* list bullets */
-  --fton-link: #f3d6c8;
+  --gilt-on-dark: #c9a86a; /* fanlight lines on the dark footer */
+
+  /* Fanlight glass: old tinted panes, drawn under the gilt leading */
+  --glass-blush: #f3d9d0;
+  --glass-gold: #efe0bd;
+  --glass-plum: #d9c3cf;
+  --glass-opacity: 0.55;
+
+  /* Hero light: warm shafts falling from the top left, as if through a fanlight */
+  --light-warm: #f6e6c0;  /* pale gold */
+  --light-shafts:
+    linear-gradient(118deg, transparent 8%, color-mix(in srgb, var(--light-warm) 12%, transparent) 14%, transparent 22%),
+    linear-gradient(112deg, transparent 20%, color-mix(in srgb, var(--bg) 11%, transparent) 27%, transparent 36%),
+    linear-gradient(124deg, transparent 33%, color-mix(in srgb, var(--light-warm) 8%, transparent) 41%, transparent 52%),
+    radial-gradient(ellipse 70% 60% at 0% 0%, color-mix(in srgb, var(--bg) 12%, transparent), transparent 70%);
+  /* Paper grain: a tiny inline SVG noise tile, shown at about 3% */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.29 0 0 0 0 0.17 0 0 0 0 0.23 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.03;
+
+  /* Header */
+  --header-h: 88px;
+  --header-h-small: 68px;
+  --header-bg: color-mix(in srgb, var(--bg) 92%, transparent);
   --fton-line: rgba(251, 246, 242, 0.35);
   --focus: #2f5f8a;
   --focus-on-dark: #f3d9a0;

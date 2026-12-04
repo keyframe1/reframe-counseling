@@ -1,0 +1,38 @@
+---
+// Two columns side by side on wider screens, stacked on phones. Each direct
+// child (a <div> in the MDX) is one column.
+---
+
+<div class="columns">
+  <slot />
+</div>
+
+<style>
+  .columns {
+    display: grid;
+    gap: var(--space-6);
+    max-width: none;
+  }
+
+  .columns > :global(*) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 760px) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .columns > :global(:first-child) {
+      padding-right: var(--space-7);
+    }
+
+    .columns > :global(* + *) {
+      padding-left: var(--space-7);
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>

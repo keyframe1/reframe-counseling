@@ -1,0 +1,15 @@
+---
+import { site } from "@/content/site";
+
+// A plain link to Google Maps directions, built from the address in site.ts.
+// No embed, no script: nothing loads from Google until someone clicks.
+const a = site.address;
+const query = encodeURIComponent(`${site.name}, ${a.street}, ${a.city}, ${a.region} ${a.postalCode}`);
+const href = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
+---
+
+<p>
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span>
+  </a>
+</p>

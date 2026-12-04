@@ -1,16 +1,19 @@
 ---
 import { site, pages } from "@/content/site";
 import CrisisNote from "./CrisisNote.astro";
+import LogoMark from "./LogoMark.astro";
+import SocialIcon from "./SocialIcon.astro";
 
 const a = site.address;
 const t = site.therapist;
-const footerLinks = pages.filter((p) => p.placement === "footer" && p.launch);
+// Every launched page except Home (the logo links there), in site.ts order.
+const pageLinks = pages.filter((p) => p.launch && p.slug !== "/");
 // Plain outbound links only: no embeds, widgets or scripts from these sites.
 const social = [
-  { label: "Instagram", url: site.profiles.instagram },
-  { label: "Facebook", url: site.profiles.facebook },
-];
-const mEd = t.education.find((e) => e.startsWith("M.Ed."));
+  { name: "instagram", label: "Instagram", url: site.profiles.instagram },
+  { name: "facebook", label: "Facebook", url: site.profiles.facebook },
+] as const;
+const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
@@ -19,59 +22,49 @@ const mEd = t.education.find((e) => e.startsWith("M.Ed."));
 
     <div class="footer__cols">
       <div class="footer__col">
-        <p class="footer__name">{site.name}</p>
+        <p class="footer__brand">
+          <LogoMark tone="light" />
+          <span>{site.name}</span>
+        </p>
         <p>{`${a.street}, ${a.city}, ${a.region} ${a.postalCode}`}</p>
-        <p>
-          <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
-        </p>
-        <p>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
+        <p><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <ul class="footer__social">
+          {
+            social.map((s) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${s.label} (opens in a new tab)`}>
+                  <SocialIcon name={s.name} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
-      <div class="footer__col">
-        <p>
-          {t.name}, {t.credentials}, {t.license}. {t.emdr}.{mEd ? ` ${mEd}.` : ""}
-        </p>
-        <p>Licensing board: {site.licensingBoard}.</p>
-      </div>
-
-      <nav class="footer__col" aria-label="More information">
+      <nav class="footer__col" aria-labelledby="footer-pages">
+        <h2 class="footer__heading" id="footer-pages">Pages</h2>
         <ul class="footer__links">
           {
-            footerLinks.map((p) => (
+            pageLinks.map((p) => (
               <li>
                 <a href={p.slug}>{p.nav}</a>
               </li>
             ))
           }
         </ul>
-        <p class="footer__follow">
-          <span>Follow</span>
-          {
-            social.map((s) => (
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.label}
-                <span class="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            ))
-          }
-        </p>
       </nav>
+
+      <div class="footer__col">
+        <p>
+          {t.name}, {t.credentials}<br />
+          {t.license}
+        </p>
+      </div>
     </div>
 
-    <p class="footer__note">
-      My focus is on the individual, families, and others the individual client chooses to bring into
-      session. I work with clients individually, and on occasion I provide family counseling if deemed
-      appropriate. Sessions are 60 minutes, in person in Metairie and by telehealth across Louisiana.
-      Re-Frame Counseling serves clients within Louisiana only.
-    </p>
-
-    <p class="footer__note">
-      Good Faith Estimate: if you don't have insurance or aren't using it, you have the right to a Good
-      Faith Estimate of what your care will cost, and you can dispute a bill that is at least $400 more
-      than your estimate. See <a href="/fees-insurance#good-faith-estimate">Fees & Insurance</a> for the
-      full notice.
+    <p class="footer__bottom">
+      © {year} {site.name}<span class="sep" aria-hidden="true">·</span>Serving clients in Louisiana only<span class="sep" aria-hidden="true">·</span><a href="/fees-insurance#good-faith-estimate">Good Faith Estimate notice</a>
     </p>
   </div>
 </footer>
@@ -81,22 +74,27 @@ const mEd = t.education.find((e) => e.startsWith("M.Ed."));
     background: var(--ftbg);
     color: var(--fton);
     font-size: var(--fs-small);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .footer__inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
-    padding-block: var(--space-6);
+    gap: var(--space-6);
+    padding-block: var(--space-7) var(--space-5);
   }
 
   .footer :global(a) {
-    color: var(--fton-link);
+    color: var(--fton);
+    text-decoration: none;
   }
 
-  .footer :global(a:hover) {
-    color: var(--on);
+  .footer :global(a:hover),
+  .footer :global(a:focus-visible) {
+    color: var(--fton);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   .footer :global(:focus-visible) {
@@ -105,8 +103,8 @@ const mEd = t.education.find((e) => e.startsWith("M.Ed."));
 
   .footer__cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: var(--space-5) var(--space-6);
   }
 
   .footer__col {
@@ -115,35 +113,75 @@ const mEd = t.education.find((e) => e.startsWith("M.Ed."));
     gap: var(--space-1);
   }
 
-  .footer__name {
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
     font-family: var(--hf);
     font-weight: var(--hw);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
+    line-height: 1.2;
   }
 
-  .footer__links {
+  .footer__heading {
+    font-family: var(--bf);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fton);
+    margin-bottom: var(--space-1);
+  }
+
+  .footer__links,
+  .footer__social {
     list-style: none;
     padding: 0;
     margin: 0;
+  }
+
+  .footer__links {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: 2px;
   }
 
-  .footer__follow {
+  .footer__links a {
+    display: inline-block;
+    padding-block: 3px;
+  }
+
+  .footer__social {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    margin-top: var(--space-3);
-    padding-top: var(--space-3);
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0 -12px;
+  }
+
+  .footer__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    opacity: 0.7;
+    transition: opacity 0.2s var(--ease-out);
+  }
+
+  .footer__social a:hover,
+  .footer__social a:focus-visible {
+    opacity: 1;
+  }
+
+  .footer__bottom {
+    padding-top: var(--space-4);
     border-top: 1px solid var(--fton-line);
+    font-size: 0.875rem;
   }
 
-  .footer__follow span:first-child {
-    color: var(--fton);
-  }
-
-  .footer__note {
-    max-width: 90ch;
+  .footer__bottom a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 </style>

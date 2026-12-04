@@ -22,7 +22,7 @@
       { rootMargin: "0px 0px -8% 0px", threshold: 0 }
     );
     targets.forEach(function (el) {
-      var items = el.querySelectorAll(":scope > ol > li, :scope > ul > li");
+      var items = el.querySelectorAll(":scope > ol > li, :scope > ul > li, :scope > dl > div");
       items.forEach(function (item, i) {
         item.style.setProperty("--i", String(i));
       });

@@ -1,32 +1,62 @@
 ---
-import { fanlightPaths } from "@/lib/fanlight";
+import { fullFanlight, FULL_VIEWBOX } from "@/lib/fanlight";
 
 // Transom fanlight, drawn from code in src/lib/fanlight.ts. Decorative only.
-// Used once per page, above the closing call to action (the logo draws its own).
+// The "full" variant with tinted glass, used once per page above the closing
+// call to action. The logo draws the "mark" variant (LogoMark.astro).
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
-const paths = fanlightPaths({ cx: 60, cy: 61, r: 58 });
+const { panes, leading, dots } = fullFanlight();
 ---
 
-<svg class:list={["fanlight", className]} viewBox="0 0 120 62" aria-hidden="true" focusable="false">
-  {paths.map((d) => <path d={d} />)}
+<svg class:list={["fanlight", className]} viewBox={FULL_VIEWBOX} aria-hidden="true" focusable="false">
+  <g class="fanlight__glass">
+    {panes.map((p) => <path d={p.d} class={`pane pane--${p.tint}`} />)}
+  </g>
+  <g class="fanlight__leading">
+    {leading.map((d) => <path d={d} />)}
+  </g>
+  <g class="fanlight__bosses">
+    {dots.map((c) => <circle cx={c.cx} cy={c.cy} r={c.r} />)}
+  </g>
 </svg>
 
 <style>
   .fanlight {
     display: block;
-    width: 56px;
+    width: 96px;
     height: auto;
+    overflow: visible;
+  }
+
+  .pane {
+    stroke: none;
+    opacity: var(--glass-opacity);
+  }
+
+  .pane--blush {
+    fill: var(--glass-blush);
+  }
+
+  .pane--gold {
+    fill: var(--glass-gold);
+  }
+
+  .pane--plum {
+    fill: var(--glass-plum);
+  }
+
+  .fanlight__leading path {
     fill: none;
     stroke: var(--gilt);
     stroke-width: var(--fanlight-stroke);
     stroke-linecap: round;
-    overflow: visible;
+    vector-effect: non-scaling-stroke;
   }
 
-  .fanlight path {
-    vector-effect: non-scaling-stroke;
+  .fanlight__bosses circle {
+    fill: var(--gilt);
   }
 </style>

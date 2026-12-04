@@ -1,23 +1,34 @@
 ---
 import { markGeometry, MARK_VIEWBOX } from "@/lib/fanlight";
 
-// Placeholder mark: an arch-topped door with a small fanlight and "R".
+// Placeholder mark: an arch-topped door with the "mark" fanlight and "R".
 // Melissa's real logo replaces it. The favicon is drawn from the same geometry.
-const { door, fanlight, text } = markGeometry({ stroke: 1.25, spokes: 5 });
+// `tone="light"` draws it for the dark footer.
+interface Props {
+  tone?: "ink" | "light";
+}
+const { tone = "ink" } = Astro.props;
+const { door, fan, text } = markGeometry({ stroke: 1.25, spokes: 5 });
 ---
 
-<svg class="mark" viewBox={MARK_VIEWBOX} aria-hidden="true" focusable="false">
+<svg class:list={["mark", `mark--${tone}`]} viewBox={MARK_VIEWBOX} aria-hidden="true" focusable="false">
   <path class="mark__door" d={door} />
-  <g class="mark__fan">{fanlight.map((d) => <path d={d} />)}</g>
+  <g class="mark__glass">{fan.panes.map((p) => <path d={p.d} class={`pane pane--${p.tint}`} />)}</g>
+  <g class="mark__fan">{fan.leading.map((d) => <path d={d} />)}</g>
   <text class="mark__r" x={text.x} y={text.y} font-size={text.size} text-anchor="middle">R</text>
 </svg>
 
 <style>
   .mark {
+    --mark-line: var(--ink);
     flex: none;
     width: 30px;
     height: 41.25px;
     overflow: visible;
+  }
+
+  .mark--light {
+    --mark-line: var(--fton);
   }
 
   .mark path {
@@ -28,8 +39,25 @@ const { door, fanlight, text } = markGeometry({ stroke: 1.25, spokes: 5 });
   }
 
   .mark__door {
-    stroke: var(--ink);
+    stroke: var(--mark-line);
     stroke-width: 1.25;
+  }
+
+  .mark .pane {
+    stroke: none;
+    opacity: var(--glass-opacity);
+  }
+
+  .mark .pane--blush {
+    fill: var(--glass-blush);
+  }
+
+  .mark .pane--gold {
+    fill: var(--glass-gold);
+  }
+
+  .mark .pane--plum {
+    fill: var(--glass-plum);
   }
 
   .mark__fan path {
@@ -37,8 +65,12 @@ const { door, fanlight, text } = markGeometry({ stroke: 1.25, spokes: 5 });
     stroke-width: 1;
   }
 
+  .mark--light .mark__fan path {
+    stroke: var(--gilt-on-dark);
+  }
+
   .mark__r {
-    fill: var(--ink);
+    fill: var(--mark-line);
     font-family: var(--hf);
     font-weight: var(--hw);
   }

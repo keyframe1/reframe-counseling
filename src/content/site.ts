@@ -10,7 +10,6 @@ export const site = {
     credentials: "M.Ed., LPC",
     title: "Licensed Professional Counselor",
     license: "Louisiana License #7818",
-    emdr: "EMDR Trained",
     education: [
       "B.S., Loyola University New Orleans",
       "M.Ed. in Counseling, University of New Orleans, 2018",
@@ -90,7 +89,7 @@ export const pages: readonly PageEntry[] = [
     description: "Melissa Robles, M.Ed., LPC, offers therapy for trauma, anxiety, depression, grief and life changes in Metairie and by telehealth across Louisiana." },
   { slug: "/about", nav: "About", placement: "header", launch: true,
     title: "About Melissa Robles, M.Ed., LPC | Re-Frame Counseling",
-    description: "Licensed Professional Counselor in Louisiana, EMDR Trained, born and raised in the New Orleans area. Her background, the Re-Frame Method and what to expect." },
+    description: "Licensed Professional Counselor in Louisiana, born and raised in the New Orleans area. Her background, the Re-Frame Method and what to expect." },
   { slug: "/what-i-help-with", nav: "What I Help With", placement: "header", launch: true,
     title: "Trauma, Anxiety, Grief and More | Re-Frame Counseling",
     description: "Therapy for trauma and PTSD, anxiety and panic, depression, grief, life transitions, relationship concerns and sexual abuse support in Metairie, LA." },

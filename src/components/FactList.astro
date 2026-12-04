@@ -1,0 +1,79 @@
+---
+// A definition list built from a Markdown list in the page's MDX, where each
+// item starts with a bold label ending in a colon: "**Therapist:** text".
+// The label becomes the <dt>, the rest the <dd>. Wording stays in the content file.
+interface Fact {
+  term: string;
+  detail: string;
+}
+
+const html = await Astro.slots.render("default");
+const facts: Fact[] = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => {
+  const item = m[1]?.trim() ?? "";
+  const label = item.match(/^<strong>([\s\S]*?):?<\/strong>:?\s*/);
+  if (!label) return { term: "", detail: item };
+  return { term: (label[1] ?? "").replace(/:$/, ""), detail: item.slice(label[0].length) };
+});
+---
+
+<div class="facts" data-reveal="items">
+  <dl>
+    {
+      facts.map((f) => (
+        <div class="facts__row">
+          <dt set:html={f.term} />
+          <dd set:html={f.detail} />
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<style>
+  .facts {
+    max-width: none;
+  }
+
+  .facts dl {
+    margin: 0;
+  }
+
+  .facts__row {
+    display: grid;
+    gap: var(--space-1) var(--space-6);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--line);
+    transition: border-color 0.3s var(--ease-out);
+  }
+
+  .facts__row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facts dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--muted);
+    padding-top: 0.25em;
+  }
+
+  .facts dd {
+    margin: 0;
+    max-width: var(--measure);
+  }
+
+  @media (min-width: 860px) {
+    .facts__row {
+      grid-template-columns: 30% minmax(0, 1fr);
+    }
+  }
+
+  @media (hover: hover) and (min-width: 860px) {
+    .facts__row:hover {
+      border-top-color: var(--gilt);
+    }
+  }
+</style>

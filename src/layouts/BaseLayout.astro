@@ -8,6 +8,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SkipLink from "@/components/SkipLink.astro";
 import ClosingCta from "@/components/ClosingCta.astro";
+import MobileBar from "@/components/MobileBar.astro";
 
 type Props =
   | { page: PageEntry; title?: never; description?: never; noindex?: boolean }
@@ -45,6 +46,7 @@ const robots = !indexable || props.noindex ? "noindex, nofollow" : undefined;
       <ClosingCta />
     </main>
     <Footer />
+    <MobileBar />
     <Analytics />
   </body>
 </html>
