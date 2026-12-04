@@ -44,11 +44,17 @@ const topics: Topic[] = items.map((item) => {
     display: block;
   }
 
+  /* Rows on the same 4 + 8 columns as the section headings above. */
   .topics li {
     display: grid;
-    gap: var(--space-1) var(--space-6);
-    padding-block: var(--space-4);
+    grid-template-columns: var(--grid-12);
+    row-gap: var(--space-1);
+    padding-block: var(--space-3);
     border-top: 1px solid var(--line);
+  }
+
+  .topics li > :global(*) {
+    grid-column: content;
   }
 
   .topics li:last-child {
@@ -58,7 +64,7 @@ const topics: Topic[] = items.map((item) => {
   .topics h3 {
     font-family: var(--hf);
     font-weight: var(--hw);
-    font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.6rem);
+    font-size: var(--fs-topic);
     line-height: 1.2;
     margin: 0;
   }
@@ -68,16 +74,18 @@ const topics: Topic[] = items.map((item) => {
     text-transform: uppercase;
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 960px) {
     .topics li {
-      grid-template-columns: 35% minmax(0, 1fr);
       align-items: baseline;
     }
-  }
 
-  @media (hover: hover) and (min-width: 860px) {
-    .topics li:hover {
-      border-top-color: var(--gilt);
+    .topics li > h3 {
+      grid-column: content-start / body-start;
+      padding-inline-end: var(--grid-gap);
+    }
+
+    .topics li > p {
+      grid-column: body-start / content-end;
     }
   }
 </style>

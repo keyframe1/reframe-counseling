@@ -4,9 +4,10 @@ import BookButton from "./BookButton.astro";
 import Photo from "./Photo.astro";
 
 // The home hero: a full-width blush band with soft light falling from the top
-// left, text and her photo side by side. Its content settles in on load (short
-// fade and lift), skipped under prefers-reduced-motion. The light layer is
-// static and decorative.
+// left, text in columns 1 to 7 and her photo in 8 to 12. On desktop the photo
+// hangs --hero-overlap below the band, so the band and the page connect. Its
+// content settles in on load (short fade and lift), skipped under
+// prefers-reduced-motion. The light layer is static and decorative.
 const t = site.therapist;
 ---
 
@@ -14,7 +15,7 @@ const t = site.therapist;
   <div class="hero__light" aria-hidden="true"></div>
   <div class="hero__inner">
     <div class="hero__text">
-      <p class="hero__eyebrow">
+      <p class="hero__eyebrow label">
         {t.name}, {t.credentials}<span class="sep" aria-hidden="true">·</span><span class="visually-hidden">, </span>{site.address.city}, Louisiana
       </p>
       <slot />
@@ -29,17 +30,19 @@ const t = site.therapist;
 
 <style>
   .hero {
+    --pad: var(--space-8);
     position: relative;
     isolation: isolate;
-    overflow: hidden;
     background: var(--ph);
-    padding-block: clamp(3rem, 1.5rem + 5vw, 6rem);
+    padding-block: var(--pad);
   }
 
+  /* The light layer is clipped to the band; the photo is not. */
   .hero__light {
     position: absolute;
     inset: 0;
     z-index: -1;
+    overflow: hidden;
     pointer-events: none;
     background: var(--light-shafts);
   }
@@ -53,14 +56,15 @@ const t = site.therapist;
   }
 
   .hero__inner {
-    width: 100%;
-    max-width: var(--wrap);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
     display: grid;
-    gap: var(--space-6);
+    grid-template-columns: var(--grid-page);
+    row-gap: var(--space-5);
     align-items: center;
     animation: settle var(--dur) var(--ease-out) both;
+  }
+
+  .hero__inner > :global(*) {
+    grid-column: content;
   }
 
   @keyframes settle {
@@ -87,20 +91,17 @@ const t = site.therapist;
   }
 
   .hero__eyebrow {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.5;
-    color: var(--muted);
+    margin: 0;
   }
 
   .hero__text :global(h1) {
+    font-size: var(--fs-hero);
+    line-height: 1.02;
     max-width: 12ch;
   }
 
   .hero__text :global(p) {
-    max-width: 34rem;
+    max-width: var(--measure);
   }
 
   .hero__text :global(h1 + p) {
@@ -121,6 +122,9 @@ const t = site.therapist;
   }
 
   .hero__call {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
     color: var(--ink);
     font-weight: 500;
   }
@@ -129,21 +133,50 @@ const t = site.therapist;
     color: var(--link-hover);
   }
 
-  /* Phones and tablets: photo first, at a modest size. */
-  @media (max-width: 859.98px) {
+  /* Phones and tablets: photo first, small, without the caption, which would
+     repeat the name in the line just below it. */
+  @media (max-width: 959.98px) {
+    .hero {
+      --pad: var(--space-6);
+    }
+
     .hero :global(.hero__photo) {
       order: -1;
-      max-width: 240px;
+      max-width: 180px;
+    }
+
+    .hero :global(.hero__photo .photo__caption) {
+      display: none;
     }
   }
 
-  @media (min-width: 860px) {
-    .hero__inner {
-      grid-template-columns: 55fr 45fr;
+  /* Desktop: text in columns 1 to 7, the photo in 8 to 12, hanging below the band. */
+  @media (min-width: 960px) {
+    .hero {
+      padding-bottom: 0;
+      margin-bottom: calc(var(--hero-overlap) + var(--space-4));
+    }
+
+    .hero__text {
+      grid-column: content-start / span 7;
+      grid-row: 1;
+      align-self: center;
+      padding-inline-end: var(--grid-gap);
+      padding-bottom: var(--pad);
     }
 
     .hero :global(.hero__photo) {
-      justify-self: center;
+      grid-column: span 5 / content-end;
+      grid-row: 1;
+      justify-self: end;
+      align-self: end;
+      margin-bottom: calc(-1 * var(--hero-overlap));
+    }
+
+    /* Her name sits on the page ground below the band. */
+    .hero :global(.hero__photo .photo__caption) {
+      position: absolute;
+      top: calc(100% + var(--mat-offset) + var(--space-2));
     }
   }
 </style>

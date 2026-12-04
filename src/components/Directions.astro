@@ -8,7 +8,7 @@ const query = encodeURIComponent(`${site.name}, ${a.street}, ${a.city}, ${a.regi
 const href = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
 ---
 
-<p>
+<p class="link-row">
   <a href={href} target="_blank" rel="noopener noreferrer">
     Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span>
   </a>

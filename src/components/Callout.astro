@@ -1,18 +1,15 @@
 ---
-import Frame from "./Frame.astro";
-// A call to action on a tinted panel, set off from the page.
+// A call to action set off by a gilt rule on the left and space, not a box.
 ---
 
-<Frame as="aside" size="md" tone="tint" class="callout" innerClass="callout__mat prose">
+<aside class="callout prose">
   <slot />
-</Frame>
+</aside>
 
 <style>
   .callout {
     margin-block: var(--space-5);
-  }
-
-  .callout :global(.callout__mat) {
-    padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--gilt);
   }
 </style>

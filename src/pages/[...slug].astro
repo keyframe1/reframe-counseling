@@ -22,6 +22,7 @@ import LicensingBoard from "@/components/LicensingBoard.astro";
 import MethodSteps from "@/components/MethodSteps.astro";
 import Phone from "@/components/Phone.astro";
 import Placeholder from "@/components/Placeholder.astro";
+import PullQuote from "@/components/PullQuote.astro";
 import Section from "@/components/Section.astro";
 import WithPhoto from "@/components/WithPhoto.astro";
 
@@ -73,13 +74,19 @@ const components = {
   MethodSteps,
   Phone,
   Placeholder,
+  PullQuote,
   Section,
   Topics,
   WithPhoto,
 };
 
 const faq = page.slug === "/faq" ? faqSchema(parseFaq(entry.body ?? "")) : null;
-const pageClass = page.slug === "/" ? "page--home" : page.slug === "/what-i-help-with" ? "page--topics" : undefined;
+const pageClasses: Record<string, string> = {
+  "/": "page--home",
+  "/what-i-help-with": "page--topics",
+  "/faq": "page--faq",
+};
+const pageClass = pageClasses[page.slug];
 ---
 
 <BaseLayout page={page}>

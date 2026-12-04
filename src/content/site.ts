@@ -50,7 +50,7 @@ export const site = {
   crisis: {
     short: "In crisis? Call or text 988, any time.",
     full:
-      "Re-Frame Counseling is not a crisis service, and email and messages are not monitored around the clock. If you're in crisis or thinking about harming yourself, call 911, call or text 988 to reach the Suicide and Crisis Lifeline, call CopeLine at 211, or go to your nearest emergency room.",
+      "Re-Frame Counseling is not a crisis service, and email and messages are not monitored around the clock. If you’re in crisis or thinking about harming yourself, call 911, call or text 988 to reach the Suicide and Crisis Lifeline, call CopeLine at 211, or go to your nearest emergency room.",
   },
   insurance: [
     "Aetna",
@@ -113,7 +113,7 @@ export const pages: readonly PageEntry[] = [
     description: "How your health information is used and protected, the limits of confidentiality, and your rights under HIPAA." },
   // Hold until the file and the mailing-list form exist.
   { slug: "/free-resource", nav: "Free Resource", placement: "footer", launch: false,
-    title: "Between Here & What's Next | Re-Frame Counseling",
+    title: "Between Here & What’s Next | Re-Frame Counseling",
     description: "A free guided resource for life transitions, grounded in the Re-Frame Method." },
   { slug: "/resources", nav: "Resources", placement: "footer", launch: false,
     title: "Resources | Re-Frame Counseling",

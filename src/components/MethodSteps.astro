@@ -103,7 +103,7 @@ const { compact = false } = Astro.props;
   .method :global(li) {
     position: relative;
     counter-increment: step;
-    font-size: var(--fs-small);
+    font-size: var(--fs-body);
     line-height: 1.55;
     color: var(--ink);
   }
@@ -121,6 +121,7 @@ const { compact = false } = Astro.props;
     font-family: var(--hf);
     font-weight: var(--hw);
     font-size: 1.75rem;
+    font-variant-numeric: lining-nums;
     line-height: 1;
     color: var(--ink);
   }
@@ -150,7 +151,7 @@ const { compact = false } = Astro.props;
   }
 
   .return__label {
-    font-size: 0.9375rem;
+    font-size: var(--fs-small);
     font-style: italic;
     color: var(--muted);
   }
@@ -288,7 +289,7 @@ const { compact = false } = Astro.props;
   :global(html.js) .method__line path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1.2s var(--ease-out);
+    transition: stroke-dashoffset 700ms var(--ease-out);
   }
 
   :global(html.js) .method.is-in .method__line path {
@@ -297,7 +298,7 @@ const { compact = false } = Astro.props;
 
   :global(html.js) .method__return {
     opacity: 0;
-    transition: opacity var(--dur) var(--ease-out) 900ms;
+    transition: opacity var(--dur) var(--ease-out) 400ms;
   }
 
   :global(html.js) .method.is-in .method__return {

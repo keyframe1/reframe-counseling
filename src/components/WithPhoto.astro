@@ -22,12 +22,17 @@ const { photo, label = "Example photo", priority = true } = Astro.props;
 </div>
 
 <style>
+  /* Text in columns 1 to 7, the photo in 8 to 12. Stacked below 960px. */
   .intro {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: clamp(2rem, 1rem + 3vw, 3.5rem);
+    grid-template-columns: var(--grid-12);
+    row-gap: var(--space-6);
     align-items: center;
     margin-bottom: var(--space-3);
+  }
+
+  .intro > :global(*) {
+    grid-column: content;
   }
 
   .intro__text :global(h1 + p) {
@@ -35,7 +40,15 @@ const { photo, label = "Example photo", priority = true } = Astro.props;
     line-height: 1.5;
   }
 
-  .intro :global(.intro__photo) {
-    justify-self: center;
+  @media (min-width: 960px) {
+    .intro__text {
+      grid-column: content-start / span 7;
+      padding-inline-end: var(--grid-gap);
+    }
+
+    .intro :global(.intro__photo) {
+      grid-column: span 5 / content-end;
+      justify-self: end;
+    }
   }
 </style>

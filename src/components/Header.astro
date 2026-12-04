@@ -37,7 +37,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
       </ul>
     </nav>
     <div class="header__book">
-      <BookButton size="sm" />
+      <BookButton size="sm" quiet />
     </div>
   </div>
 </header>
@@ -273,6 +273,14 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     .nav__list a {
       padding: var(--space-2) 0;
       font-size: 1rem;
+    }
+  }
+
+  /* Short windows (including 200% zoom on a laptop): the header scrolls away
+     instead of sticking, so it doesn't eat the reading space. */
+  @media (max-height: 560px) {
+    .header {
+      position: relative;
     }
   }
 

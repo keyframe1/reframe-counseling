@@ -105,7 +105,7 @@ const shareText = "Therapy in Metairie and across Louisiana";
         await navigator.clipboard.writeText(url);
         say("Link copied");
       } catch {
-        say(`Couldn't copy. The address is ${url.replace(/^https:\/\//, "")}`);
+        say(`Couldn’t copy. The address is ${url.replace(/^https:\/\//, "")}`);
       }
     };
 
@@ -181,9 +181,9 @@ const shareText = "Therapy in Metairie and across Louisiana";
 
   .footer__heading {
     font-family: var(--bf);
-    font-size: 0.8125rem;
+    font-size: var(--fs-label);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--fton);
     margin-bottom: var(--space-1);
@@ -231,7 +231,7 @@ const shareText = "Therapy in Metairie and across Louisiana";
   .footer__share :global(.footer__share-link) {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--tap);
     padding: 0 12px;
     margin: 0;
     border: 0;
@@ -253,8 +253,8 @@ const shareText = "Therapy in Metairie and across Louisiana";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: var(--tap);
+    height: var(--tap);
     opacity: 0.7;
     transition: opacity 0.2s var(--ease-out);
   }
@@ -267,11 +267,12 @@ const shareText = "Therapy in Metairie and across Louisiana";
   .footer__bottom {
     padding-top: var(--space-4);
     border-top: 1px solid var(--fton-line);
-    font-size: 0.875rem;
+    font-size: var(--fs-fine);
   }
 
   .footer__bottom a {
     text-decoration: underline;
+    text-decoration-color: currentColor;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }

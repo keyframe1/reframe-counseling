@@ -10,7 +10,7 @@
   root.classList.add("js");
 
   function init() {
-    var targets = document.querySelectorAll("[data-reveal], .page--topics > .section");
+    var targets = document.querySelectorAll("[data-reveal]");
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {

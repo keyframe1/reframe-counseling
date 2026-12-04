@@ -18,8 +18,10 @@ npm-debug.log*
 .DS_Store
 .idea/
 
-# local Claude Code config
-.claude/
+# local Claude Code config; the Impeccable skill and agents are shared
+.claude/*
+!.claude/skills/
+!.claude/agents/
 
 # original phone photos (large); web versions live in src/assets/photos
 content/*.heic

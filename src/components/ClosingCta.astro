@@ -3,40 +3,96 @@ import { site } from "@/content/site";
 import BookButton from "./BookButton.astro";
 import Fanlight from "./Fanlight.astro";
 
-// The closing band before the footer on every page: the small fanlight, the
-// consultation line from the copy, and the booking button.
+// The closing block before the footer on every page, left-aligned on the grid:
+// a small fanlight in the heading columns, then the consultation line from the
+// copy, the booking button and a text link to call.
 ---
 
 <aside class="closing" aria-label="Free consultation">
-  <Fanlight />
-  <p class="closing__line">{site.booking.invite}</p>
-  <BookButton />
+  <div class="closing__inner">
+    <Fanlight class="closing__fan" />
+    <div class="closing__text">
+      <p class="closing__line">{site.booking.invite}</p>
+      <div class="closing__actions">
+        <BookButton />
+        <a class="closing__call" href={`tel:${site.phone.tel}`}>or call {site.phone.display}</a>
+      </div>
+    </div>
+  </div>
 </aside>
 
 <style>
   .closing {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--section-pad) var(--gutter);
-    text-align: center;
-    background:
-      linear-gradient(var(--line), var(--line)) top center / min(calc(var(--wrap) - 2 * var(--gutter)), calc(100% - 2 * var(--gutter))) 1px no-repeat,
-      var(--bg);
+    display: grid;
+    grid-template-columns: var(--grid-page);
+    padding-bottom: var(--section-pad);
+    background: var(--bg);
+  }
+
+  .closing__inner {
+    grid-column: content;
+    display: grid;
+    grid-template-columns: var(--grid-12);
+    row-gap: var(--space-4);
+    align-items: end;
+    padding-top: var(--section-pad);
+    border-top: 1px solid var(--line);
   }
 
   /* No hairline when the page already ends on a blush band. */
-  :global(.page:has(> .section:nth-of-type(even):last-child)) + .closing {
-    background: var(--bg);
+  :global(.page:has(> .section:nth-of-type(even):last-child)) + .closing .closing__inner {
+    border-top: 0;
+  }
+
+  .closing__inner > :global(*) {
+    grid-column: content;
+  }
+
+  .closing :global(.closing__fan) {
+    width: 72px;
+  }
+
+  .closing__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
   }
 
   .closing__line {
     font-size: var(--fs-lede);
-    max-width: 34rem;
+    max-width: var(--measure);
   }
 
-  .closing :global(.btn) {
-    align-self: center;
+  .closing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .closing__call {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .closing__call:hover {
+    color: var(--link-hover);
+  }
+
+  @media (min-width: 960px) {
+    .closing :global(.closing__fan) {
+      grid-column: content-start / body-start;
+      grid-row: 1;
+      align-self: start;
+      margin-top: 0.4em;
+    }
+
+    .closing__text {
+      grid-column: body-start / content-end;
+      grid-row: 1;
+    }
   }
 </style>

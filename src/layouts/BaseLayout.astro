@@ -5,6 +5,10 @@ import { site, type PageEntry } from "@/content/site";
 import { practiceSchema } from "@/lib/schema";
 import { indexable } from "@/lib/indexable";
 import { og } from "@/lib/og";
+// The two faces seen above the fold, preloaded so text doesn't swap late.
+// Same files the Fontsource CSS loads, so the browser fetches each once.
+import gildaFont from "@fontsource/gilda-display/files/gilda-display-latin-400-normal.woff2?url";
+import gantariFont from "@fontsource/gantari/files/gantari-latin-400-normal.woff2?url";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SkipLink from "@/components/SkipLink.astro";
@@ -47,6 +51,8 @@ const robots = !indexable || props.noindex ? "noindex, nofollow" : undefined;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og.image} />
     <meta name="twitter:image:alt" content={og.alt} />
+    <link rel="preload" href={gildaFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={gantariFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />

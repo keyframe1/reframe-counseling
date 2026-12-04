@@ -1,15 +1,18 @@
 ---
 import { site } from "@/content/site";
 
+// `quiet` is the outlined version for the header, so the page's own button is
+// the one filled button in view.
 interface Props {
   size?: "md" | "sm";
+  quiet?: boolean;
   class?: string;
 }
 
-const { size = "md", class: className } = Astro.props;
+const { size = "md", quiet = false, class: className } = Astro.props;
 ---
 
-<a class:list={["btn", `btn--${size}`, className]} href={site.booking.url}>{site.booking.label}</a>
+<a class:list={["btn", `btn--${size}`, { "btn--quiet": quiet }, className]} href={site.booking.url}>{site.booking.label}</a>
 
 <style>
   .btn {
@@ -18,7 +21,7 @@ const { size = "md", class: className } = Astro.props;
     justify-content: center;
     align-self: flex-start;
     min-height: 48px;
-    padding: 0 22px;
+    padding: 0 var(--space-4);
     font-family: var(--bf);
     font-weight: 600;
     font-size: 1rem;
@@ -28,7 +31,8 @@ const { size = "md", class: className } = Astro.props;
     border-radius: var(--r);
     background: var(--accent);
     color: var(--on);
-    transition: background-color 0.15s ease;
+    border: 1.25px solid var(--accent);
+    transition: background-color 0.15s var(--ease-out);
   }
 
   .btn:hover {
@@ -37,8 +41,17 @@ const { size = "md", class: className } = Astro.props;
   }
 
   .btn--sm {
-    min-height: 44px;
-    padding: 0 18px;
-    font-size: 0.9375rem;
+    min-height: var(--tap);
+    padding: 0 var(--space-3);
+  }
+
+  .btn--quiet {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .btn--quiet:hover {
+    background: var(--ph);
+    color: var(--ink);
   }
 </style>

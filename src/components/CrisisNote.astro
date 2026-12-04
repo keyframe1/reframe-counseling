@@ -21,19 +21,17 @@ const { variant = "panel" } = Astro.props;
 }
 
 <style>
+  /* Contact page: set off by a plum rule and space, like the callouts, not a box. */
   .crisis--panel {
     margin-block: var(--space-5) var(--space-3);
-    padding: var(--space-4) var(--space-5);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-left: 6px solid var(--ftbg);
-    border-radius: var(--r-box);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 3px solid var(--ftbg);
   }
 
   /* Footer: no box, a gilt rule on the left, full-strength text. Links stay
      underlined so the numbers read as tappable. */
   .crisis--footer {
-    max-width: 90ch;
+    max-width: var(--measure);
     padding-left: var(--space-4);
     border-left: 2px solid var(--gilt-on-dark);
     color: var(--fton);
@@ -46,6 +44,7 @@ const { variant = "panel" } = Astro.props;
   .crisis.crisis--footer :global(a) {
     font-weight: 600;
     text-decoration: underline;
+    text-decoration-color: currentColor;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
   }

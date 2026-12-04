@@ -1,12 +1,35 @@
 ---
-// A page section. On content pages sections run full width and alternate
-// between the page ground and a blush band (see .page in global.css).
+// A page section on the 12-column grid (see .page and .section in global.css).
+// On content pages sections run full width and alternate between the page
+// ground and a blush band.
+//
+// When the section starts with an h2, the h2 (and the optional `label` above
+// it) goes in a heading column on the left, columns 1 to 4, and the rest in
+// columns 5 to 12. `layout="stack"` keeps the heading above instead, for
+// content that runs on the full grid itself (the topic and fact lists).
+// `label` is a short marginal note in small caps, taken from existing copy.
 interface Props {
   id?: string;
+  label?: string;
+  layout?: "split" | "stack";
 }
-const { id } = Astro.props;
+const { id, label, layout = "split" } = Astro.props;
+
+const html = (await Astro.slots.render("default")).trim();
+// MDX renders "## Heading" as <h2 id="…">…</h2>; split it off if it comes first.
+const match = /^<h2\b[^>]*>[\s\S]*?<\/h2>/.exec(html);
+const heading = match?.[0];
+const body = heading ? html.slice(heading.length).trim() : html;
 ---
 
-<section class="section prose" id={id}>
-  <slot />
+<section class:list={["section", `section--${heading ? layout : "plain"}`]} id={id}>
+  {
+    heading && (
+      <div class="section__head">
+        {label && <p class="label">{label}</p>}
+        <Fragment set:html={heading} />
+      </div>
+    )
+  }
+  <div class="section__body prose" set:html={body} />
 </section>

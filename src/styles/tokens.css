@@ -50,7 +50,6 @@
   --focus-on-dark: #f3d9a0;
   --notice-bg: #f6ecd8;
   --notice-line: #9b7b45;
-  --shadow-soft: 0 1px 2px rgba(74, 44, 58, 0.06), 0 18px 40px -18px rgba(74, 44, 58, 0.22);
 
   /* Type: Gilda Display for h1 and h2 only, Gantari for everything else */
   --hf: "Gilda Display", Georgia, serif;
@@ -58,12 +57,20 @@
   --hw: 400;
   --fs-body: 1.125rem;    /* 18px */
   --fs-small: 1rem;       /* 16px */
+  --fs-hero: clamp(2.75rem, 1.7rem + 4.4vw, 4.75rem);  /* Home h1, leading 1.02 */
   --fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
   --fs-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.25rem);
+  --fs-h2-side: clamp(1.75rem, 1.6rem + 0.4vw, 2rem); /* an h2 in the 4-column heading column */
   --fs-h3: clamp(1.2rem, 1.12rem + 0.35vw, 1.35rem);
   --fs-lede: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
+  --fs-quote: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); /* the Home pull quote */
+  --fs-topic: clamp(1.75rem, 1.65rem + 0.4vw, 2rem);   /* topic names: Gilda, 28px and up */
+  --fs-numeral: 2.75rem;  /* large step numerals */
+  --fs-label: 0.8125rem;  /* marginalia and fact terms: Gantari caps, letterspaced */
+  --fs-fine: 0.875rem;    /* footer bottom bar */
+  --tracking-label: 0.08em;
   --lh: 1.6;
-  --measure: 65ch;
+  --measure: 34em;        /* about 66 characters of Gantari; 65ch ran to 90 */
 
   /* Shape and space */
   --r: 6px;               /* buttons, menu toggle (d03 had 999px pills) */
@@ -80,7 +87,28 @@
   --space-5: 2rem;
   --space-6: 3rem;
   --space-7: clamp(3rem, 2rem + 4vw, 4.5rem);
-  --section-pad: clamp(4rem, 2.6rem + 3.7vw, 6rem);   /* 64px phones, 96px desktop */
+  --space-8: clamp(4rem, 2.6rem + 3.7vw, 6rem);
+  --section-pad: var(--space-8);   /* 64px phones, 96px desktop */
+  --tap: 44px;            /* minimum tap target */
+  --mat-offset: 14px;     /* the gilt line behind photos */
+  --hero-overlap: 48px;   /* how far the hero photo hangs below the blush band */
+
+  /* The 12-column grid. Content is 4 + 8 columns: headings and labels on the
+     left, text on the right. --grid-page adds a gutter track each side for
+     full-width bands; --grid-12 is the same columns inside the content width.
+     No column gaps, so both line up exactly: the left item pads its own end
+     by --grid-gap instead. */
+  --col: calc((var(--wrap) - 2 * var(--gutter)) / 12);
+  --grid-page:
+    [full-start] minmax(var(--gutter), 1fr)
+    [content-start] repeat(4, minmax(0, var(--col)))
+    [body-start] repeat(8, minmax(0, var(--col)))
+    [content-end] minmax(var(--gutter), 1fr) [full-end];
+  --grid-12:
+    [content-start] repeat(4, minmax(0, 1fr))
+    [body-start] repeat(8, minmax(0, 1fr))
+    [content-end];
+  --grid-gap: var(--space-5);
 
   /* Motion: small, ease-out, never looping */
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);

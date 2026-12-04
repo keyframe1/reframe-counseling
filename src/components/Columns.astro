@@ -8,31 +8,31 @@
 </div>
 
 <style>
+  /* Two columns on the 12-column grid: 1 to 6 and 7 to 12, a hairline between. */
   .columns {
     display: grid;
-    gap: var(--space-6);
+    grid-template-columns: var(--grid-12);
+    row-gap: var(--space-6);
     max-width: none;
   }
 
   .columns > :global(*) {
+    grid-column: content;
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
   }
 
   @media (min-width: 760px) {
-    .columns {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0;
-    }
-
     .columns > :global(:first-child) {
-      padding-right: var(--space-7);
+      grid-column: content-start / span 6;
+      padding-inline-end: var(--space-7);
     }
 
     .columns > :global(* + *) {
-      padding-left: var(--space-7);
-      border-left: 1px solid var(--line);
+      grid-column: span 6 / content-end;
+      padding-inline-start: var(--space-7);
+      border-inline-start: 1px solid var(--line);
     }
   }
 </style>
