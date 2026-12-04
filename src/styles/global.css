@@ -149,6 +149,11 @@ strong {
   margin-top: var(--space-3);
 }
 
+/* More room for a heading that follows the method path or a step row. */
+.prose :is(.method, .flow) + h3 {
+  margin-top: var(--space-6);
+}
+
 /* Content pages: a grid with a centered content column and full-width bands. */
 .page.prose {
   display: grid;

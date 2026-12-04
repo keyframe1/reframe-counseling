@@ -78,33 +78,31 @@ export type PageEntry = {
   nav: string;
   title: string;
   description: string;
-  placement: "header" | "footer";
+  // header: main nav. footer: footer links. none: linked elsewhere (Home is the logo).
+  placement: "header" | "footer" | "none";
   launch: boolean;
 };
 
 // Titles stay under about 60 characters, descriptions under about 155.
 export const pages: readonly PageEntry[] = [
-  { slug: "/", nav: "Home", placement: "header", launch: true,
+  { slug: "/", nav: "Home", placement: "none", launch: true,
     title: "Therapy in Metairie, LA | Re-Frame Counseling",
     description: "Melissa Robles, M.Ed., LPC, offers therapy for trauma, anxiety, depression, grief and life changes in Metairie and by telehealth across Louisiana." },
   { slug: "/about", nav: "About", placement: "header", launch: true,
     title: "About Melissa Robles, M.Ed., LPC | Re-Frame Counseling",
-    description: "Licensed Professional Counselor in Louisiana, EMDR Trained, born and raised in the New Orleans area. Melissa's background and approach." },
+    description: "Licensed Professional Counselor in Louisiana, EMDR Trained, born and raised in the New Orleans area. Her background, the Re-Frame Method and what to expect." },
   { slug: "/what-i-help-with", nav: "What I Help With", placement: "header", launch: true,
     title: "Trauma, Anxiety, Grief and More | Re-Frame Counseling",
     description: "Therapy for trauma and PTSD, anxiety and panic, depression, grief, life transitions, relationship concerns and sexual abuse support in Metairie, LA." },
-  { slug: "/how-therapy-works", nav: "How Therapy Works", placement: "header", launch: true,
-    title: "How Therapy Works: The Re-Frame Method",
-    description: "Notice, Understand, Re-Frame, Respond, Repeat. How sessions work, what to expect, and the approaches Melissa uses, including EMDR and CBT." },
   { slug: "/fees-insurance", nav: "Fees & Insurance", placement: "header", launch: true,
     title: "Fees & Insurance | Re-Frame Counseling",
     description: "$150 per 60-minute session, a sliding scale if eligible, and in-network with Aetna, Anthem, BlueCross and BlueShield, Cigna, Optum and more." },
-  { slug: "/faq", nav: "FAQ", placement: "header", launch: true,
-    title: "FAQ | Re-Frame Counseling",
-    description: "Who Melissa sees, licensing, cost, cancellations, EMDR, telehealth, confidentiality, and what to do in a crisis." },
   { slug: "/contact", nav: "Contact", placement: "header", launch: true,
     title: "Contact | Re-Frame Counseling, Metairie",
     description: "Call (504) 613-0063, email, or book a free 15-minute consultation. Office at 3200 N. Turnbull Dr., Metairie, LA 70002." },
+  { slug: "/faq", nav: "FAQ", placement: "footer", launch: true,
+    title: "FAQ | Re-Frame Counseling",
+    description: "Who Melissa sees, licensing, cost, cancellations, EMDR, telehealth, confidentiality, and what to do in a crisis." },
   { slug: "/first-session", nav: "Your First Session", placement: "footer", launch: true,
     title: "Your First Session | Re-Frame Counseling",
     description: "What happens before, during and after your first 60-minute session, in person in Metairie or by telehealth anywhere in Louisiana." },

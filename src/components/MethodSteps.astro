@@ -55,6 +55,15 @@
     pointer-events: none;
   }
 
+  /* One continuous line from the center of node 1 to the center of node 5; the
+     circle fills sit on top of it, so it reads as edge to edge. The SVG is 2px
+     on its short side, so the stroke stays 1.25px without non-scaling-stroke,
+     which would break the stroke-dasharray draw-in (it left gaps and stubs). */
+  .method .method__line path {
+    vector-effect: none;
+    stroke-linecap: butt;
+  }
+
   .method :global(ol) {
     position: relative;
     list-style: none;

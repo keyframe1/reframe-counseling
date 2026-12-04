@@ -35,9 +35,11 @@ Preview phase. The site deploys to a Vercel URL so Melissa can review it. It mus
 
 ## Pages
 
-Header nav (7): Home `/`, About `/about`, What I Help With `/what-i-help-with`, How Therapy Works `/how-therapy-works`, Fees & Insurance `/fees-insurance`, FAQ `/faq`, Contact `/contact`, plus the "Book a Free Consultation" button.
+Header nav (4): About `/about`, What I Help With `/what-i-help-with`, Fees & Insurance `/fees-insurance`, Contact `/contact`, plus the "Book a Free Consultation" button. The logo links to Home `/`. Nav and footer placement come from the `placement` flag in `site.ts` (`header`, `footer`, or `none` for Home).
 
-Footer links: Your First Session `/first-session`, Intake Paperwork `/intake`, Privacy & HIPAA `/privacy`. Free Resource `/free-resource` and Resources `/resources` exist in `site.ts` with `launch: false`: don't build routes for them yet.
+Footer links: FAQ `/faq`, Your First Session `/first-session`, Intake Paperwork `/intake`, Privacy & HIPAA `/privacy`.
+
+How Therapy Works was merged into About as the "My approach" section (`/about#approach`). `/how-therapy-works` redirects there with a 308 in `vercel.json`. Free Resource `/free-resource` and Resources `/resources` exist in `site.ts` with `launch: false`: don't build routes for them yet.
 
 ## Design: Transom
 

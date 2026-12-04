@@ -47,4 +47,8 @@ Each decision with its reason. Newest at the bottom.
 - **What I Help With has hairline rows and no blush bands.** Two layouts on one page (bands plus editorial rows) fought each other, and the hairlines already give the long page its structure.
 - **Closing band line is "Start with a free 15-minute consultation."**, word for word from the copy (Home and FAQ), kept in `site.booking.invite`.
 - **The line in the method path draws with stroke-dashoffset, the nodes fade up 80ms apart.** Plays once. The vertical (phone) version uses its own SVG so the line can run node to node.
+- **Header nav cut to four links plus the Book button.** About, What I Help With, Fees & Insurance, Contact. Home is the logo, FAQ moved to the footer. Fewer choices for someone already anxious about reaching out. Placement lives in `site.ts` (`placement: "none"` for Home).
+- **How Therapy Works merged into About as "My approach" (`#approach`).** The method and what to expect read better next to who she is. The page's h1 ("Change happens one honest step at a time.") and its "My approaches" list were not carried over: the bio and "At a glance" already name EMDR, CBT and Solution-Focused Therapy. `/how-therapy-works` gets a permanent (308) redirect to `/about#approach`.
+- **About's booking button under "At a glance" removed.** The closing band right after it already has one.
+- **Method line drawn without non-scaling-stroke.** Chrome measures `stroke-dasharray` in screen space when `vector-effect: non-scaling-stroke` is on, so the draw-in left gaps and stubs. The line SVGs are 2px on their short side, so the stroke stays 1.25px without it.
 
