@@ -249,6 +249,6 @@ House rules, adopted 2026-12-04. Every visual change follows them. Run `/impecca
 - **Oldstyle numerals and true small caps only where the font supports them; Gantari doesn't, so labels use small capitals sparingly.** Faking either with synthesized glyphs looks thin, so labels are real capitals at 13px, kept to fact terms and the hero's name line.
 - **The logo wordmark may use Gilda under 28px.** It's part of the logo lockup, read as a mark rather than as text.
 - **Footer, captions and legal text may be 16px; body text stays 18px or more.** They're secondary text that people scan or look up, not read at length.
-- **Hero name line:** the one label left above a heading (the hero h1). On phones it's the only place her name and credentials show above the fold, since the photo caption is hidden there. Pending Anthony's call.
+- **Hero name line:** the one label left above a heading (the hero h1). On phones it's the only place her name and credentials show above the fold, since the photo caption is hidden there. Kept by Anthony's call (2026-12-04).
 - **The "What I Help With" page name:** Title Case, as set by the copy doc.
 - **Vercel Web Analytics:** loads from `va.vercel-scripts.com`. It's the one third-party script, approved in CLAUDE.md.

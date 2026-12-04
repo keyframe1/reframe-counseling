@@ -76,7 +76,7 @@ Each decision with its reason. Newest at the bottom.
 
 ## UI follow-up (2026-12-04)
 
-- **No eyebrow labels above h2s.** The left heading column already marks each section, and labels above headings read as a template habit. Removed from `Section.astro` (the `label` prop is gone) and Home's Fees, Visit and Good to know. The hero's name line stays for now: on phones it's the only place her name and credentials show above the fold.
+- **No eyebrow labels above h2s.** The left heading column already marks each section, and labels above headings read as a template habit. Removed from `Section.astro` (the `label` prop is gone) and Home's Fees, Visit and Good to know. The hero's name line stays, by Anthony's call (2026-12-04): on phones it's the only place her name and credentials show above the fold. It's listed as an allowed exception in DESIGN.md.
 - **Phone bottom bar waits for the page's own Book button to leave the view.** One filled button per screen view, sticky bars included. An IntersectionObserver watches every filled Book button in `main` (hero and closing block), and pages without a hero button also wait for 200px of scroll. A class set in `reveal.js` before first paint keeps it from flashing; without JS it's always shown.
 - **"Book a free consultation" in sentence case**, matching the house standard. `content/copy.md` is a snapshot and still has Title Case; the Claude Doc needs the same edit.
 - **Book links say "(opens Headway)" to screen readers only.** Visually hidden text inside each link, from `site.booking.leaves`. The links open in the same tab, unchanged. This closes critique F21 without visible new copy.

@@ -88,7 +88,7 @@ Re-run on Home, About and What I Help With after dropping eyebrows, the bottom b
 | 5 | Implementation integrity | 4 | `kicker-above-heading` is gone. |
 
 - **Detector, remaining:**
-  - `hero-eyebrow-chip` on Home: the hero's name line. Kept for now as a listed exception (it's where her name and credentials show above the fold on phones). Needs Anthony's call.
+  - `hero-eyebrow-chip` on Home: the hero's name line. Kept by Anthony's call, as a listed exception in DESIGN.md (it's where her name and credentials show above the fold on phones).
   - `cream-palette`: the brand ground.
   - `bounce-easing` (advisory): from Astro's dev toolbar, not the site. False positive, not in the build.
 - **[P2] Bottom bar showed at the top of Home on phones.** At 375px the hero's Book button starts below the fold, so "out of view" was true before anyone scrolled. *Fixed:* the bar waits until the hero button has been scrolled past (checked on scroll, since a jump from the bottom to the top skips the observer).
