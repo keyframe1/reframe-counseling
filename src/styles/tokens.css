@@ -41,14 +41,15 @@
   --fs-h3: clamp(1.2rem, 1.12rem + 0.35vw, 1.35rem);
   --fs-lede: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
   --lh: 1.6;
-  --measure: 68ch;
+  --measure: 65ch;
 
   /* Shape and space */
-  --r: 999px;             /* pills: buttons, menu toggle */
+  --r: 6px;               /* buttons, menu toggle (d03 had 999px pills) */
   --r-box: 14px;          /* panels with more than one line of text */
-  --r-lg: 28px;           /* the hero panel */
-  --r-sm: 4px;            /* focus rings, photos inside their mat */
+  --r-lg: 28px;           /* large panels (404) */
+  --r-sm: 4px;            /* focus rings, photos */
   --wrap: 1120px;
+  --wrap-wide: 1320px;    /* header row */
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
   --space-1: 0.5rem;
   --space-2: 0.75rem;
@@ -57,7 +58,14 @@
   --space-5: 2rem;
   --space-6: 3rem;
   --space-7: clamp(3rem, 2rem + 4vw, 4.5rem);
+  --section-pad: clamp(4rem, 2.6rem + 3.7vw, 6rem);   /* 64px phones, 96px desktop */
 
-  /* Fanlight: stroke width in px, kept thin at any size */
+  /* Motion: small, ease-out, never looping */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 600ms;
+  --rise: 12px;
+  --stagger: 80ms;
+
+  /* Fanlight: stroke width in px, kept thin at any size. --gilt is the color. */
   --fanlight-stroke: 1.25;
 }

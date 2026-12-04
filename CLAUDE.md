@@ -13,7 +13,7 @@ Preview phase. The site deploys to a Vercel URL so Melissa can review it. It mus
 - Page copy lives in an Astro content collection: `src/content/pages/*.mdx` (via `@astrojs/mdx`), split from `content/copy.md`. Shared facts (phone, address, hours, license, insurance list, booking link, page titles) live in `src/content/site.ts` and are imported, never retyped.
 - Styling: CSS custom properties in `src/styles/tokens.css` plus scoped `<style>` in `.astro` components. No Tailwind. Components never hard-code colors or font names.
 - Fonts: self-hosted through Fontsource (`@fontsource/brygada-1918`, `@fontsource/commissioner`). No Google Fonts requests at runtime.
-- JavaScript: none by default. A component ships JS only when it needs it (the mobile menu), and stays small.
+- JavaScript: none by default. Two small scripts only: the mobile menu (in `Header.astro`) and the scroll reveal (`public/reveal.js`, loaded in `<head>` so its `.js` class is set before first paint). No animation libraries.
 - Hosting: Vercel (static). Security headers in `vercel.json`. DNS at GoDaddy (untouched until launch).
 - Analytics: Vercel Web Analytics only (`@vercel/analytics`).
 - Later: Keystatic as an editor so Melissa can change hours, insurance and wording herself. Keep content in the collection format Keystatic reads (Markdown/MDX with frontmatter) so it can be added without restructuring.
@@ -41,17 +41,19 @@ Footer links: Your First Session `/first-session`, Intake Paperwork `/intake`, P
 
 ## Design: Transom
 
-Transom (`d03` in `docs/design-directions.json`) replaced Frame Shop (`d01`) on 2026-12-04. Melissa hasn't signed off, so expect tweaks after her feedback, and keep the design system swappable through tokens: every color and font in components comes from `src/styles/tokens.css`, so a tweak is a one-file edit. The Frame Shop boards in `docs/design-reference/` are kept for history only.
+Transom (`d03` in `docs/design-directions.json`) replaced Frame Shop (`d01`) on 2026-12-04, with a visual pass the same day. Melissa hasn't signed off, so expect tweaks after her feedback, and keep the design system swappable through tokens: every color and font in components comes from `src/styles/tokens.css`, so a tweak is a one-file edit. The Frame Shop boards in `docs/design-reference/` are kept for history only.
 
-- Fonts: Gilda Display (400) for h1 and h2 only. Gantari (400, 500, 600) for h3, body, nav, buttons and labels. Body 18px minimum, line-height 1.6. The logo wordmark also uses Gilda Display.
-- Colors (d03): ground `#fbf6f2`, ink `#4a2c3a`, muted `#74566a`, accent `#4a2c3a`, line `#ddbfb4`, tint `#f1e2dc`, footer `#4a2c3a` with `#fbf6f2` text. Link `#88554b` (d03's `#8f5a50` darkened to pass 4.5:1 on the tint). Muted gilt `#9b7b45` for the fanlight strokes (3:1 on the ground and tint).
-- Shape: pill buttons (`--r: 999px`), soft rounded panels (`--r-box`, `--r-lg` for the hero).
-- Signature: the transom fanlight (`Fanlight.astro`), a thin half-circle arch with radiating glazing bars in muted gilt, inline SVG. Large above the hero photo, small as the divider at the top of each `Section`. Keep it subtle.
-- `Frame.astro` is now a soft panel (surface or tint), kept under the same name so imports didn't change.
-- Re-Frame Method: five small panels. Step 3 (Re-Frame) gets a gilt border on the tint.
-- Logo mark: a small arched window with "R" inside. Her real logo replaces it later.
-- Motion: one moment only, the hero panel settling in on load (short fade and lift). Nothing else animates. Respect `prefers-reduced-motion`.
-- Responsive: check at 375px. On phones the hero photo comes first with a smaller fanlight.
+- Fonts: Gilda Display (400) for h1, h2, the topic names in the editorial lists (h3), large numerals and the logo wordmark. Gantari (400, 500, 600) for everything else: other h3s, body, nav, buttons, labels. Body 18px minimum, line-height 1.6, text max 65ch.
+- Colors (d03): ground `#fbf6f2`, ink `#4a2c3a`, muted `#74566a`, accent `#4a2c3a`, line `#ddbfb4`, blush `#f1e2dc` (`--ph`), footer `#4a2c3a` with `#fbf6f2` text. Link `#88554b` (d03's `#8f5a50` darkened to pass 4.5:1 on blush). Muted gilt `--gilt` `#9b7b45` for the fanlight, the photo mat line, the active nav underline and the method path (3:1 on ground and blush).
+- Shape: buttons and the menu toggle 6px radius (`--r`). Panels `--r-box`. Photos 4px.
+- Fanlight motif: drawn from code in `src/lib/fanlight.ts` (outer semicircle, inner arc at 88%, hub, 7 equal spokes, 1.25px non-scaling stroke in `--gilt`). Used in two places only: inside the logo, and once per page (56px) above the closing call to action. Not in section dividers, not over the hero.
+- Logo: an arch-topped door in `--ink` with a small fanlight in the arch and "R" in Gilda Display. `LogoMark.astro` and the favicon (`src/pages/favicon.svg.ts`) use the same geometry. Wordmark in Gilda Display, "Metairie, LA" in Gantari caps, letterspaced 0.08em. Her real logo replaces it later.
+- Header: logo left, nav and Book button right in one row from 1200px. Below that, a disclosure Menu button and the Book button stay visible (on phones the Book button gets its own row).
+- Home hero: a full-width blush band, text 55% and photo 45%, photo first on phones. Photos are plain rectangles with a thin gilt line offset 14px down and right behind them.
+- Page rhythm: content pages are a grid with full-width bands (`.page` in `global.css`). `Section`s alternate ground and blush, padding 64px on phones to 96px on desktop. What I Help With is the exception: an editorial two-column list with hairlines and no bands. Every page ends with `ClosingCta.astro` (fanlight, the consultation line from `site.booking.invite`, the Book button).
+- Re-Frame Method: a connected path of five numbered nodes (vertical on phones), step 3 filled blush with a gilt ring, and a return loop labeled "and again". What to expect: a four-column row with hairlines and large numerals. `Topics.astro` turns a "Topic: description" Markdown list into the editorial two-column list, splitting at the colon.
+- Motion: the hero settles in on load, and a few things fade up once as they scroll into view (method path and its line drawing, What to expect, topic lists, What I Help With rows). 400 to 700ms, 12px at most, ease-out, nothing loops or parallaxes. Content is fully visible without JS, and under `prefers-reduced-motion` nothing moves.
+- Responsive: check at 1440px and 375px.
 
 ## Search and AI visibility
 

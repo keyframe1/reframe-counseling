@@ -149,6 +149,130 @@ strong {
   margin-top: var(--space-3);
 }
 
+/* Content pages: a grid with a centered content column and full-width bands. */
+.page.prose {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [content-start] minmax(0, calc(var(--wrap) - 2 * var(--gutter)))
+    [content-end] minmax(var(--gutter), 1fr) [full-end];
+  row-gap: var(--space-4);
+  align-content: start;
+  padding-block: var(--space-6) var(--section-pad);
+}
+
+.page > * {
+  grid-column: content;
+}
+
+.page > .bleed,
+.page > .section {
+  grid-column: full;
+}
+
+.page--home.prose {
+  padding-top: 0;
+}
+
+/* Sections: generous padding, alternating ground and blush bands. */
+.page > .section {
+  --band: var(--bg);
+  padding-block: var(--section-pad);
+  padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
+  background: var(--band);
+}
+
+.page > .section:nth-of-type(even) {
+  --band: var(--ph);
+}
+
+/* A hairline where a section on the page ground follows other page-ground content. */
+.page > :not(.section, .hero) + .section:nth-of-type(odd) {
+  background:
+    linear-gradient(var(--line), var(--line)) top center / min(calc(var(--wrap) - 2 * var(--gutter)), calc(100% - 2 * var(--gutter))) 1px no-repeat,
+    var(--band);
+}
+
+/* A page that ends on a section runs straight into the closing band. */
+.page:has(> .section:last-child) {
+  padding-bottom: 0;
+}
+
+/* What I Help With: an editorial list. Topic on the left, text on the right,
+   hairlines between rows, no bands. */
+.page--topics > .section,
+.page--topics > .section:nth-of-type(even),
+.page--topics > :not(.section, .hero) + .section:nth-of-type(odd) {
+  grid-column: content;
+  padding: var(--space-6) 0;
+  background: none;
+  border-top: 1px solid var(--line);
+  transition: border-color 0.3s var(--ease-out);
+}
+
+@media (hover: hover) and (min-width: 860px) {
+  .page--topics > .section:hover {
+    border-top-color: var(--gilt);
+  }
+}
+
+@media (min-width: 860px) {
+  .page--topics > .section {
+    display: grid;
+    grid-template-columns: 35% minmax(0, 1fr);
+    column-gap: var(--space-6);
+    /* No row gap: the heading spans many implicit rows; spacing comes from margins. */
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .page--topics > .section > * {
+    grid-column: 2;
+  }
+
+  .page--topics > .section > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 30;
+    margin-top: 0;
+  }
+
+  .page--topics > .section > * + * {
+    margin-top: var(--space-4);
+  }
+
+  .page--topics > .section > h2 + * {
+    margin-top: 0;
+  }
+}
+
+/* Scroll reveal. The hidden state applies only after /reveal.js has set .js on
+   <html>, which it skips under reduced motion or without IntersectionObserver,
+   so content is always visible without JavaScript. The script adds .is-in to a
+   [data-reveal] container once, and sets --i on each item for the stagger.
+   data-reveal="items" reveals the container's list items; "self" the element. */
+html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="self"], .page--topics > .section) {
+  opacity: 0;
+  transform: translateY(var(--rise));
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    border-color 0.3s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger)), calc(var(--i, 0) * var(--stagger)), 0s;
+}
+
+html.js :is([data-reveal="items"].is-in > :is(ol, ul) > li, [data-reveal="self"].is-in, .page--topics > .section.is-in) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="self"], .page--topics > .section) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

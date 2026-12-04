@@ -1,0 +1,83 @@
+---
+// An editorial two-column list. Wraps a Markdown bullet list in the page's MDX
+// and splits each item at its first colon: the part before becomes the topic
+// (an h3 on the left), the rest the description (on the right). The wording
+// stays in the content file; nothing is retyped here. An item without a colon
+// is shown as a description only.
+interface Topic {
+  title: string | null;
+  body: string;
+}
+
+const html = await Astro.slots.render("default");
+const items: string[] = [...html.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]?.trim() ?? "");
+const topics: Topic[] = items.map((item) => {
+  const at = item.indexOf(":");
+  if (at === -1) return { title: null, body: item };
+  return { title: item.slice(0, at).trim(), body: item.slice(at + 1).trim() };
+});
+---
+
+<div class="topics" data-reveal="items">
+  <ul>
+    {
+      topics.map((t) => (
+        <li>
+          {t.title && <h3 set:html={t.title} />}
+          <p set:html={t.body} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .topics {
+    max-width: none;
+  }
+
+  .topics ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: none;
+    display: block;
+  }
+
+  .topics li {
+    display: grid;
+    gap: var(--space-1) var(--space-6);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .topics li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topics h3 {
+    font-family: var(--hf);
+    font-weight: var(--hw);
+    font-size: clamp(1.35rem, 1.2rem + 0.5vw, 1.6rem);
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  /* The copy continues in lower case after the colon; start the line with a capital. */
+  .topics p::first-letter {
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 860px) {
+    .topics li {
+      grid-template-columns: 35% minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  @media (hover: hover) and (min-width: 860px) {
+    .topics li:hover {
+      border-top-color: var(--gilt);
+    }
+  }
+</style>

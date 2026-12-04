@@ -1,82 +1,284 @@
 ---
-// The Re-Frame Method as five small panels. Wraps the ordered list
-// from the page's MDX, so the step wording stays in the content file.
-// Step 3 (Re-Frame) gets the gilt border.
+// The Re-Frame Method as a connected path: five numbered nodes on a line
+// (a vertical timeline on smaller screens), with a return loop from step 5
+// back toward step 1 to show it's a cycle. Wraps the ordered list from the
+// page's MDX, so the step wording stays in the content file.
+// Step 3 (Re-Frame) is the emphasized node.
 ---
 
-<div class="method">
+<div class="method" data-reveal="items">
+  <svg class="method__line method__line--h" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 1 H100" pathLength="1" />
+  </svg>
+  <svg class="method__line method__line--v" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M1 0 V100" pathLength="1" />
+  </svg>
   <slot />
+  <div class="method__return" aria-hidden="true">
+    <svg class="return__curve return__curve--h" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false">
+      <path d="M100 0 C100 40, 0 40, 0 2" />
+    </svg>
+    <svg class="return__curve return__curve--v" viewBox="0 0 48 56" focusable="false">
+      <path d="M8 0 C8 34, 40 34, 40 6" />
+    </svg>
+    <svg class="return__arrow" viewBox="0 0 12 8" focusable="false">
+      <path d="M1 7 L6 1 L11 7" />
+    </svg>
+    <span class="return__label">and again</span>
+  </div>
 </div>
 
 <style>
+  .method {
+    --node: 64px;
+    --g: var(--space-4);
+    position: relative;
+    margin-top: var(--space-4);
+    max-width: none;
+  }
+
+  .method svg {
+    overflow: visible;
+  }
+
+  .method path {
+    fill: none;
+    stroke: var(--gilt);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .method__line {
+    position: absolute;
+    pointer-events: none;
+  }
+
   .method :global(ol) {
+    position: relative;
     list-style: none;
     padding: 0;
-    margin: var(--space-3) 0 0;
+    margin: 0;
     max-width: none;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+    gap: var(--space-5);
+    counter-reset: step;
   }
 
-  @media (min-width: 560px) {
-    .method :global(ol) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .method :global(li:last-child) {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: calc(50% - var(--space-4) / 2);
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .method :global(ol) {
-      grid-template-columns: repeat(5, 1fr);
-      gap: var(--space-3);
-    }
-
-    .method :global(li:last-child) {
-      grid-column: auto;
-      width: auto;
-    }
-
-    .method :global(li) {
-      padding-inline: var(--space-2);
-    }
-  }
-
-  /* Each step is a small soft panel. Step 3 (Re-Frame) is marked in gilt. */
   .method :global(li) {
-    list-style: decimal inside;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-box);
-    padding: var(--space-4) var(--space-3);
-    text-align: center;
+    position: relative;
+    counter-increment: step;
     font-size: var(--fs-small);
-    line-height: 1.5;
+    line-height: 1.55;
+    color: var(--ink);
   }
 
-  .method :global(li:nth-child(3)) {
-    border: 2px solid var(--gilt);
+  .method :global(li)::before {
+    content: counter(step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--node);
+    height: var(--node);
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--band, var(--bg));
+    font-family: var(--hf);
+    font-weight: var(--hw);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .method :global(li:nth-child(3))::before {
     background: var(--ph);
-  }
-
-  .method :global(li)::marker {
-    content: counter(list-item);
-    font-size: 0.9375rem;
-    color: var(--muted);
+    border: 2px solid var(--gilt);
   }
 
   .method :global(li strong) {
     display: block;
     font-family: var(--bf);
     font-weight: 600;
-    font-size: 1.15rem;
-    line-height: 1.2;
-    white-space: nowrap;
+    font-size: 1.125rem;
+    line-height: 1.3;
     margin-bottom: var(--space-1);
+  }
+
+  .method__return {
+    position: relative;
+    color: var(--muted);
+  }
+
+  .return__curve path,
+  .return__arrow path {
+    stroke-width: 1;
+  }
+
+  .return__label {
+    font-size: 0.9375rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .return__arrow {
+    position: absolute;
+    width: 12px;
+    height: 8px;
+  }
+
+  /* Phones and tablets: a vertical timeline. */
+  @media (max-width: 959.98px) {
+    .method {
+      --return-h: 56px;
+      padding-bottom: var(--return-h);
+    }
+
+    .method__line--h,
+    .return__curve--h {
+      display: none;
+    }
+
+    .method__line--v {
+      left: calc(var(--node) / 2 - 1px);
+      top: calc(var(--node) / 2);
+      width: 2px;
+      height: calc(100% - var(--node) / 2 - var(--return-h));
+    }
+
+    .method :global(li) {
+      min-height: var(--node);
+      padding-left: calc(var(--node) + var(--space-3));
+      padding-top: var(--space-1);
+    }
+
+    .method :global(li)::before {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .method__return {
+      position: absolute;
+      left: calc(var(--node) / 2 - 8px);
+      bottom: 0;
+      height: var(--return-h);
+      display: flex;
+      align-items: center;
+    }
+
+    .return__curve--v {
+      width: 48px;
+      height: var(--return-h);
+    }
+
+    .return__arrow {
+      left: 34px;
+      top: 6px;
+    }
+
+    .return__label {
+      margin-left: var(--space-2);
+    }
+  }
+
+  /* Desktop: five nodes in a row on one line, the return loop below. */
+  @media (min-width: 960px) {
+    .method__line--v,
+    .return__curve--v {
+      display: none;
+    }
+
+    .method :global(ol) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--g);
+    }
+
+    .method :global(li) {
+      max-width: 22ch;
+    }
+
+    .method :global(li)::before {
+      margin-bottom: var(--space-3);
+    }
+
+    /* From the center of node 1 to the center of node 5. */
+    .method__line--h {
+      left: calc(var(--node) / 2);
+      /* An SVG won't stretch between left and right, so size it: the line runs
+         across every column but the last one. */
+      width: calc(100% - (100% - 4 * var(--g)) / 5);
+    }
+
+    .method__return {
+      margin-left: calc(var(--node) / 2);
+      margin-right: calc((100% - 4 * var(--g)) / 5 - var(--node) / 2);
+    }
+
+    .method__line--h {
+      top: calc(var(--node) / 2 - 1px);
+      height: 2px;
+    }
+
+    .method__return {
+      position: relative;
+      height: 56px;
+      margin-top: var(--space-4);
+    }
+
+    .return__curve--h {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .return__arrow {
+      left: -6px;
+      top: -2px;
+    }
+
+    .return__label {
+      position: absolute;
+      left: 50%;
+      top: 75%;
+      transform: translate(-50%, -50%);
+      padding-inline: var(--space-2);
+      background: var(--band, var(--bg));
+      line-height: 1.2;
+    }
+  }
+
+  /* Motion: the line draws left to right, then the nodes fade up in turn and
+     the return loop appears. Only with the .js class (see global.css). */
+  :global(html.js) .method__line path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.2s var(--ease-out);
+  }
+
+  :global(html.js) .method.is-in .method__line path {
+    stroke-dashoffset: 0;
+  }
+
+  :global(html.js) .method__return {
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out) 900ms;
+  }
+
+  :global(html.js) .method.is-in .method__return {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .method__line path {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+
+    :global(html.js) .method__return {
+      opacity: 1;
+      transition: none;
+    }
   }
 </style>

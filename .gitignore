@@ -24,3 +24,6 @@ npm-debug.log*
 # original phone photos (large); web versions live in src/assets/photos
 content/*.heic
 content/*.HEIC
+
+# visual check screenshots
+screenshots/

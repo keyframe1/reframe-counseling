@@ -37,6 +37,8 @@ export const site = {
     // Opens Headway's free-consultation time picker directly (not just her profile).
     url: "https://care.headway.co/providers/melissa-robles/book?type=INTAKE_CALL",
     note: "Free 15-minute consultation",
+    // The closing band's line, taken word for word from the copy (Home and FAQ).
+    invite: "Start with a free 15-minute consultation.",
   },
   profiles: {
     psychologyToday: "https://www.psychologytoday.com/us/therapists/melissa-robles-metairie-la/1578952",

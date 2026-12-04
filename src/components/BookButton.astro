@@ -28,14 +28,12 @@ const { size = "md", class: className } = Astro.props;
     border-radius: var(--r);
     background: var(--accent);
     color: var(--on);
-    box-shadow: 0 0 0 0 transparent;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background-color 0.15s ease;
   }
 
   .btn:hover {
     background: var(--accent-hover);
     color: var(--on);
-    box-shadow: 0 3px 0 0 var(--line);
   }
 
   .btn--sm {

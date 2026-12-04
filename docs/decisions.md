@@ -37,4 +37,14 @@ Each decision with its reason. Newest at the bottom.
 - **`Frame.astro` kept its name as a soft panel.** Callers didn't need to change imports. The `finish` prop (walnut, gilt, white) became `tone` (surface, tint).
 - **Brass nameplate became a plain caption.** Her name under the hero photo in Gantari, muted. The plate belonged to the frame-shop idea.
 - **Smaller hero fanlight on phones.** At 375px the full-width fanlight pushed the heading too far down.
+- **Visual pass on Transom.** Anthony's brief: lighter fanlight, refined logo, one-row header, blush hero band, method as a path, editorial topic lists, alternating section bands, a closing call to action, and a little scroll motion.
+- **Fanlight used twice per page at most.** Once in the logo and once above the closing call to action. On every divider it became wallpaper.
+- **Fanlight, logo and favicon share one geometry file** (`src/lib/fanlight.ts`). The favicon is a static endpoint (`src/pages/favicon.svg.ts`) built from it, so it can't drift from the header mark. It uses heavier strokes and three spokes so it reads at 16px, and its R falls back to Georgia because a favicon can't load web fonts. The logo uses five spokes, since seven blur together at 40px.
+- **`--r` changed from 999px to 6px.** Pills read as app-like; 6px buttons sit better with the serif headings.
+- **`--gilt` kept at `#9b7b45`.** The brief suggested about `#a08350`, which is 3.34:1 on the ground but 2.84:1 on blush, where the active-nav underline and method ring also sit. `#9b7b45` is 3.68:1 and 3.13:1.
+- **Scroll reveal is a plain script in `public/`, loaded in `<head>`.** It sets `.js` on `<html>` before first paint so nothing flashes, and stays an external file the CSP allows. It skips itself under reduced motion or without IntersectionObserver, so content is never hidden without it.
+- **Topic lists are split at the colon when the page builds** (`Topics.astro`), so the copy stays one Markdown list in the MDX file. The description's first letter is capitalized with CSS, so the copy isn't retyped.
+- **What I Help With has hairline rows and no blush bands.** Two layouts on one page (bands plus editorial rows) fought each other, and the hairlines already give the long page its structure.
+- **Closing band line is "Start with a free 15-minute consultation."**, word for word from the copy (Home and FAQ), kept in `site.booking.invite`.
+- **The line in the method path draws with stroke-dashoffset, the nodes fade up 80ms apart.** Plays once. The vertical (phone) version uses its own SVG so the line can run node to node.
 

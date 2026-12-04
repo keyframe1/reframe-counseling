@@ -1,46 +1,23 @@
 ---
-// Transom fanlight: a thin half-circle arch with radiating glazing bars over a
-// sill line. Purely decorative. `lg` sits above the hero photo at its width;
-// `sm` is the small divider between sections.
+import { fanlightPaths } from "@/lib/fanlight";
+
+// Transom fanlight, drawn from code in src/lib/fanlight.ts. Decorative only.
+// Used once per page, above the closing call to action (the logo draws its own).
 interface Props {
-  size?: "sm" | "lg";
   class?: string;
 }
-const { size = "lg", class: className } = Astro.props;
-
-const cx = 60;
-const cy = 62;
-const outer = 56;
-const inner = 50;
-const hub = 12;
-const spokes = 7;
-const point = (r: number, deg: number): string => {
-  const a = (deg * Math.PI) / 180;
-  return `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy - r * Math.sin(a)).toFixed(2)}`;
-};
-const bars = Array.from({ length: spokes }, (_, i) => (180 / (spokes + 1)) * (i + 1)).map(
-  (deg) => `M${point(hub, deg)} L${point(inner, deg)}`,
-);
-const arc = (r: number): string => `M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+const { class: className } = Astro.props;
+const paths = fanlightPaths({ cx: 60, cy: 61, r: 58 });
 ---
 
-<svg
-  class:list={["fanlight", `fanlight--${size}`, className]}
-  viewBox="0 0 120 64"
-  aria-hidden="true"
-  focusable="false"
->
-  <path d={arc(outer)} />
-  {size === "lg" && <path d={arc(inner)} />}
-  <path d={arc(hub)} />
-  {bars.map((d) => <path d={d} />)}
-  <path d={`M2 ${cy} H118`} />
+<svg class:list={["fanlight", className]} viewBox="0 0 120 62" aria-hidden="true" focusable="false">
+  {paths.map((d) => <path d={d} />)}
 </svg>
 
 <style>
   .fanlight {
     display: block;
-    width: 100%;
+    width: 56px;
     height: auto;
     fill: none;
     stroke: var(--gilt);
@@ -51,9 +28,5 @@ const arc = (r: number): string => `M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} 
 
   .fanlight path {
     vector-effect: non-scaling-stroke;
-  }
-
-  .fanlight--sm {
-    width: 64px;
   }
 </style>

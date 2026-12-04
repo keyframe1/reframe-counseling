@@ -7,6 +7,7 @@ import { parseFaq } from "@/lib/faq";
 import Address from "@/components/Address.astro";
 import BookButton from "@/components/BookButton.astro";
 import Callout from "@/components/Callout.astro";
+import Topics from "@/components/Topics.astro";
 import CrisisNote from "@/components/CrisisNote.astro";
 import CrisisText from "@/components/CrisisText.astro";
 import Email from "@/components/Email.astro";
@@ -67,26 +68,17 @@ const components = {
   Phone,
   Placeholder,
   Section,
+  Topics,
   WithPhoto,
 };
 
 const faq = page.slug === "/faq" ? faqSchema(parseFaq(entry.body ?? "")) : null;
-const pageClass = page.slug === "/" ? "page page--home" : "page";
+const pageClass = page.slug === "/" ? "page--home" : page.slug === "/what-i-help-with" ? "page--topics" : undefined;
 ---
 
 <BaseLayout page={page}>
   {faq && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />}
-  <div class:list={["wrap", "prose", pageClass]}>
+  <div class:list={["page", "prose", pageClass]}>
     <Content components={components} />
   </div>
 </BaseLayout>
-
-<style>
-  .page {
-    padding-top: var(--space-6);
-  }
-
-  .page--home {
-    padding-top: var(--space-4);
-  }
-</style>

@@ -1,94 +1,80 @@
 ---
 import { Image } from "astro:assets";
-import Fanlight from "./Fanlight.astro";
-import Frame from "./Frame.astro";
 import { photos, type PhotoKey } from "@/lib/photos";
 import { site } from "@/content/site";
 
-// One of Melissa's real photos on a light mat.
-// `plate` adds her name below as a caption. `fanlight` sets a transom arch above it.
-// `priority` loads it first (use for the photo at the top of the home page).
+// One of Melissa's real photos: a plain rectangle with a thin gilt "mat" line
+// offset down and to the right behind it. `plate` adds her name as a caption.
+// `priority` loads it first (use for the photo at the top of a page).
 interface Props {
   photo: PhotoKey;
   plate?: boolean;
-  fanlight?: boolean;
   priority?: boolean;
   class?: string;
 }
 
-const { photo, plate = false, fanlight = false, priority = false, class: className } = Astro.props;
+const { photo, plate = false, priority = false, class: className } = Astro.props;
 const { src, alt, shape } = photos[photo];
 const landscape = shape === "landscape";
 ---
 
-<div class:list={["photo", { "photo--landscape": landscape }, className]}>
-  <div class="photo__window">
-  {fanlight && <Fanlight size="lg" class="photo__fanlight" />}
-  <Frame as="figure" size="md" innerClass="photo__mat">
+<figure class:list={["photo", { "photo--landscape": landscape }, className]}>
+  <div class="photo__box">
+    <span class="photo__mat" aria-hidden="true"></span>
     <Image
       src={src}
       alt={alt}
       width={landscape ? 960 : 640}
       widths={landscape ? [480, 720, 960] : [320, 480, 640]}
-      sizes={landscape ? "(max-width: 700px) 90vw, 480px" : "(max-width: 700px) 80vw, 320px"}
+      sizes={landscape ? "(max-width: 700px) 90vw, 480px" : "(max-width: 700px) 80vw, 340px"}
       format="webp"
       quality={80}
       loading={priority ? "eager" : "lazy"}
       fetchpriority={priority ? "high" : "auto"}
       class="photo__img"
     />
-  </Frame>
   </div>
   {
     plate && (
-      <p class="plate">
+      <figcaption class="photo__caption">
         {site.therapist.name}, {site.therapist.credentials}
-      </p>
+      </figcaption>
     )
   }
-</div>
+</figure>
 
 <style>
   .photo {
+    --offset: 14px;
     width: 100%;
     max-width: 340px;
+    margin: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .photo__window {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .photo :global(.photo__fanlight) {
-    width: 86%;
-    margin-inline: auto;
-  }
-
-  .photo :global(.frame) {
-    width: 100%;
-  }
-
-  .photo :global(.photo__mat) {
-    aspect-ratio: 4 / 5;
-    padding: 6px;
+    gap: calc(var(--offset) + var(--space-2));
   }
 
   .photo--landscape {
     max-width: 520px;
   }
 
-  .photo--landscape :global(.photo__mat) {
+  .photo__box {
+    position: relative;
+    isolation: isolate;
+    margin-right: var(--offset);
+    aspect-ratio: 4 / 5;
+  }
+
+  .photo--landscape .photo__box {
     aspect-ratio: 4 / 3;
   }
 
-  .photo.photo--landscape :global(.photo__img) {
-    object-position: center;
+  .photo__mat {
+    position: absolute;
+    inset: var(--offset) calc(var(--offset) * -1) calc(var(--offset) * -1) var(--offset);
+    z-index: -1;
+    border: 1px solid var(--gilt);
+    border-radius: var(--r-sm);
   }
 
   .photo :global(.photo__img) {
@@ -97,16 +83,17 @@ const landscape = shape === "landscape";
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    border-radius: calc(var(--r-box) - 6px);
+    border-radius: var(--r-sm);
+    background: var(--ph);
   }
 
-  .plate {
-    font-family: var(--bf);
-    font-weight: 500;
+  .photo--landscape :global(.photo__img) {
+    object-position: center;
+  }
+
+  .photo__caption {
     font-size: var(--fs-small);
-    letter-spacing: 0.02em;
-    line-height: 1.3;
     color: var(--muted);
-    text-align: center;
+    line-height: 1.3;
   }
 </style>

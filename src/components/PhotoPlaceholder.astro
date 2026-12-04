@@ -1,36 +1,51 @@
 ---
-import Frame from "./Frame.astro";
-
-// Stands in for one of Melissa's real photos until they arrive.
+// Stands in for one of Melissa's real photos until they arrive. Same shape and
+// offset mat line as Photo.astro.
 interface Props {
   label?: string;
-  size?: "sm" | "md";
   class?: string;
 }
 
-const { label = "Example photo", size = "md", class: className } = Astro.props;
+const { label = "Example photo", class: className } = Astro.props;
 ---
 
-<Frame as="figure" size={size} class:list={["photo", className]} innerClass="photo__mat">
-  <figcaption class="photo__label">{label}</figcaption>
-</Frame>
+<figure class:list={["placeholder-photo", className]}>
+  <div class="placeholder-photo__box">
+    <span class="placeholder-photo__mat" aria-hidden="true"></span>
+    <figcaption class="placeholder-photo__label">{label}</figcaption>
+  </div>
+</figure>
 
 <style>
-  .photo {
+  .placeholder-photo {
+    --offset: 14px;
     width: 100%;
     max-width: 340px;
+    margin: 0 0 var(--offset);
   }
 
-  .photo :global(.photo__mat) {
-    background: var(--ph);
+  .placeholder-photo__box {
+    position: relative;
+    isolation: isolate;
+    margin-right: var(--offset);
     aspect-ratio: 4 / 5;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     padding: var(--space-4) var(--space-3);
+    background: var(--ph);
+    border-radius: var(--r-sm);
   }
 
-  .photo__label {
+  .placeholder-photo__mat {
+    position: absolute;
+    inset: var(--offset) calc(var(--offset) * -1) calc(var(--offset) * -1) var(--offset);
+    z-index: -1;
+    border: 1px solid var(--gilt);
+    border-radius: var(--r-sm);
+  }
+
+  .placeholder-photo__label {
     font-size: var(--fs-small);
     color: var(--muted);
     text-align: center;

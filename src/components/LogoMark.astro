@@ -1,28 +1,45 @@
 ---
-// Placeholder mark: a small arched window with "R". Melissa's real logo replaces it.
+import { markGeometry, MARK_VIEWBOX } from "@/lib/fanlight";
+
+// Placeholder mark: an arch-topped door with a small fanlight and "R".
+// Melissa's real logo replaces it. The favicon is drawn from the same geometry.
+const { door, fanlight, text } = markGeometry({ stroke: 1.25, spokes: 5 });
 ---
 
-<span class="mark" aria-hidden="true"><span>R</span></span>
+<svg class="mark" viewBox={MARK_VIEWBOX} aria-hidden="true" focusable="false">
+  <path class="mark__door" d={door} />
+  <g class="mark__fan">{fanlight.map((d) => <path d={d} />)}</g>
+  <text class="mark__r" x={text.x} y={text.y} font-size={text.size} text-anchor="middle">R</text>
+</svg>
 
 <style>
   .mark {
-    display: inline-flex;
     flex: none;
-    align-items: flex-end;
-    justify-content: center;
-    width: 40px;
-    height: 48px;
-    padding-bottom: 7px;
-    border: 1.5px solid var(--gilt);
-    border-radius: 999px 999px var(--r-sm) var(--r-sm);
-    background: var(--surface);
+    width: 30px;
+    height: 41.25px;
+    overflow: visible;
   }
 
-  .mark span {
+  .mark path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mark__door {
+    stroke: var(--ink);
+    stroke-width: 1.25;
+  }
+
+  .mark__fan path {
+    stroke: var(--gilt);
+    stroke-width: 1;
+  }
+
+  .mark__r {
+    fill: var(--ink);
     font-family: var(--hf);
     font-weight: var(--hw);
-    font-size: 22px;
-    line-height: 1;
-    color: var(--ink);
   }
 </style>

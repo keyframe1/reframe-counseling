@@ -11,7 +11,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 ---
 
 <header class="header" data-header>
-  <div class="wrap header__bar">
+  <div class="header__bar">
     <a class="logo" href="/">
       <LogoMark />
       <span class="logo__text">
@@ -23,13 +23,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
       <span class="menu-toggle__bars" aria-hidden="true"></span>
       Menu
     </button>
-    <div class="header__book">
-      <BookButton size="sm" />
-    </div>
-  </div>
-  <nav class="nav" id="site-nav" aria-label="Main">
-    <div class="wrap">
-      <div class="nav__inner">
+    <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__list">
         {
           links.map((p) => (
@@ -41,17 +35,15 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
           ))
         }
       </ul>
-      <div class="nav__book">
-        <BookButton />
-      </div>
-      </div>
+    </nav>
+    <div class="header__book">
+      <BookButton size="sm" />
     </div>
-  </nav>
+  </div>
 </header>
 
 <script>
-  // Mobile menu: the only client-side script on the site.
-  // Without JS the nav simply stays open as a list.
+  // Mobile menu: a disclosure button. Without JS the nav simply stays open as a list.
   const header = document.querySelector<HTMLElement>("[data-header]");
   const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
   const nav = document.getElementById("site-nav");
@@ -76,7 +68,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
       }
     });
 
-    window.matchMedia("(min-width: 900px)").addEventListener("change", (event) => {
+    window.matchMedia("(min-width: 1200px)").addEventListener("change", (event) => {
       if (event.matches) setOpen(false);
     });
   }
@@ -84,17 +76,28 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
 <style>
   .header {
-    padding-top: var(--space-4);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
   }
 
   .header__bar {
-    display: flex;
+    width: 100%;
+    max-width: var(--wrap-wide);
+    margin-inline: auto;
+    padding: var(--space-3) var(--gutter);
+    display: grid;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
+    gap: var(--space-3) var(--space-4);
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo toggle"
+      "nav nav"
+      "book book";
   }
 
   .logo {
+    grid-area: logo;
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
@@ -109,18 +112,35 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
   .logo__text {
     display: flex;
     flex-direction: column;
+    gap: 2px;
   }
 
   .logo__name {
     font-family: var(--hf);
     font-weight: var(--hw);
-    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
     line-height: 1.1;
   }
 
   .logo__loc {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
     color: var(--muted);
+  }
+
+  .nav {
+    grid-area: nav;
+  }
+
+  .header__book {
+    grid-area: book;
+  }
+
+  .header__book :global(.btn) {
+    width: 100%;
   }
 
   .nav__list {
@@ -128,94 +148,46 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     padding: 0;
     margin: 0;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
+    flex-direction: column;
   }
 
   .nav__list a {
-    display: inline-block;
-    padding: var(--space-1) 0;
+    display: block;
+    padding: var(--space-2) 0;
     color: var(--ink);
     text-decoration: none;
-    font-size: 1rem;
-    border-bottom: 2px solid transparent;
+    font-size: 1.0625rem;
+    font-weight: 500;
   }
 
   .nav__list a:hover {
-    border-bottom-color: var(--line);
+    color: var(--link-hover);
   }
 
   .nav__list a[aria-current="page"] {
-    border-bottom-color: var(--accent);
-    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--gilt);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.45em;
   }
 
   .menu-toggle {
     display: none;
   }
 
-  /* Wide screens: name and booking button on top, links in a row below. */
-  @media (min-width: 900px) {
-    .nav {
-      margin-top: var(--space-3);
-    }
-
-    .nav__inner {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding-block: var(--space-1);
-    }
-
-    .nav__list {
-      justify-content: space-between;
-    }
-
-    .nav__book {
-      display: none;
-    }
-  }
-
-  /* Narrow screens */
-  @media (max-width: 899.98px) {
-    .header__book {
-      display: none;
-    }
-
-    .nav {
-      margin-top: var(--space-3);
-    }
-
-    .nav__inner {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      padding-block: var(--space-3) var(--space-4);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav__list {
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .nav__list a {
-      padding: var(--space-2) 0;
-      font-size: 1.0625rem;
-    }
-
-    /* With JS: collapse behind the Menu button */
+  /* Phones and tablets, with JS: the nav collapses behind the Menu button. */
+  @media (max-width: 1199.98px) {
     .header[data-js] .menu-toggle {
+      grid-area: toggle;
       display: inline-flex;
       align-items: center;
       gap: var(--space-2);
       min-height: 44px;
       padding: 0 var(--space-3);
       font: 600 1rem/1 var(--bf);
-      padding-inline: var(--space-4);
       color: var(--ink);
       background: transparent;
-      border: 1.5px solid var(--ink);
+      border: 1.25px solid var(--ink);
       border-radius: var(--r);
       cursor: pointer;
     }
@@ -227,6 +199,51 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     .header[data-js]:not([data-open]) .nav {
       display: none;
     }
+
+    .header[data-open] .nav__list li + li {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  /* Tablets: logo, Menu and Book share one row. */
+  @media (min-width: 600px) and (max-width: 1199.98px) {
+    .header__bar {
+      grid-template-columns: 1fr auto auto;
+      grid-template-areas:
+        "logo toggle book"
+        "nav nav nav";
+    }
+
+    .header__book :global(.btn) {
+      width: auto;
+    }
+  }
+
+  /* Desktop: logo left, nav and Book on the right, one row. */
+  @media (min-width: 1200px) {
+    .header__bar {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: "logo nav book";
+      padding-block: var(--space-4);
+    }
+
+    .nav {
+      justify-self: end;
+    }
+
+    .nav__list {
+      flex-direction: row;
+      gap: var(--space-4);
+    }
+
+    .nav__list a {
+      padding: var(--space-1) 0;
+      font-size: 1rem;
+    }
+
+    .header__book :global(.btn) {
+      width: auto;
+    }
   }
 
   .menu-toggle__bars,
@@ -234,7 +251,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
   .menu-toggle__bars::after {
     display: block;
     width: 18px;
-    height: 2px;
+    height: 1.5px;
     background: currentColor;
     position: relative;
   }

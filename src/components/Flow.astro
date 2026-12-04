@@ -1,36 +1,56 @@
 ---
-// A numbered sequence with large step numbers and a rule above each step.
+// A numbered sequence as a clean row: a hairline above each column and a large
+// numeral. Four across on desktop, two on tablets, one on phones. No boxes.
 ---
 
-<div class="flow">
+<div class="flow" data-reveal="items">
   <slot />
 </div>
 
 <style>
+  .flow {
+    max-width: none;
+  }
+
   .flow :global(ol) {
     list-style: none;
     padding: 0;
+    margin: 0;
     max-width: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: var(--space-4) var(--space-5);
+    grid-template-columns: 1fr;
+    gap: var(--space-5) var(--space-5);
     counter-reset: flow;
+  }
+
+  @media (min-width: 600px) {
+    .flow :global(ol) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .flow :global(ol) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .flow :global(li) {
     counter-increment: flow;
     padding-top: var(--space-3);
-    border-top: 2px solid var(--line);
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-small);
+    line-height: 1.55;
   }
 
   .flow :global(li)::before {
     content: counter(flow);
     display: block;
-    font-family: var(--bf);
-    font-weight: 500;
-    font-size: 1.5rem;
-    line-height: 1.1;
-    color: var(--muted);
-    margin-bottom: var(--space-1);
+    font-family: var(--hf);
+    font-weight: var(--hw);
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: var(--space-3);
   }
 </style>

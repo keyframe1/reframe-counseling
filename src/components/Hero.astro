@@ -1,29 +1,40 @@
 ---
-import Frame from "./Frame.astro";
 import Photo from "./Photo.astro";
-// The home hero sits on one large soft panel, with a fanlight over her photo.
-// It is the site's only motion:
-// a short fade and lift on load, skipped under prefers-reduced-motion.
+// The home hero: a full-width blush band, text and her photo side by side.
+// Its content settles in on load (short fade and lift), skipped under
+// prefers-reduced-motion.
 ---
 
-<Frame size="lg" class="hero" innerClass="hero__mat">
-  <div class="hero__text">
-    <slot />
+<div class="hero bleed">
+  <div class="hero__inner">
+    <div class="hero__text">
+      <slot />
+    </div>
+    <Photo photo="headshot" class="hero__photo" plate priority />
   </div>
-  <Photo photo="headshot" class="hero__photo" plate fanlight priority />
-</Frame>
+</div>
 
 <style>
   .hero {
-    margin-top: var(--space-4);
-    margin-bottom: var(--space-5);
-    animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    background: var(--ph);
+    padding-block: clamp(3rem, 1.5rem + 5vw, 6rem);
+  }
+
+  .hero__inner {
+    width: 100%;
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    animation: settle var(--dur) var(--ease-out) both;
   }
 
   @keyframes settle {
     from {
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(var(--rise));
     }
     to {
       opacity: 1;
@@ -32,17 +43,9 @@ import Photo from "./Photo.astro";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero {
+    .hero__inner {
       animation: none;
     }
-  }
-
-  .hero :global(.hero__mat) {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: clamp(2rem, 1rem + 3vw, 2.75rem);
-    align-items: center;
-    padding: clamp(1.5rem, 0.5rem + 4.5vw, 3.5rem);
   }
 
   .hero__text {
@@ -51,31 +54,34 @@ import Photo from "./Photo.astro";
     gap: var(--space-4);
   }
 
-  .hero__text :global(h1 + p) {
-    font-size: var(--fs-lede);
-    line-height: 1.5;
-    max-width: 40ch;
+  .hero__text :global(h1) {
+    max-width: 12ch;
   }
 
   .hero__text :global(p) {
-    max-width: 52ch;
+    max-width: 34rem;
   }
 
-  .hero :global(.hero__photo) {
-    justify-self: center;
+  .hero__text :global(h1 + p) {
+    font-size: var(--fs-lede);
+    line-height: 1.5;
   }
 
-  /* Phones: her photo comes first, smaller, so a face greets visitors above the fold. */
-  @media (max-width: 699px) {
+  /* Phones and tablets: photo first, at a modest size. */
+  @media (max-width: 859.98px) {
     .hero :global(.hero__photo) {
       order: -1;
-      max-width: 250px;
-      gap: var(--space-3);
+      max-width: 240px;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .hero__inner {
+      grid-template-columns: 55fr 45fr;
     }
 
-    /* A smaller fanlight so the heading stays near the top of the screen. */
-    .hero :global(.photo__fanlight) {
-      width: 62%;
+    .hero :global(.hero__photo) {
+      justify-self: center;
     }
   }
 </style>
