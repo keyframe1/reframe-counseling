@@ -22,6 +22,7 @@ const { label = "Example photo", size = "md", class: className } = Astro.props;
   }
 
   .photo :global(.photo__mat) {
+    background: var(--ph);
     aspect-ratio: 4 / 5;
     display: flex;
     align-items: flex-end;
@@ -30,7 +31,7 @@ const { label = "Example photo", size = "md", class: className } = Astro.props;
   }
 
   .photo__label {
-    font-size: 0.875rem;
+    font-size: var(--fs-small);
     color: var(--muted);
     text-align: center;
   }

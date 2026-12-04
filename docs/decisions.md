@@ -28,3 +28,13 @@ Each decision with its reason. Newest at the bottom.
 - **On phones the hero photo comes first, smaller.** So a face is above the fold before the headline.
 - **Office photos: three of the five, each used once.** The room overview sits beside "Good to know" on Home, the chair by the window fills the Contact frame, and the sofa tops Your First Session. The other two repeat the sofa wall (one with a blurry ottoman in front), so they're left out. Crops drop the open door and its sign, and the closet curtain.
 - **Phone photos are converted, not committed.** The original HEIC files stay local (`content/*.heic` is git-ignored). Web versions are cropped JPEGs, at most 1800px, saved without EXIF so no GPS or camera data ships. Astro serves them as WebP files of 10 to 81 KB.
+
+## 2026-12-04
+
+- **Design switched from Frame Shop (d01) to Transom (d03).** Anthony's call for the preview. Visual change only: copy, pages and privacy rules are unchanged. Tweaks are expected after Melissa's feedback.
+- **Link color darkened from d03's `#8f5a50` to `#88554b`.** The original is 4.45:1 on the tint (`#f1e2dc`) used by callouts, just under WCAG AA's 4.5:1. The new value is 4.83:1 there and 5.67:1 on the page ground.
+- **Fanlight drawn as inline SVG with non-scaling strokes.** Stays a thin line at any size, needs no image request, and takes its color from the `--gilt` token. Muted gilt `#9b7b45` is 3.68:1 on the ground, so the motif is visible without being loud.
+- **`Frame.astro` kept its name as a soft panel.** Callers didn't need to change imports. The `finish` prop (walnut, gilt, white) became `tone` (surface, tint).
+- **Brass nameplate became a plain caption.** Her name under the hero photo in Gantari, muted. The plate belonged to the frame-shop idea.
+- **Smaller hero fanlight on phones.** At 375px the full-width fanlight pushed the heading too far down.
+

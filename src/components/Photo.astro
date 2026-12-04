@@ -1,25 +1,29 @@
 ---
 import { Image } from "astro:assets";
+import Fanlight from "./Fanlight.astro";
 import Frame from "./Frame.astro";
 import { photos, type PhotoKey } from "@/lib/photos";
 import { site } from "@/content/site";
 
-// One of Melissa's real photos in a small frame.
-// `plate` adds a brass nameplate below, like a gallery label.
+// One of Melissa's real photos on a light mat.
+// `plate` adds her name below as a caption. `fanlight` sets a transom arch above it.
 // `priority` loads it first (use for the photo at the top of the home page).
 interface Props {
   photo: PhotoKey;
   plate?: boolean;
+  fanlight?: boolean;
   priority?: boolean;
   class?: string;
 }
 
-const { photo, plate = false, priority = false, class: className } = Astro.props;
+const { photo, plate = false, fanlight = false, priority = false, class: className } = Astro.props;
 const { src, alt, shape } = photos[photo];
 const landscape = shape === "landscape";
 ---
 
 <div class:list={["photo", { "photo--landscape": landscape }, className]}>
+  <div class="photo__window">
+  {fanlight && <Fanlight size="lg" class="photo__fanlight" />}
   <Frame as="figure" size="md" innerClass="photo__mat">
     <Image
       src={src}
@@ -34,6 +38,7 @@ const landscape = shape === "landscape";
       class="photo__img"
     />
   </Frame>
+  </div>
   {
     plate && (
       <p class="plate">
@@ -50,7 +55,19 @@ const landscape = shape === "landscape";
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .photo__window {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .photo :global(.photo__fanlight) {
+    width: 86%;
+    margin-inline: auto;
   }
 
   .photo :global(.frame) {
@@ -80,20 +97,16 @@ const landscape = shape === "landscape";
     height: 100%;
     object-fit: cover;
     object-position: center top;
+    border-radius: calc(var(--r-box) - 6px);
   }
 
   .plate {
-    padding: 0.3rem 1rem 0.35rem;
-    background: var(--plate-bg);
-    border: 1px solid var(--plate-edge);
-    border-radius: var(--r);
-    box-shadow: var(--frame-shadow-sm), var(--plate-shine);
-    font-family: var(--hf);
-    font-weight: var(--hw);
-    font-size: 0.9375rem;
+    font-family: var(--bf);
+    font-weight: 500;
+    font-size: var(--fs-small);
     letter-spacing: 0.02em;
     line-height: 1.3;
-    color: var(--ink);
+    color: var(--muted);
     text-align: center;
   }
 </style>

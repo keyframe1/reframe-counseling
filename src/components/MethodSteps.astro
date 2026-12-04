@@ -1,7 +1,7 @@
 ---
-// The Re-Frame Method as five small framed steps. Wraps the ordered list
+// The Re-Frame Method as five small panels. Wraps the ordered list
 // from the page's MDX, so the step wording stays in the content file.
-// Step 3 (Re-Frame) gets the gilt finish.
+// Step 3 (Re-Frame) gets the gilt border.
 ---
 
 <div class="method">
@@ -43,63 +43,38 @@
     }
 
     .method :global(li) {
-      padding-inline: calc(var(--matpad-sm) + var(--space-1));
+      padding-inline: var(--space-2);
     }
   }
 
-  /* Each step is a small frame: moulding (border, shaded by ::before), slate mat
-     (background), cream inner mat with a bevel line (::after, behind the text). */
+  /* Each step is a small soft panel. Step 3 (Re-Frame) is marked in gilt. */
   .method :global(li) {
     list-style: decimal inside;
-    position: relative;
-    isolation: isolate;
-    border: var(--moulding-sm) solid;
-    border-color: var(--frame-walnut);
-    background: var(--mat);
-    box-shadow: var(--frame-shadow-sm), var(--frame-lip-shadow);
-    padding: calc(var(--matpad-sm) + var(--space-3)) calc(var(--matpad-sm) + var(--space-2));
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+    padding: var(--space-4) var(--space-3);
     text-align: center;
     font-size: var(--fs-small);
     line-height: 1.5;
   }
 
   .method :global(li:nth-child(3)) {
-    border-color: var(--frame-gilt);
-  }
-
-  .method :global(li)::after {
-    content: "";
-    position: absolute;
-    inset: var(--matpad-sm);
-    z-index: -1;
-    background: var(--mat-inner);
-    box-shadow: var(--bevel);
+    border: 2px solid var(--gilt);
+    background: var(--ph);
   }
 
   .method :global(li)::marker {
     content: counter(list-item);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     color: var(--muted);
-  }
-
-  .method :global(li)::before {
-    content: "";
-    position: absolute;
-    inset: calc(var(--moulding-sm) * -1);
-    pointer-events: none;
-    --s: var(--moulding-sm);
-    background:
-      linear-gradient(to bottom, var(--moulding-profile)) top / 100% var(--s) no-repeat,
-      linear-gradient(to top, var(--moulding-profile)) bottom / 100% var(--s) no-repeat,
-      linear-gradient(to right, var(--moulding-profile)) left center / var(--s) calc(100% - 2 * var(--s)) no-repeat,
-      linear-gradient(to left, var(--moulding-profile)) right center / var(--s) calc(100% - 2 * var(--s)) no-repeat;
   }
 
   .method :global(li strong) {
     display: block;
-    font-family: var(--hf);
-    font-weight: var(--hw);
-    font-size: 1.3rem;
+    font-family: var(--bf);
+    font-weight: 600;
+    font-size: 1.15rem;
     line-height: 1.2;
     white-space: nowrap;
     margin-bottom: var(--space-1);

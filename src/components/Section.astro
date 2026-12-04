@@ -1,4 +1,6 @@
 ---
+import Fanlight from "./Fanlight.astro";
+
 interface Props {
   id?: string;
 }
@@ -6,13 +8,30 @@ const { id } = Astro.props;
 ---
 
 <section class="section prose" id={id}>
+  <div class="section__divider" aria-hidden="true">
+    <Fanlight size="sm" />
+  </div>
   <slot />
 </section>
 
 <style>
   .section {
-    padding-top: var(--space-6);
+    padding-top: var(--space-5);
     margin-top: var(--space-3);
-    border-top: 1px solid var(--line);
+  }
+
+  .section__divider {
+    display: flex;
+    align-items: flex-end;
+    max-width: none;
+    margin-bottom: var(--space-2);
+  }
+
+  .section__divider::before,
+  .section__divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0.5px;
   }
 </style>

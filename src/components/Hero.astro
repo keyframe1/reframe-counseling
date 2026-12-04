@@ -1,7 +1,8 @@
 ---
 import Frame from "./Frame.astro";
 import Photo from "./Photo.astro";
-// The home hero sits inside one large frame. It is the site's only motion:
+// The home hero sits on one large soft panel, with a fanlight over her photo.
+// It is the site's only motion:
 // a short fade and lift on load, skipped under prefers-reduced-motion.
 ---
 
@@ -9,7 +10,7 @@ import Photo from "./Photo.astro";
   <div class="hero__text">
     <slot />
   </div>
-  <Photo photo="headshot" class="hero__photo" plate priority />
+  <Photo photo="headshot" class="hero__photo" plate fanlight priority />
 </Frame>
 
 <style>
@@ -70,6 +71,11 @@ import Photo from "./Photo.astro";
       order: -1;
       max-width: 250px;
       gap: var(--space-3);
+    }
+
+    /* A smaller fanlight so the heading stays near the top of the screen. */
+    .hero :global(.photo__fanlight) {
+      width: 62%;
     }
   }
 </style>

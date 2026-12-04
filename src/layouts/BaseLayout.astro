@@ -31,7 +31,7 @@ const robots = !indexable || props.noindex ? "noindex, nofollow" : undefined;
     {robots && <meta name="robots" content={robots} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#dcdcd8" />
+    <meta name="theme-color" content="#fbf6f2" /><!-- matches --bg in tokens.css -->
     <script type="application/ld+json" set:html={JSON.stringify(practiceSchema())} />
     <slot name="head" />
   </head>

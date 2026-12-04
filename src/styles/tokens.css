@@ -1,50 +1,53 @@
 /*
-  Design tokens. Frame Shop (d01 in docs/design-directions.json).
+  Design tokens. Transom (d03 in docs/design-directions.json).
   Swap a design direction by changing values here; components only read these.
 */
 :root {
-  /* Color */
-  --bg: #dcdcd8;          /* wall gray page ground */
-  --ink: #2a2826;
-  --muted: #55595e;
-  --accent: #2a2826;      /* primary button */
-  --accent-hover: #44403c;
-  --on: #fafaf7;          /* text on accent */
-  --line: #aeaaa1;
-  --ph: #c3c8cc;
-  --ftbg: #4e3524;        /* footer walnut */
-  --fton: #fafaf7;
-  --fton-link: #f1e3cf;
-  --fton-line: rgba(250, 250, 247, 0.35);
-  --link: #3f5366;
-  --link-hover: #2a3846;
-  --paper: #fafaf7;       /* cream */
-  --walnut: #5a3e2b;
-  --band: #cfd3d6;        /* alternate section ground */
-  --focus: #1f4f7a;
-  --focus-on-dark: #f3d9a0;
-  --notice-bg: #f3ead7;
-  --notice-line: #a9874a;
-  --marker: #6b4a33;      /* list bullets */
-  --gilt-line: #bf9c5c;   /* thin gilt bead along the footer top */
-  /* A soft picture light falling on the wall at the top of the page */
-  --wall-light: radial-gradient(ellipse 90% 520px at 50% 0, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 70%);
+  /* Color: the d03 set */
+  --bg: #fbf6f2;          /* page ground */
+  --ink: #4a2c3a;
+  --muted: #74566a;
+  --accent: #4a2c3a;      /* primary button */
+  --on: #fbf6f2;          /* text on accent */
+  --line: #ddbfb4;
+  --ph: #f1e2dc;          /* tinted panels */
+  --ftbg: #4a2c3a;
+  --fton: #fbf6f2;
+  /* d03 gives #8f5a50, which is 4.45:1 on --ph. Darkened to pass 4.5:1 there. */
+  --link: #88554b;
 
-  /* Type */
-  --hf: "Brygada 1918", Georgia, serif;
-  --bf: "Commissioner", Arial, sans-serif;
-  --hw: 500;
+  /* Color: derived for this build */
+  --accent-hover: #63404f;
+  --link-hover: #5e3a33;
+  --surface: #fffdfb;     /* panels and photo mats */
+  --gilt: #9b7b45;        /* fanlight strokes: muted gilt, 3:1 on --bg and --ph */
+  --marker: var(--gilt);  /* list bullets */
+  --fton-link: #f3d6c8;
+  --fton-line: rgba(251, 246, 242, 0.35);
+  --focus: #2f5f8a;
+  --focus-on-dark: #f3d9a0;
+  --notice-bg: #f6ecd8;
+  --notice-line: #9b7b45;
+  --shadow-soft: 0 1px 2px rgba(74, 44, 58, 0.06), 0 18px 40px -18px rgba(74, 44, 58, 0.22);
+
+  /* Type: Gilda Display for h1 and h2 only, Gantari for everything else */
+  --hf: "Gilda Display", Georgia, serif;
+  --bf: "Gantari", Arial, sans-serif;
+  --hw: 400;
   --fs-body: 1.125rem;    /* 18px */
-  --fs-small: 0.9375rem;  /* 15px */
+  --fs-small: 1rem;       /* 16px */
   --fs-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
   --fs-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.25rem);
-  --fs-h3: clamp(1.3rem, 1.2rem + 0.5vw, 1.5rem);
+  --fs-h3: clamp(1.2rem, 1.12rem + 0.35vw, 1.35rem);
   --fs-lede: clamp(1.15rem, 1.08rem + 0.35vw, 1.3rem);
   --lh: 1.6;
   --measure: 68ch;
 
   /* Shape and space */
-  --r: 2px;
+  --r: 999px;             /* pills: buttons, menu toggle */
+  --r-box: 14px;          /* panels with more than one line of text */
+  --r-lg: 28px;           /* the hero panel */
+  --r-sm: 4px;            /* focus rings, photos inside their mat */
   --wrap: 1120px;
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
   --space-1: 0.5rem;
@@ -55,54 +58,6 @@
   --space-6: 3rem;
   --space-7: clamp(3rem, 2rem + 4vw, 4.5rem);
 
-  /* Frame: moulding finishes (top, right, bottom, left for mitered light) */
-  --frame-walnut: #6b4a33 #50382a #43301f #5f422e;
-  --frame-gilt: #d1b06c #a9874a #8f7038 #bf9c5c;
-  --frame-white: #f7f5f0 #dedad2 #d0cbc1 #e9e5dd;
-  --mat: #8597a8;         /* slate mat */
-  --mat-inner: #fafaf7;   /* cream inner mat */
-  /* Cream mat: white bevel, thin cut line, and the cut edge against the slate mat */
-  --bevel: inset 0 0 0 5px #ffffff, inset 0 0 0 6px #c8c5be, 0 0 0 1px rgba(40, 30, 20, 0.16),
-    0 1px 2px rgba(40, 30, 20, 0.14);
-  /* Frames hang on the wall: a tight contact shadow plus a soft ambient one */
-  --frame-shadow-lg: 0 2px 3px rgba(40, 30, 20, 0.22), 0 22px 40px -8px rgba(40, 30, 20, 0.32);
-  --frame-shadow-sm: 0 1px 2px rgba(40, 30, 20, 0.22), 0 10px 18px -4px rgba(40, 30, 20, 0.26);
-  /* The moulding's lip shading the slate mat just inside it */
-  --frame-lip-shadow: inset 0 3px 5px -2px rgba(20, 12, 6, 0.45), inset 0 0 2px rgba(20, 12, 6, 0.3);
-
-  /* Moulding profile, outer edge to inner lip: rounded outer edge, a lit crown,
-     then a cove falling into the dark rabbet. Laid over the finish colors. */
-  --moulding-profile: rgba(0, 0, 0, 0.3) 0%, rgba(255, 255, 255, 0.16) 18%,
-    rgba(255, 255, 255, 0.05) 38%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.14) 78%,
-    rgba(0, 0, 0, 0.42) 100%;
-  /* Wood grain: tiny tileable SVG noise, stretched along each side's length */
-  --grain-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='48'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.42' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.07 0 0 0 0 0.03 1.9 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42 0.006' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.07 0 0 0 0 0.03 1.9 0 0 0 -0.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-walnut: 0.85;
-  --grain-gilt: 0.25;
-  --grain-white: 0.12;
-
-  /* Brass nameplate under the hero photo */
-  --plate-bg: linear-gradient(180deg, #e2c98f 0%, #d1b06c 45%, #c8a660 100%);
-  --plate-edge: #8f7038;
-  --plate-shine: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-
-  /* Moulding widths (thinner on phones, see below) */
-  --moulding-lg: 22px;
-  --moulding-md: 14px;
-  --moulding-sm: 10px;
-  --matpad-lg: 36px;
-  --matpad-md: 20px;
-  --matpad-sm: 14px;
-}
-
-@media (max-width: 599px) {
-  :root {
-    --moulding-lg: 10px;
-    --moulding-md: 8px;
-    --moulding-sm: 7px;
-    --matpad-lg: 12px;
-    --matpad-md: 10px;
-    --matpad-sm: 9px;
-  }
+  /* Fanlight: stroke width in px, kept thin at any size */
+  --fanlight-stroke: 1.25;
 }

@@ -39,17 +39,19 @@ Header nav (7): Home `/`, About `/about`, What I Help With `/what-i-help-with`, 
 
 Footer links: Your First Session `/first-session`, Intake Paperwork `/intake`, Privacy & HIPAA `/privacy`. Free Resource `/free-resource` and Resources `/resources` exist in `site.ts` with `launch: false`: don't build routes for them yet.
 
-## Design: Frame Shop
+## Design: Transom
 
-Chosen for the preview (Melissa hasn't picked yet, so keep the design system swappable through tokens). Reference boards: `docs/design-reference/frame-shop-website.html` and `frame-shop-print.html`. Tokens for all 12 directions: `docs/design-directions.json` (Frame Shop is `d01`).
+Transom (`d03` in `docs/design-directions.json`) replaced Frame Shop (`d01`) on 2026-12-04. Melissa hasn't signed off, so expect tweaks after her feedback, and keep the design system swappable through tokens: every color and font in components comes from `src/styles/tokens.css`, so a tweak is a one-file edit. The Frame Shop boards in `docs/design-reference/` are kept for history only.
 
-- Fonts: Brygada 1918 (headings, weight 500) and Commissioner (text).
-- Colors: wall gray `#dcdcd8` page ground, ink `#2a2826`, muted `#55595e`, slate mat `#8597a8`, walnut `#5a3e2b` (footer `#4e3524`), cream `#fafaf7`, link `#3f5366`. Radius 2px.
-- Signature: picture-frame moulding. A walnut border with four mitered tones (`border-color: #6b4a33 #50382a #43301f #5f422e`) around a slate mat, around a cream inner mat with a thin bevel line (`inset 0 0 0 5px #fff, inset 0 0 0 6px #c8c5be`). The hero sits inside one large frame. Photos sit in smaller frames.
-- Re-Frame Method: five small framed steps. Step 3 (Re-Frame) gets the gilt finish (`#d1b06c #a9874a #8f7038 #bf9c5c`).
-- Logo mark: a small walnut frame with "R" inside. Her real logo replaces it later.
-- Motion: one moment only, the hero frame settling in on load (short fade and lift). Nothing else animates. Respect `prefers-reduced-motion`.
-- Go past the boards where code allows: better spacing rhythm, responsive frames that scale down cleanly on phones (thinner moulding under 600px), real hover and focus states.
+- Fonts: Gilda Display (400) for h1 and h2 only. Gantari (400, 500, 600) for h3, body, nav, buttons and labels. Body 18px minimum, line-height 1.6. The logo wordmark also uses Gilda Display.
+- Colors (d03): ground `#fbf6f2`, ink `#4a2c3a`, muted `#74566a`, accent `#4a2c3a`, line `#ddbfb4`, tint `#f1e2dc`, footer `#4a2c3a` with `#fbf6f2` text. Link `#88554b` (d03's `#8f5a50` darkened to pass 4.5:1 on the tint). Muted gilt `#9b7b45` for the fanlight strokes (3:1 on the ground and tint).
+- Shape: pill buttons (`--r: 999px`), soft rounded panels (`--r-box`, `--r-lg` for the hero).
+- Signature: the transom fanlight (`Fanlight.astro`), a thin half-circle arch with radiating glazing bars in muted gilt, inline SVG. Large above the hero photo, small as the divider at the top of each `Section`. Keep it subtle.
+- `Frame.astro` is now a soft panel (surface or tint), kept under the same name so imports didn't change.
+- Re-Frame Method: five small panels. Step 3 (Re-Frame) gets a gilt border on the tint.
+- Logo mark: a small arched window with "R" inside. Her real logo replaces it later.
+- Motion: one moment only, the hero panel settling in on load (short fade and lift). Nothing else animates. Respect `prefers-reduced-motion`.
+- Responsive: check at 375px. On phones the hero photo comes first with a smaller fanlight.
 
 ## Search and AI visibility
 

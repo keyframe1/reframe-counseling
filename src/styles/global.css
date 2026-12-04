@@ -1,7 +1,7 @@
-@import "@fontsource/brygada-1918/latin-500.css";
-@import "@fontsource/brygada-1918/latin-600.css";
-@import "@fontsource/commissioner/latin-400.css";
-@import "@fontsource/commissioner/latin-600.css";
+@import "@fontsource/gilda-display/latin-400.css";
+@import "@fontsource/gantari/latin-400.css";
+@import "@fontsource/gantari/latin-500.css";
+@import "@fontsource/gantari/latin-600.css";
 @import "./tokens.css";
 
 *,
@@ -17,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--wall-light) no-repeat, var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--bf);
   font-size: var(--fs-body);
@@ -34,11 +34,16 @@ main {
 h1,
 h2,
 h3 {
-  font-family: var(--hf);
-  font-weight: var(--hw);
   color: var(--ink);
   text-wrap: balance;
   margin: 0;
+}
+
+/* Gilda Display for h1 and h2 only */
+h1,
+h2 {
+  font-family: var(--hf);
+  font-weight: var(--hw);
 }
 
 h1 {
@@ -52,8 +57,10 @@ h2 {
 }
 
 h3 {
+  font-family: var(--bf);
+  font-weight: 600;
   font-size: var(--fs-h3);
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 p,
@@ -77,7 +84,7 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: var(--r);
+  border-radius: var(--r-sm);
 }
 
 strong {

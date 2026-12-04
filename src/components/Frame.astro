@@ -1,10 +1,9 @@
 ---
-// Picture-frame moulding around a slate mat around a cream inner mat.
-// The four sides are drawn as mitered pieces so each carries its own wood grain
-// and moulding profile over the finish colors.
+// A soft panel: surface ground, hairline border, rounded corners. `tone="tint"`
+// uses the tinted ground. The inner div takes `innerClass` for padding and layout.
 interface Props {
   size?: "sm" | "md" | "lg";
-  finish?: "walnut" | "gilt" | "white";
+  tone?: "surface" | "tint";
   as?: "div" | "figure" | "li" | "section" | "aside";
   class?: string;
   innerClass?: string;
@@ -14,7 +13,7 @@ interface Props {
 
 const {
   size = "md",
-  finish = "walnut",
+  tone = "surface",
   as: Tag = "div",
   class: className,
   innerClass,
@@ -22,11 +21,7 @@ const {
 } = Astro.props;
 ---
 
-<Tag class:list={["frame", `frame--${size}`, `frame--${finish}`, className]} {...rest}>
-  <span class="frame__side frame__side--t" aria-hidden="true"></span>
-  <span class="frame__side frame__side--r" aria-hidden="true"></span>
-  <span class="frame__side frame__side--b" aria-hidden="true"></span>
-  <span class="frame__side frame__side--l" aria-hidden="true"></span>
+<Tag class:list={["frame", `frame--${size}`, `frame--${tone}`, className]} {...rest}>
   <div class:list={["frame__mat", innerClass]}>
     <slot />
   </div>
@@ -34,104 +29,22 @@ const {
 
 <style>
   .frame {
-    --mw: var(--moulding-md);
-    --mp: var(--matpad-md);
-    --grain: var(--grain-walnut);
-    position: relative;
-    border: var(--mw) solid;
-    border-color: var(--frame-walnut);
-    background: var(--mat);
-    padding: var(--mp);
-    box-shadow: var(--frame-shadow-sm), var(--frame-lip-shadow);
     margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-box);
+  }
+
+  .frame--tint {
+    background: var(--ph);
   }
 
   .frame--lg {
-    --mw: var(--moulding-lg);
-    --mp: var(--matpad-lg);
-    box-shadow: var(--frame-shadow-lg), var(--frame-lip-shadow);
-  }
-
-  .frame--sm {
-    --mw: var(--moulding-sm);
-    --mp: var(--matpad-sm);
-  }
-
-  .frame--gilt {
-    --grain: var(--grain-gilt);
-    border-color: var(--frame-gilt);
-  }
-
-  .frame--white {
-    --grain: var(--grain-white);
-    border-color: var(--frame-white);
-  }
-
-  /* Each side sits over its border strip, cut at 45 degrees at the corners. */
-  .frame__side {
-    position: absolute;
-    pointer-events: none;
-  }
-
-  .frame__side::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    opacity: var(--grain);
-  }
-
-  .frame__side--t,
-  .frame__side--b {
-    left: calc(var(--mw) * -1);
-    right: calc(var(--mw) * -1);
-    height: var(--mw);
-  }
-
-  .frame__side--l,
-  .frame__side--r {
-    top: calc(var(--mw) * -1);
-    bottom: calc(var(--mw) * -1);
-    width: var(--mw);
-  }
-
-  .frame__side--t {
-    top: calc(var(--mw) * -1);
-    clip-path: polygon(0 0, 100% 0, calc(100% - var(--mw)) 100%, var(--mw) 100%);
-    background: linear-gradient(to bottom, var(--moulding-profile));
-  }
-
-  .frame__side--b {
-    bottom: calc(var(--mw) * -1);
-    clip-path: polygon(var(--mw) 0, calc(100% - var(--mw)) 0, 100% 100%, 0 100%);
-    background: linear-gradient(to top, var(--moulding-profile));
-  }
-
-  .frame__side--l {
-    left: calc(var(--mw) * -1);
-    clip-path: polygon(0 0, 100% var(--mw), 100% calc(100% - var(--mw)), 0 100%);
-    background: linear-gradient(to right, var(--moulding-profile));
-  }
-
-  .frame__side--r {
-    right: calc(var(--mw) * -1);
-    clip-path: polygon(0 var(--mw), 100% 0, 100% 100%, 0 calc(100% - var(--mw)));
-    background: linear-gradient(to left, var(--moulding-profile));
-  }
-
-  .frame__side--t::after,
-  .frame__side--b::after {
-    background: var(--grain-h);
-  }
-
-  .frame__side--l::after,
-  .frame__side--r::after {
-    background: var(--grain-v);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-soft);
   }
 
   .frame__mat {
-    position: relative;
-    background: var(--mat-inner);
-    box-shadow: var(--bevel);
     height: 100%;
   }
 </style>

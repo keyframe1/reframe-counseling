@@ -24,14 +24,16 @@ const { variant = "panel" } = Astro.props;
   .crisis--panel {
     margin-block: var(--space-5) var(--space-3);
     padding: var(--space-4) var(--space-5);
-    background: var(--paper);
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-left: 6px solid var(--ftbg);
+    border-radius: var(--r-box);
   }
 
   .crisis--footer {
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--fton-line);
-    border-radius: var(--r);
+    border-radius: var(--r-box);
   }
 
   .crisis--footer strong {
