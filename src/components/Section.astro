@@ -3,17 +3,16 @@
 // On content pages sections run full width and alternate between the page
 // ground and a blush band.
 //
-// When the section starts with an h2, the h2 (and the optional `label` above
-// it) goes in a heading column on the left, columns 1 to 4, and the rest in
-// columns 5 to 12. `layout="stack"` keeps the heading above instead, for
-// content that runs on the full grid itself (the topic and fact lists).
-// `label` is a short marginal note in small caps, taken from existing copy.
+// When the section starts with an h2, the h2 goes in a heading column on the
+// left, columns 1 to 4, and the rest in columns 5 to 12. The heading column
+// does the job an eyebrow label would, so there are none. `layout="stack"`
+// keeps the heading above instead, for content that runs on the full grid
+// itself (the topic and fact lists).
 interface Props {
   id?: string;
-  label?: string;
   layout?: "split" | "stack";
 }
-const { id, label, layout = "split" } = Astro.props;
+const { id, layout = "split" } = Astro.props;
 
 const html = (await Astro.slots.render("default")).trim();
 // MDX renders "## Heading" as <h2 id="…">…</h2>; split it off if it comes first.
@@ -26,7 +25,6 @@ const body = heading ? html.slice(heading.length).trim() : html;
   {
     heading && (
       <div class="section__head">
-        {label && <p class="label">{label}</p>}
         <Fragment set:html={heading} />
       </div>
     )

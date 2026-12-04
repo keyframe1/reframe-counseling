@@ -1,11 +1,13 @@
 // Scroll reveal for the few elements that fade up (see "Scroll reveal" in
-// src/styles/global.css). Loaded in <head> so the .js class is set before the
-// first paint. Plain JS in public/ so it stays a tiny external file the
+// src/styles/global.css). Loaded in <head> so the .js and .io classes are set
+// before the first paint. Plain JS in public/ so it stays a tiny external file the
 // Content-Security-Policy allows. Does nothing under reduced motion.
 (function () {
   "use strict";
   var root = document.documentElement;
   if (!("IntersectionObserver" in window)) return;
+  // Lets the phone bottom bar start hidden until its script decides (MobileBar.astro).
+  root.classList.add("io");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   root.classList.add("js");
 

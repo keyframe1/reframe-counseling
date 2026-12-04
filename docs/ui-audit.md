@@ -72,3 +72,39 @@ The detector was re-run on Home, About, What I Help With, Fees & Insurance, FAQ 
   - No horizontal scroll at 375, 1280, 1440 or 720x450 (200% zoom).
   - The 988 note is on all 10 pages.
   - The only third-party request is Vercel Web Analytics.
+
+## Follow-up pass (2026-12-04)
+
+Re-run on Home, About and What I Help With after dropping eyebrows, the bottom bar timing, the sentence-case CTA, the Headway note and the topic index. Detector at 1440x900 against the dev server; Playwright 1.58 (Chromium) for the rest.
+
+### Impeccable audit
+
+| # | Dimension | Score | Key finding |
+|---|-----------|-------|-------------|
+| 1 | Accessibility | 4 | Book links now say "(opens Headway)" to screen readers (closes critique F21). |
+| 2 | Performance | 4 | One `getBoundingClientRect` per scroll in the bottom bar script, on one element, no writes between reads. |
+| 3 | Theming | 4 | New components use tokens only. |
+| 4 | Responsive | 4 | No horizontal scroll on all 10 pages at 1440, 375 and 720x450 (200% zoom). |
+| 5 | Implementation integrity | 4 | `kicker-above-heading` is gone. |
+
+- **Detector, remaining:**
+  - `hero-eyebrow-chip` on Home: the hero's name line. Kept for now as a listed exception (it's where her name and credentials show above the fold on phones). Needs Anthony's call.
+  - `cream-palette`: the brand ground.
+  - `bounce-easing` (advisory): from Astro's dev toolbar, not the site. False positive, not in the build.
+- **[P2] Bottom bar showed at the top of Home on phones.** At 375px the hero's Book button starts below the fold, so "out of view" was true before anyone scrolled. *Fixed:* the bar waits until the hero button has been scrolled past (checked on scroll, since a jump from the bottom to the top skips the observer).
+- **[P3] Doubled hairline under the What I Help With intro.** The band hairline rule outranked the topics page's `content: none`. *Fixed:* matched its specificity.
+
+### Web Interface Guidelines
+
+- **[P2] The fixed bottom bar could cover a focused link** when tabbing on a phone. *Fixed:* `scroll-padding-bottom` under 768px.
+- **[P3] Dead bullet reset in `TopicIndex.astro`.** *Fixed:* removed.
+- **Pass:** jump list is a `<nav>` named by the h1, 44px targets, focus ring, anchors land clear of the sticky header (heading top at 112px under the 88px header); bottom bar animates transform and visibility only and just appears under reduced motion; label in name for the bar's "Book"; heading order h1 > h2 > h3 on all three pages.
+
+### Checks
+
+- **Reduced motion** (`reducedMotion: 'reduce'`, Home and About): no `.js` class, so no reveal hidden state; no running animations; method line `stroke-dashoffset` 0 (fully drawn); everything visible on load. The only element with a transform is the "and again" label, which is static.
+- **Bottom bar at 375:** Home hidden at the top and while the hero or closing button is in view, shown in between; About hidden at the top, shown after 200px; always visible without JS.
+- **988** in the footer on all 10 pages. **Book links** read "Book a free consultation (opens Headway)" and open in the same tab.
+- **Keyboard:** skip link, logo, nav, the outlined Book button, then the eight topic links, all with the gilt ring. Enter on a topic link jumps to its section.
+- **Contrast:** unchanged tokens. Jump list links use `--link` on the ground, 5.67:1.
+- **Home's consultation offer** now appears twice: the hero and the closing block. The callout after Fees and Visit was removed.

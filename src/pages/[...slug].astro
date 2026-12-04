@@ -11,6 +11,7 @@ import Columns from "@/components/Columns.astro";
 import Directions from "@/components/Directions.astro";
 import FactList from "@/components/FactList.astro";
 import Topics from "@/components/Topics.astro";
+import TopicIndex from "@/components/TopicIndex.astro";
 import CrisisNote from "@/components/CrisisNote.astro";
 import CrisisText from "@/components/CrisisText.astro";
 import Email from "@/components/Email.astro";
@@ -53,7 +54,10 @@ interface Props {
 }
 
 const { page, entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+// The h2s, for the jump list on What I Help With (TopicIndex.astro).
+const topics = headings.filter((h) => h.depth === 2).map(({ slug, text }) => ({ slug, text }));
+const h1 = headings.find((h) => h.depth === 1)?.slug ?? "";
 
 // Components the MDX files can use without importing them.
 const components = {
@@ -77,6 +81,7 @@ const components = {
   PullQuote,
   Section,
   Topics,
+  TopicIndex,
   WithPhoto,
 };
 
@@ -92,6 +97,6 @@ const pageClass = pageClasses[page.slug];
 <BaseLayout page={page}>
   {faq && <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />}
   <div class:list={["page", "prose", pageClass]}>
-    <Content components={components} />
+    <Content components={components} topics={topics} h1={h1} />
   </div>
 </BaseLayout>

@@ -40,8 +40,12 @@ main {
 }
 
 /* Room for the mobile Book/Call bar (MobileBar.astro), so it never covers the
-   footer or the crisis note. */
+   footer, the crisis note or a focused link. */
 @media (max-width: 767.98px) and (min-height: 560.02px) {
+  html {
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
   footer.footer {
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
@@ -116,7 +120,8 @@ a:hover {
   color: var(--ink);
 }
 
-/* Marginalia: a short label above an h2, and the fact-list terms. Gantari has
+/* Small capitals: the hero's name line. No labels above h2s; the heading
+   column does that job. Gantari has
    no true small caps, so these are capitals at a small size, letterspaced. */
 .label {
   font-family: var(--bf);
@@ -255,7 +260,7 @@ strong {
 /* Loose text at the page level (page intros, the About bio) sits in the text
    columns, 5 to 12, with the h1 on its own line from column 1. */
 @media (min-width: 960px) {
-  .page > :is(p, ul, ol) {
+  .page > :is(p, ul, ol, .topic-index) {
     grid-column: body-start / content-end;
   }
 }
@@ -332,7 +337,8 @@ strong {
   border-top: 1px solid var(--line);
 }
 
-.page--topics > .section::before {
+/* Matches the specificity of the band hairline rule above, so it wins. */
+.page.page--topics > .section:nth-of-type(n)::before {
   content: none;
 }
 

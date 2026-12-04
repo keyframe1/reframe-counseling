@@ -32,7 +32,9 @@ export const site = {
   sessionLength: "60 minutes",
   fee: { amount: 150, display: "$150 per 60-minute session" },
   booking: {
-    label: "Book a Free Consultation",
+    label: "Book a free consultation",
+    // Visually hidden inside every Book link, so screen readers hear that it leaves the site.
+    leaves: "(opens Headway)",
     // Opens Headway's free-consultation time picker directly (not just her profile).
     url: "https://care.headway.co/providers/melissa-robles/book?type=INTAKE_CALL",
     note: "Free 15-minute consultation",

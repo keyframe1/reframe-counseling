@@ -1,0 +1,50 @@
+---
+// What I Help With: a short jump list to each topic, built from the page's
+// own h2s (their text and the ids MDX gives them), so it adds no new words.
+// The nav is named by the page's h1. Wraps in a row from 768px, a plain list
+// below that.
+interface Props {
+  topics: readonly { slug: string; text: string }[];
+  labelledby: string;
+}
+const { topics, labelledby } = Astro.props;
+---
+
+<nav class="topic-index" aria-labelledby={labelledby}>
+  <ul>
+    {
+      topics.map((t) => (
+        <li>
+          <a href={`#${t.slug}`}>{t.text}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .topic-index ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: none;
+  }
+
+  .topic-index a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 500;
+  }
+
+  @media (min-width: 768px) {
+    .topic-index ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: var(--space-4);
+    }
+  }
+</style>

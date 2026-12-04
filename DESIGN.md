@@ -144,7 +144,7 @@ The layout is editorial rather than a template: a 12-column grid, headings in th
 - **Gilda Display** (400) is used at 28px and up only: the h1 and hero h1, h2s, topic names, the pull quote and large numerals. The logo wordmark is the one exception, as part of the logo.
 - **Gantari** (400, 500 and 600) is used for everything else: h3s, body, nav, buttons, labels and the footer.
 - Body text is 18px at line-height 1.6. Paragraphs are capped at `--measure` (34em, about 66 characters).
-- **Labels** are Gantari 600 capitals at 13px, letterspaced 0.08em, in muted plum. They're used for the marginal note above an h2, for fact terms and for the hero eyebrow. Gantari has no true small caps, so these are real capitals at a small size.
+- **Labels** are Gantari 600 capitals at 13px, letterspaced 0.08em, in muted plum. They're used sparingly: for fact terms and for the hero's name line. There are no labels above h2s; the heading column does that job. Gantari has no true small caps, so these are real capitals at a small size.
 - **Numerals:** step numbers use lining figures. Gantari has no oldstyle figures, so body text uses its default figures.
 
 **The Balanced Rule.** Headings use `text-wrap: balance`; paragraphs, list items and definitions use `text-wrap: pretty`. Real apostrophes and quotes everywhere, including strings that don't pass through MDX.
@@ -152,7 +152,7 @@ The layout is editorial rather than a template: a 12-column grid, headings in th
 ## Layout
 
 - **12-column grid:** `--grid-page` (with a gutter track on each side for full-width bands) and `--grid-12` (the same columns inside the content width). There are no column gaps. The left item pads its own end by `--grid-gap`, so every block lines up on the same lines.
-- **Split sections** (the default): an optional label and the h2 in columns 1 to 4, the text in columns 5 to 12, from 960px. **Stacked sections** keep the heading above the content for lists that run on the full grid themselves: topics, facts and the method on About.
+- **Split sections** (the default): the h2 in columns 1 to 4, the text in columns 5 to 12, from 960px. **Stacked sections** keep the heading above the content for lists that run on the full grid themselves: topics, facts and the method on About.
 - **Other spans:** text and photo 7 + 5 (hero, page intros with a photo); two columns 6 + 6 with a hairline between (Fees and Visit on Home); the pull quote from column 2.
 - **Loose page text:** page intros and the About bio sit in columns 5 to 12, under an h1 that starts at column 1.
 - **Phones:** a single column. The hero photo comes first, at 180px.
@@ -179,14 +179,15 @@ Flat. No shadows. Depth comes from the photo mat (a gilt line offset 14px behind
 
 ### Buttons
 
-- **Primary** ("Book a Free Consultation"): filled plum, 48px tall, a 6px radius. One per screen view.
+- **Primary** ("Book a free consultation"): filled plum, 48px tall, a 6px radius. One per screen view. Every Book link carries visually hidden text, "(opens Headway)", so screen readers announce that it leaves the site. It opens in the same tab.
 - **Quiet:** the same button outlined, used in the header so the page's own button is the one filled button in view. Hover fills it blush.
 - Every other action is a text link with a gilt underline, 0.2em offset, 1px. A standalone link (for example "or call…" or "Get directions") gets a 44px tap target.
 
 ### Navigation
 
 - **Header:** sticky, 88px tall, shrinking to 68px. Logo on the left; nav and the quiet Book button on the right from 1200px. Nav underlines grow from the center in gilt.
-- **Phones:** a Menu disclosure below 1200px. Below 768px, a bottom bar with Book and Call.
+- **Phones:** a Menu disclosure below 1200px. Below 768px, a bottom bar with Book and Call. With JavaScript it stays hidden while any filled Book button in the page is in view (on Home, until the hero's button scrolls away); pages without a hero button also wait for 200px of scroll. It slides up 0.3s, or just appears under reduced motion. Without JavaScript it's always visible.
+- **Topic jump list** (What I Help With): the topic h2s as links, under the intro in columns 5 to 12. It wraps in a row from 768px and is a plain list below that. The nav is named by the page's h1.
 
 ### Footer
 
@@ -230,20 +231,24 @@ House rules, adopted 2026-12-04. Every visual change follows them. Run `/impecca
 - **Tokens only:** every color, font, size and space comes from `tokens.css`. One spacing scale.
 - **Type:** two families only. Gilda Display only at 28px and up. Body at least 18px, line length 60 to 70 characters. Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`. Real apostrophes and quotes.
 - **Layout:** a 12-column grid. Asymmetry is the default; at most one centered section per page. Vary section rhythm (density, width, background) rather than repeating one block.
-- **Hierarchy:** one primary button per screen view; everything else is a text link. Same label for the same action everywhere.
+- **Hierarchy:** One filled button per screen view, including sticky bars. Everything else is a text link. Same label for the same action everywhere.
 - **Surfaces:** no cards inside cards, no decorative shadows, no decorative gradients except the hero light layer. Hairlines and space do the separating.
 - **Icons:** functional only (menu, social, external link). No decorative icon sets.
 - **Imagery:** real photos only. No stock people, no AI-generated people.
 - **Motion:** 150 to 700ms, ease-out, 12px movement max, plays once, never bounces, and is off under `prefers-reduced-motion`. Content is visible without JavaScript.
 - **Accessibility:** WCAG AA contrast, visible focus, 44px tap targets, semantic HTML, keyboard reachable, works at 200% zoom.
 - **Privacy:** no third-party scripts, embeds, fonts or trackers.
-- **Copy in UI:** sentence case, plain verbs, no filler.
+- **Copy in UI:** sentence case, plain verbs, no filler. Buttons too: "Book a free consultation".
 
-### Known exceptions
+### Anti-patterns
 
-- **Logo wordmark:** in Gilda Display under 28px, as part of the logo lockup (header and footer).
-- **Phone bottom bar:** its Book button stays filled, so on phones it can share the first view with the hero's button. It's a fixed bar, not page content. It hides under 560px of height.
-- **"Book a Free Consultation" and the "What I Help With" page name:** Title Case, set by CLAUDE.md and the copy doc.
-- **Small text under 18px:** the footer (16px), captions (16px) and labels (13px) are secondary text, not body copy.
-- **Oldstyle numerals:** not available in Gantari.
+- No eyebrow labels above headings.
+
+### Allowed exceptions
+
+- **Oldstyle numerals and true small caps only where the font supports them; Gantari doesn't, so labels use small capitals sparingly.** Faking either with synthesized glyphs looks thin, so labels are real capitals at 13px, kept to fact terms and the hero's name line.
+- **The logo wordmark may use Gilda under 28px.** It's part of the logo lockup, read as a mark rather than as text.
+- **Footer, captions and legal text may be 16px; body text stays 18px or more.** They're secondary text that people scan or look up, not read at length.
+- **Hero name line:** the one label left above a heading (the hero h1). On phones it's the only place her name and credentials show above the fold, since the photo caption is hidden there. Pending Anthony's call.
+- **The "What I Help With" page name:** Title Case, as set by the copy doc.
 - **Vercel Web Analytics:** loads from `va.vercel-scripts.com`. It's the one third-party script, approved in CLAUDE.md.

@@ -2,14 +2,58 @@
 import { site } from "@/content/site";
 
 // Phones (under 768px): a slim bar fixed to the bottom with Book and Call.
-// Hidden while the mobile menu is open. The page gets matching bottom padding
-// (global.css) so the bar never covers the footer or the crisis note.
+// One filled button per screen view: with JS, the bar waits until no filled
+// Book button in the page is in view (on Home, until the hero's has scrolled
+// away; on pages without a hero button, also until 200px of scroll). Without
+// JS it's always there. Hidden while the mobile menu is open. The page gets
+// matching bottom padding (global.css) so the bar never covers the footer or
+// the crisis note.
 ---
 
 <nav class="mobile-bar" aria-label="Book or call">
-  <a class="mobile-bar__btn mobile-bar__btn--book" href={site.booking.url} aria-label={site.booking.label}>Book</a>
+  <a class="mobile-bar__btn mobile-bar__btn--book" href={site.booking.url}><span aria-hidden="true">Book</span><span class="visually-hidden">{site.booking.label} {site.booking.leaves}</span></a>
   <a class="mobile-bar__btn mobile-bar__btn--call" href={`tel:${site.phone.tel}`} aria-label={`Call ${site.phone.display}`}>Call</a>
 </nav>
+
+<script>
+  // Shows the bar once no filled Book button in the page is in view. The
+  // html.io class (set in public/reveal.js before first paint) keeps it hidden
+  // until then; without JS the class never appears and the bar always shows.
+  const bar = document.querySelector<HTMLElement>(".mobile-bar");
+
+  if (bar && "IntersectionObserver" in window) {
+    const buttons = document.querySelectorAll<HTMLElement>("main .btn:not(.btn--quiet)");
+    const heroButton = document.querySelector(".hero .btn");
+    const inView = new Set<Element>();
+    // True once the hero's button has scrolled away (Home) or after 200px of
+    // scroll (pages without a hero button).
+    let scrolled = false;
+
+    const update = (): void => {
+      bar.toggleAttribute("data-show", scrolled && inView.size === 0);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      update();
+    });
+    buttons.forEach((button) => observer.observe(button));
+
+    // On a phone the hero's button can start below the fold, so the bar waits
+    // until it has been scrolled past, not just until it's out of view.
+    const onScroll = (): void => {
+      const next = heroButton ? heroButton.getBoundingClientRect().bottom < 0 : window.scrollY > 200;
+      if (next === scrolled) return;
+      scrolled = next;
+      update();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+</script>
 
 <style>
   .mobile-bar {
@@ -33,9 +77,30 @@ import { site } from "@/content/site";
       border-top: 1px solid var(--gilt);
     }
 
+    /* With JS, hidden until the script shows it (see the script above). */
+    :global(html.io) .mobile-bar:not([data-show]) {
+      visibility: hidden;
+      transform: translateY(100%);
+    }
+
     /* Out of the way while the menu is open. */
     :global(body:has(.header[data-open])) .mobile-bar {
       display: none;
+    }
+  }
+
+  /* Slides up into place; under reduced motion it just appears. */
+  @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+    .mobile-bar {
+      transition:
+        transform 0.3s var(--ease-out),
+        visibility 0s linear 0.3s;
+    }
+
+    .mobile-bar[data-show] {
+      transition:
+        transform 0.3s var(--ease-out),
+        visibility 0s;
     }
   }
 

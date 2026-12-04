@@ -12,7 +12,7 @@ interface Props {
 const { size = "md", quiet = false, class: className } = Astro.props;
 ---
 
-<a class:list={["btn", `btn--${size}`, { "btn--quiet": quiet }, className]} href={site.booking.url}>{site.booking.label}</a>
+<a class:list={["btn", `btn--${size}`, { "btn--quiet": quiet }, className]} href={site.booking.url}>{site.booking.label}<span class="visually-hidden"> {site.booking.leaves}</span></a>
 
 <style>
   .btn {

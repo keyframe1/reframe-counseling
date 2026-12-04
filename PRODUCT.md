@@ -18,7 +18,7 @@ The job of every page: build trust quickly, answer "can she help me, can I affor
 
 ## Operating Context
 
-Booking and intake happen in Headway, linked from the site ("Book a Free Consultation", a free 15-minute consultation). The site itself collects no health information: no contact form, no intake forms, no symptom questions. Phone and email are tappable links.
+Booking and intake happen in Headway, linked from the site ("Book a free consultation", a free 15-minute consultation). The site itself collects no health information: no contact form, no intake forms, no symptom questions. Phone and email are tappable links.
 
 ## Capabilities and Constraints
 

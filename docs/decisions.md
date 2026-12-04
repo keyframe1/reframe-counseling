@@ -73,3 +73,13 @@ Each decision with its reason. Newest at the bottom.
 - **Callout and Contact crisis panel unboxed.** A rule on the left and space instead of a bordered, rounded card.
 - **No hover lines on topic and fact rows.** They looked clickable and weren't.
 - **Header unsticks and bottom bar hides under 560px of height.** At 200% zoom on a laptop the two fixed bars took about 30% of the screen.
+
+## UI follow-up (2026-12-04)
+
+- **No eyebrow labels above h2s.** The left heading column already marks each section, and labels above headings read as a template habit. Removed from `Section.astro` (the `label` prop is gone) and Home's Fees, Visit and Good to know. The hero's name line stays for now: on phones it's the only place her name and credentials show above the fold.
+- **Phone bottom bar waits for the page's own Book button to leave the view.** One filled button per screen view, sticky bars included. An IntersectionObserver watches every filled Book button in `main` (hero and closing block), and pages without a hero button also wait for 200px of scroll. A class set in `reveal.js` before first paint keeps it from flashing; without JS it's always shown.
+- **"Book a free consultation" in sentence case**, matching the house standard. `content/copy.md` is a snapshot and still has Title Case; the Claude Doc needs the same edit.
+- **Book links say "(opens Headway)" to screen readers only.** Visually hidden text inside each link, from `site.booking.leaves`. The links open in the same tab, unchanged. This closes critique F21 without visible new copy.
+- **Home's consultation callout removed.** The offer was on Home three times (hero, the callout after Fees and Visit, the closing block). The callout's wording ("We'll talk about what you're looking for… There's no pressure to continue.") is still in the copy doc and on the FAQ page.
+- **About: At a glance moved up**, right after the bio and before My approach, so the quick facts sit next to who she is. Heading order is h1, h2 At a glance, h2 My approach (h3 The Re-Frame Method, h3 What to expect).
+- **What I Help With jump list** (`TopicIndex.astro`) built from the page's h2s, so it adds no words. The nav is named by the h1 through `aria-labelledby`.
