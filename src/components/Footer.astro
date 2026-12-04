@@ -14,6 +14,7 @@ const social = [
   { name: "facebook", label: "Facebook", url: site.profiles.facebook },
 ] as const;
 const year = new Date().getFullYear();
+const shareText = "Therapy in Metairie and across Louisiana";
 ---
 
 <footer class="footer">
@@ -29,17 +30,23 @@ const year = new Date().getFullYear();
         <p>{`${a.street}, ${a.city}, ${a.region} ${a.postalCode}`}</p>
         <p><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
         <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <ul class="footer__social">
-          {
-            social.map((s) => (
-              <li>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${s.label} (opens in a new tab)`}>
-                  <SocialIcon name={s.name} />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <div class="footer__connect">
+          <ul class="footer__social">
+            {
+              social.map((s) => (
+                <li>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${s.label} (opens in a new tab)`}>
+                    <SocialIcon name={s.name} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="footer__share">
+            <a href="/" class="footer__share-link" data-share data-url={site.url} data-title={site.name} data-text={shareText}>Share this site</a>
+            <span class="footer__share-status" role="status" aria-live="polite" data-share-status></span>
+          </p>
+        </div>
       </div>
 
       <nav class="footer__col" aria-labelledby="footer-pages">
@@ -68,6 +75,54 @@ const year = new Date().getFullYear();
     </p>
   </div>
 </footer>
+
+<script>
+  // Share link. Without JS it's a plain link to the homepage. With JS it becomes
+  // a button that opens the device's share sheet, or copies the address where
+  // there is none. Nothing is sent anywhere and nothing is counted.
+  const link = document.querySelector<HTMLAnchorElement>("[data-share]");
+  const status = document.querySelector<HTMLElement>("[data-share-status]");
+
+  if (link && status) {
+    const { url = "", title = "", text = "" } = link.dataset;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = link.className;
+    button.textContent = link.textContent;
+    link.replaceWith(button);
+
+    let timer: number | undefined;
+    const say = (message: string): void => {
+      status.textContent = message;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        status.textContent = "";
+      }, 2000);
+    };
+
+    const copy = async (): Promise<void> => {
+      try {
+        await navigator.clipboard.writeText(url);
+        say("Link copied");
+      } catch {
+        say(`Couldn't copy. The address is ${url.replace(/^https:\/\//, "")}`);
+      }
+    };
+
+    button.addEventListener("click", async () => {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title, text, url });
+        } catch (error) {
+          // Closing the share sheet isn't an error worth reporting.
+          if (!(error instanceof DOMException && error.name === "AbortError")) await copy();
+        }
+        return;
+      }
+      await copy();
+    });
+  }
+</script>
 
 <style>
   .footer {
@@ -152,11 +207,47 @@ const year = new Date().getFullYear();
     padding-block: 3px;
   }
 
+  .footer__connect {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    margin: var(--space-2) 0 0 -12px;
+  }
+
   .footer__social {
     display: flex;
     gap: var(--space-1);
-    margin: var(--space-2) 0 0 -12px;
   }
+
+  .footer__share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* The link becomes a button with JS, so these styles are global to reach it. */
+  .footer__share :global(.footer__share-link) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: var(--fton);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .footer__share :global(.footer__share-link:hover) {
+    text-decoration-thickness: 2px;
+  }
+
 
   .footer__social a {
     display: inline-flex;
