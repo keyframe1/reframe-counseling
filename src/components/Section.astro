@@ -7,12 +7,16 @@
 // left, columns 1 to 4, and the rest in columns 5 to 12. The heading column
 // does the job an eyebrow label would, so there are none. `layout="stack"`
 // keeps the heading above instead, for content that runs on the full grid
-// itself (the topic and fact lists).
+// itself (the topic and fact lists). In a stacked section, or one without an
+// h2, an h3 in the body takes columns 1 to 4 with its text in 5 to 12, and the
+// method, flow, topic and fact lists run across all 12 (global.css).
+// `tone="plum"` sets the section on a full-width --ink band with --on text.
 interface Props {
   id?: string;
   layout?: "split" | "stack";
+  tone?: "plum";
 }
-const { id, layout = "split" } = Astro.props;
+const { id, layout = "split", tone } = Astro.props;
 
 const html = (await Astro.slots.render("default")).trim();
 // MDX renders "## Heading" as <h2 id="…">…</h2>; split it off if it comes first.
@@ -21,7 +25,7 @@ const heading = match?.[0];
 const body = heading ? html.slice(heading.length).trim() : html;
 ---
 
-<section class:list={["section", `section--${heading ? layout : "plain"}`]} id={id}>
+<section class:list={["section", `section--${heading ? layout : "plain"}`, tone && `section--${tone}`]} id={id}>
   {
     heading && (
       <div class="section__head">

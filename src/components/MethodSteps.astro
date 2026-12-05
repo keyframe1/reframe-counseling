@@ -2,23 +2,38 @@
 // The Re-Frame Method as a connected path: five numbered nodes on a line
 // (a vertical timeline on smaller screens), with a return loop from step 5
 // back toward step 1 to show it's a cycle. Wraps the ordered list from the
-// page's MDX, so the step wording stays in the content file.
-// Step 3 (Re-Frame) is the emphasized node.
+// page's MDX, so the step wording stays in the content file. It sits on the
+// plum band (Section tone="plum"), so its colors are the on-dark ones.
+// Step 3 (Re-Frame) is the emphasized node: a solid gilt circle.
 // `compact` (Home) is for a list of step names only: smaller nodes, tighter spacing.
+//
+// The line is a faint base line plus one segment per step (li::after), from
+// that node to the next. Its finished state is the static default: every
+// segment drawn and every node lit. Motion only ever leads up to it:
+// - with scroll-driven animations, the segments and nodes follow the scroll
+//   (no JS), and reverse if the reader scrolls back up;
+// - without them, a one-time draw-in when the path comes into view;
+// - after the line reaches step 5, a small dot travels the return loop once.
+// Under reduced motion none of this runs and the finished state shows.
+//
+// Each step is focusable (tabindex 0). Hover, focus or a tap fills its circle
+// and strengthens the line up to it; tapping elsewhere clears it. Nothing is
+// dimmed or hidden, so hover adds emphasis but carries no information.
 interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
+const html = (await Astro.slots.render("default")).replace(/<li>/g, '<li tabindex="0">');
 ---
 
-<div class:list={["method", { "method--compact": compact }]} data-reveal="items">
+<div class:list={["method", { "method--compact": compact }]} data-reveal="line">
   <svg class="method__line method__line--h" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M0 1 H100" pathLength="1" />
+    <path d="M0 1 H100" />
   </svg>
   <svg class="method__line method__line--v" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M1 0 V100" pathLength="1" />
+    <path d="M1 0 V100" />
   </svg>
-  <slot />
+  <Fragment set:html={html} />
   <div class="method__return" aria-hidden="true">
     <svg class="return__curve return__curve--h" viewBox="0 0 100 40" preserveAspectRatio="none" focusable="false">
       <path d="M100 0 C100 40, 0 40, 0 2" />
@@ -29,37 +44,97 @@ const { compact = false } = Astro.props;
     <svg class="return__arrow" viewBox="0 0 12 8" focusable="false">
       <path d="M1 7 L6 1 L11 7" />
     </svg>
+    <span class="method__dot"></span>
     <span class="return__label">and again</span>
   </div>
 </div>
 
+<script>
+  // The "and again" dot. Builds its path in px from whichever loop SVG is
+  // showing, then starts it once the line has reached step 5: when the last
+  // node's scroll-linked fill finishes, or (without scroll-driven animations)
+  // after the draw-in, which global CSS times from reveal.js's .is-in.
+  // Runs once per page view. Nothing under reduced motion.
+  const scrollLinked = CSS.supports("animation-timeline: view()");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const placeDot = (method: HTMLElement): void => {
+    const ret = method.querySelector<HTMLElement>(".method__return");
+    const dot = method.querySelector<HTMLElement>(".method__dot");
+    const svg = [...method.querySelectorAll<SVGSVGElement>(".return__curve")].find((s) => s.getClientRects().length > 0);
+    const d = svg?.querySelector("path")?.getAttribute("d");
+    if (!ret || !dot || !svg || !d) return;
+    const box = svg.getBoundingClientRect();
+    const origin = ret.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const sx = box.width / vb.width;
+    const sy = box.height / vb.height;
+    const n = (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+    const pt = (i: number): string =>
+      `${(box.left - origin.left + (n[i] ?? 0) * sx).toFixed(1)} ${(box.top - origin.top + (n[i + 1] ?? 0) * sy).toFixed(1)}`;
+    dot.style.offsetPath = `path("M ${pt(0)} C ${pt(2)}, ${pt(4)}, ${pt(6)}")`;
+    method.setAttribute("data-dot", "");
+  };
+
+  // True once the last node's scroll-linked fill has run to the end.
+  const lineDone = (method: HTMLElement): boolean => {
+    const last = method.querySelector("li:last-child");
+    return method.getAnimations({ subtree: true }).some((a) => {
+      const effect = a.effect;
+      if (!(a instanceof CSSAnimation) || a.animationName !== "method-node" || !(effect instanceof KeyframeEffect)) return false;
+      return effect.target === last && (effect.getComputedTiming().progress ?? 0) >= 1;
+    });
+  };
+
+  if (!reduce) {
+    for (const method of document.querySelectorAll<HTMLElement>(".method")) {
+      placeDot(method);
+      window.addEventListener("resize", () => {
+        if (!method.hasAttribute("data-travel")) placeDot(method);
+      });
+
+      if (scrollLinked) {
+        let queued = false;
+        const check = (): void => {
+          queued = false;
+          if (!lineDone(method)) return;
+          method.setAttribute("data-travel", "");
+          window.removeEventListener("scroll", onScroll);
+        };
+        const onScroll = (): void => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(check);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+    }
+  }
+</script>
+
 <style>
   .method {
-    --node: 64px;
-    --g: var(--space-4);
+    --node: 72px;
+    --num: 2.25rem;
+    --g: var(--space-4);          /* column gap, desktop */
+    --row-gap: var(--space-5);    /* row gap, phones */
+    --seg: 1.5px;                 /* segment thickness; 3px up to a hovered step */
+    --ring: var(--gilt-on-dark);  /* 5.4:1 on --ink */
+    /* A lit node: gilt glazed over the plum. --on on it is 7.2:1. */
+    --lit: color-mix(in srgb, var(--gilt-on-dark) 25%, var(--ink));
+    --node-rest: var(--ink);
+    --node-done: var(--lit);
     position: relative;
     margin-top: var(--space-4);
     max-width: none;
+    color: var(--on);
   }
 
   .method--compact {
-    --node: 52px;
-  }
-
-  .method--compact :global(ol) {
-    gap: var(--space-3);
-  }
-
-  .method--compact :global(li strong) {
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 959.98px) {
-    .method--compact :global(li) {
-      display: flex;
-      align-items: center;
-      padding-top: 0;
-    }
+    --node: 56px;
+    --num: 1.75rem;
+    --row-gap: var(--space-3);
   }
 
   .method svg {
@@ -68,24 +143,23 @@ const { compact = false } = Astro.props;
 
   .method path {
     fill: none;
-    stroke: var(--gilt);
+    stroke: var(--ring);
     stroke-width: 1.25;
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
 
+  /* The base line, faint, from the center of node 1 to the center of node 5.
+     The segments draw over it. */
   .method__line {
     position: absolute;
     pointer-events: none;
+    opacity: 0.4;
   }
 
-  /* One continuous line from the center of node 1 to the center of node 5; the
-     circle fills sit on top of it, so it reads as edge to edge. The SVG is 2px
-     on its short side, so the stroke stays 1.25px without non-scaling-stroke,
-     which would break the stroke-dasharray draw-in (it left gaps and stubs). */
   .method .method__line path {
-    vector-effect: none;
+    stroke-width: 1.5;
     stroke-linecap: butt;
   }
 
@@ -96,7 +170,7 @@ const { compact = false } = Astro.props;
     margin: 0;
     max-width: none;
     display: grid;
-    gap: var(--space-5);
+    gap: var(--row-gap);
     counter-reset: step;
   }
 
@@ -105,30 +179,54 @@ const { compact = false } = Astro.props;
     counter-increment: step;
     font-size: var(--fs-body);
     line-height: 1.55;
-    color: var(--ink);
+    color: var(--on);
+    border-radius: var(--r-sm);
+    outline-offset: 6px;
   }
 
+  .method :global(li:nth-child(1)) { --k: 0; }
+  .method :global(li:nth-child(2)) { --k: 1; }
+  .method :global(li:nth-child(3)) { --k: 2; }
+  .method :global(li:nth-child(4)) { --k: 3; }
+  .method :global(li:nth-child(5)) { --k: 4; }
+
+  /* The node: a gilt ring with a Gilda numeral. */
   .method :global(li)::before {
     content: counter(step);
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     width: var(--node);
     height: var(--node);
     border-radius: 50%;
-    border: 1px solid var(--line);
-    background: var(--band, var(--bg));
+    border: 1.5px solid var(--ring);
+    background-color: var(--node-done);
     font-family: var(--hf);
     font-weight: var(--hw);
-    font-size: 1.75rem;
+    font-size: var(--num);
     font-variant-numeric: lining-nums;
     line-height: 1;
-    color: var(--ink);
+    color: var(--on);
+  }
+
+  /* Step 3: a solid gilt circle with a plum numeral (5.4:1), lit or not. */
+  .method :global(li:nth-child(3)) {
+    --node-rest: var(--ring);
+    --node-done: var(--ring);
   }
 
   .method :global(li:nth-child(3))::before {
-    background: var(--ph);
-    border: 2px solid var(--gilt);
+    color: var(--ink);
+  }
+
+  /* The segment from this node to the next. */
+  .method :global(li:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    background: var(--ring);
+    pointer-events: none;
   }
 
   .method :global(li strong) {
@@ -138,28 +236,88 @@ const { compact = false } = Astro.props;
     font-size: 1.125rem;
     line-height: 1.3;
     margin-bottom: var(--space-1);
+    color: var(--on);
+  }
+
+  .method--compact :global(li strong) {
+    margin-bottom: 0;
+  }
+
+  /* Hover, focus or tap: the circle fills gilt and the line up to it thickens.
+     !important so it wins over a running scroll-linked animation. */
+  .method :global(li:is(:hover, :focus))::before {
+    background-color: var(--ring) !important;
+    color: var(--ink);
+    transition-delay: 0s;
+  }
+
+  .method :global(li:has(~ li:is(:hover, :focus))) {
+    --seg: 3px;
+  }
+
+  .method :global(li:has(~ li:is(:hover, :focus)))::after {
+    transform: none !important;
+  }
+
+  .method :global(li:focus) {
+    outline: none;
+  }
+
+  .method :global(li:focus-visible) {
+    outline: 2px solid var(--focus-on-dark);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .method :global(li)::before {
+      transition:
+        background-color 150ms var(--ease-out),
+        color 150ms var(--ease-out);
+    }
+
   }
 
   .method__return {
     position: relative;
-    color: var(--muted);
+    color: var(--on);
   }
 
   .return__curve path,
   .return__arrow path {
-    stroke-width: 1;
+    stroke-width: 1.25;
   }
 
   .return__label {
+    position: relative;
+    z-index: 1;
     font-size: var(--fs-small);
     font-style: italic;
-    color: var(--muted);
+    color: var(--on);
   }
 
   .return__arrow {
     position: absolute;
     width: 12px;
     height: 8px;
+  }
+
+  /* The traveling dot: only once the script has given it a path. */
+  .method__dot {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ring);
+    offset-anchor: center;
+    offset-rotate: 0deg;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .method[data-dot] .method__dot {
+    display: block;
   }
 
   /* Phones and tablets: a vertical timeline. */
@@ -187,10 +345,24 @@ const { compact = false } = Astro.props;
       padding-top: var(--space-1);
     }
 
+    .method--compact :global(li) {
+      display: flex;
+      align-items: center;
+      padding-top: 0;
+    }
+
     .method :global(li)::before {
       position: absolute;
       left: 0;
       top: 0;
+    }
+
+    .method :global(li:not(:last-child))::after {
+      left: calc(var(--node) / 2 - var(--seg) / 2);
+      top: calc(var(--node) / 2);
+      width: var(--seg);
+      height: calc(100% + var(--row-gap));
+      transform-origin: top;
     }
 
     .method__return {
@@ -229,36 +401,33 @@ const { compact = false } = Astro.props;
       gap: var(--g);
     }
 
-    .method :global(li) {
-      max-width: 22ch;
-    }
-
     .method :global(li)::before {
       margin-bottom: var(--space-3);
     }
 
-    /* From the center of node 1 to the center of node 5. */
+    /* Node center to the next node's center: one column plus the gap. */
+    .method :global(li:not(:last-child))::after {
+      left: calc(var(--node) / 2);
+      top: calc(var(--node) / 2 - var(--seg) / 2);
+      width: calc(100% + var(--g));
+      height: var(--seg);
+      transform-origin: left;
+    }
+
+    /* From the center of node 1 to the center of node 5. An SVG won't stretch
+       between left and right, so size it: every column but the last one. */
     .method__line--h {
       left: calc(var(--node) / 2);
-      /* An SVG won't stretch between left and right, so size it: the line runs
-         across every column but the last one. */
       width: calc(100% - (100% - 4 * var(--g)) / 5);
-    }
-
-    .method__return {
-      margin-left: calc(var(--node) / 2);
-      margin-right: calc((100% - 4 * var(--g)) / 5 - var(--node) / 2);
-    }
-
-    .method__line--h {
       top: calc(var(--node) / 2 - 1px);
       height: 2px;
     }
 
     .method__return {
-      position: relative;
       height: 56px;
       margin-top: var(--space-4);
+      margin-left: calc(var(--node) / 2);
+      margin-right: calc((100% - 4 * var(--g)) / 5 - var(--node) / 2);
     }
 
     .return__curve--h {
@@ -279,41 +448,135 @@ const { compact = false } = Astro.props;
       top: 75%;
       transform: translate(-50%, -50%);
       padding-inline: var(--space-2);
-      background: var(--band, var(--bg));
+      background: var(--band, var(--ink));
       line-height: 1.2;
     }
   }
 
-  /* Motion: the line draws left to right, then the nodes fade up in turn and
-     the return loop appears. Only with the .js class (see global.css). */
-  :global(html.js) .method__line path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 700ms var(--ease-out);
+  @keyframes method-seg-x {
+    from {
+      transform: scaleX(0);
+    }
   }
 
-  :global(html.js) .method.is-in .method__line path {
-    stroke-dashoffset: 0;
+  @keyframes method-seg-y {
+    from {
+      transform: scaleY(0);
+    }
   }
 
-  :global(html.js) .method__return {
-    opacity: 0;
-    transition: opacity var(--dur) var(--ease-out) 400ms;
+  @keyframes method-node {
+    from {
+      background-color: var(--node-rest);
+    }
   }
 
-  :global(html.js) .method.is-in .method__return {
-    opacity: 1;
+  @keyframes method-travel {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    10%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    :global(html.js) .method__line path {
-      stroke-dashoffset: 0;
-      transition: none;
+  /* Scroll-linked: the line fills from step 1 to step 5 as the path scrolls
+     up the viewport, each node lighting as the line reaches it. On desktop the
+     row moves as one, so it follows the whole path (--method): from its top at
+     75% of the viewport to 40%. On phones each step follows its own position
+     (--step): its segment fills as its node passes 60% of the viewport. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .method {
+        --from: 25vh;
+        --span: 8.75vh;
+        view-timeline: --method block;
+      }
+
+      .method :global(li) {
+        view-timeline: --step block;
+      }
+
+      .method :global(li)::before {
+        animation: method-node linear both;
+      }
+
+      @media (min-width: 960px) {
+        .method :global(li)::before {
+          animation-timeline: --method;
+          animation-range:
+            entry-crossing calc(var(--from) + var(--k) * var(--span))
+            entry-crossing calc(var(--from) + var(--k) * var(--span) + 1px);
+        }
+
+        .method :global(li:not(:last-child))::after {
+          animation: method-seg-x linear both;
+          animation-timeline: --method;
+          animation-range:
+            entry-crossing calc(var(--from) + var(--k) * var(--span))
+            entry-crossing calc(var(--from) + (var(--k) + 1) * var(--span));
+        }
+      }
+
+      @media (max-width: 959.98px) {
+        .method :global(li)::before {
+          animation-timeline: --step;
+          animation-range:
+            entry-crossing calc(40vh + var(--node) / 2)
+            entry-crossing calc(40vh + var(--node) / 2 + 1px);
+        }
+
+        .method :global(li:not(:last-child))::after {
+          animation: method-seg-y linear both;
+          animation-timeline: --step;
+          animation-range:
+            entry-crossing calc(40vh + var(--node) / 2)
+            entry-crossing calc(40vh + var(--node) / 2 + 100% + var(--row-gap));
+        }
+      }
+
+      .method[data-travel] .method__dot {
+        animation: method-travel 1.2s var(--ease-out) both;
+      }
+    }
+  }
+
+  /* Without scroll-driven animations: a one-time draw-in when the path comes
+     into view (reveal.js adds .is-in; .js is never set under reduced motion).
+     700ms for the line, a node lighting as it's reached, then the dot. */
+  @supports not (animation-timeline: view()) {
+    :global(html.js) .method :global(li)::before {
+      background-color: var(--node-rest);
+      transition: background-color 150ms var(--ease-out) calc(var(--k) * 175ms);
     }
 
-    :global(html.js) .method__return {
-      opacity: 1;
-      transition: none;
+    :global(html.js) .method.is-in :global(li)::before {
+      background-color: var(--node-done);
+    }
+
+    :global(html.js) .method :global(li:not(:last-child))::after {
+      transform: scaleY(0);
+      transition: transform 175ms linear calc(var(--k) * 175ms);
+    }
+
+    @media (min-width: 960px) {
+      :global(html.js) .method :global(li:not(:last-child))::after {
+        transform: scaleX(0);
+      }
+    }
+
+    :global(html.js) .method.is-in :global(li:not(:last-child))::after {
+      transform: none;
+    }
+
+    :global(html.js) .method.is-in[data-dot] .method__dot {
+      animation: method-travel 1.2s var(--ease-out) 800ms both;
     }
   }
 </style>

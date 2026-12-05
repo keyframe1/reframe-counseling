@@ -1,6 +1,8 @@
 ---
-// A numbered sequence as a clean row: a hairline above each column and a large
-// numeral. Four across on desktop, two on tablets, one on phones. No boxes.
+// A numbered sequence as a clean row: a gilt hairline above each column and a
+// large gilt numeral (Gilda, 1.5x --fs-numeral; gilt is 3.7:1 on the ground,
+// enough for text this large). Four across on desktop, two on tablets, one on
+// phones. No boxes.
 ---
 
 <div class="flow" data-reveal="items">
@@ -38,7 +40,7 @@
   .flow :global(li) {
     counter-increment: flow;
     padding-top: var(--space-3);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--gilt);
     line-height: 1.55;
   }
 
@@ -47,10 +49,10 @@
     display: block;
     font-family: var(--hf);
     font-weight: var(--hw);
-    font-size: var(--fs-numeral);
+    font-size: calc(var(--fs-numeral) * 1.5);
     font-variant-numeric: lining-nums;
     line-height: 1;
-    color: var(--ink);
+    color: var(--gilt);
     margin-bottom: var(--space-3);
   }
 </style>

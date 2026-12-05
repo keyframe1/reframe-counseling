@@ -83,3 +83,17 @@ Each decision with its reason. Newest at the bottom.
 - **Home's consultation callout removed.** The offer was on Home three times (hero, the callout after Fees and Visit, the closing block). The callout's wording ("We'll talk about what you're looking for… There's no pressure to continue.") is still in the copy doc and on the FAQ page.
 - **About: At a glance moved up**, right after the bio and before My approach, so the quick facts sit next to who she is. Heading order is h1, h2 At a glance, h2 My approach (h3 The Re-Frame Method, h3 What to expect).
 - **What I Help With jump list** (`TopicIndex.astro`) built from the page's h2s, so it adds no words. The nav is named by the h1 through `aria-labelledby`.
+
+## Method band and the 12-column rule (2026-12-04)
+
+- **Page grid had a 24px column gap.** `.prose` sets `gap` on both axes, so `.page.prose` picked up a column gap and every page-level item (page intros, What I Help With, FAQ) sat on wider, shifted columns: content started at 60px instead of 192px at 1440. Fixed with `column-gap: 0`.
+- **"My approach" on About: heading in columns 1 to 4 above a full-width step row.** Five steps with descriptions don't fit in eight columns, so the step row (and What to expect) run across all 12. The h2 and the "The Re-Frame Method" h3 sit in columns 1 to 4, with the intro beside the h3 in 5 to 12. This is now the stacked-section rule everywhere (Home topics, About At a glance). What to expect moved into its own section on the ground, so the plum band holds only the method.
+- **Fees "Getting started" and the Contact crisis panel** get the same 4 + 8 split inside their left rule.
+- **Still not 4 + 8, by design (DESIGN.md "Other spans"):** the hero and page intros with a photo (7 + 5), Fees and Visit on Home (6 + 6), Good to know on Home (text and photo), and the pull quote.
+- **Method on a plum band, gilt-on-dark instead of gilt.** `--gilt` is 3.1:1 on `--ink`, under 4.5:1 for the plum numeral in the filled step 3. `--gilt-on-dark` (already the footer's gilt) is 5.43:1 both ways. Other pairs: `--on` on plum 11.43:1, `--on` on a lit node 7.23:1, focus ring 8.90:1.
+- **The line is a faint base line plus one segment per step** (`li::after`, scaled with `transform`). Per-step segments make the hover state ("the line up to this step") and the phone timeline (uneven step heights) work without measuring anything in JS.
+- **Scroll-linked fill uses two timelines.** Desktop follows the whole row (it moves as one); phones follow each step, so a step's segment fills as its node passes 60% of the viewport. Ranges use `entry-crossing` with `vh` offsets.
+- **Finished state is the static default.** All nodes lit (gilt glazed over plum), the full line, step 3 solid. Reduced motion, no-JS and the end of every animation show the same thing.
+- **The dot is the one place JS drives motion.** It needs a trigger once the line is complete and a path in pixels (the loop SVG stretches). It reads the last node's animation progress instead of duplicating the scroll ranges, and runs once per page view.
+- **Steps are focusable list items (`tabindex="0"`), not buttons.** They don't toggle anything that persists; focus is the state. Tapping a step focuses it, tapping elsewhere blurs it, so touch works with CSS only.
+- **The method path no longer fades up its nodes.** Under the motion budget only the line moves.

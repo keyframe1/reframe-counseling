@@ -239,6 +239,9 @@ strong {
 .page.prose {
   display: grid;
   grid-template-columns: var(--grid-page);
+  /* No column gap: .prose sets `gap` on both axes, which pushed every
+     page-level item off the 12 columns. */
+  column-gap: 0;
   row-gap: var(--space-4);
   align-content: start;
   padding-block: var(--space-6) var(--section-pad);
@@ -319,6 +322,113 @@ strong {
   .section--split > .section__head h2 {
     font-size: var(--fs-h2-side);
   }
+}
+
+/* Stacked sections, and sections without an h2 that use h3s: the h2 above in columns 1 to
+   4, an h3 in the body in 1 to 4 with its text beside it in 5 to 12, and the
+   components that run on the full grid themselves across all 12. Auto-placement
+   keeps the text level with its h3. */
+@media (min-width: 960px) {
+  .section--stack > .section__head {
+    grid-column: content-start / body-start;
+    padding-inline-end: var(--grid-gap);
+  }
+
+  .section--stack > .section__head h2 {
+    font-size: var(--fs-h2-side);
+  }
+
+  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body {
+    display: grid;
+    grid-template-columns: var(--grid-12);
+    gap: var(--space-4) 0;
+    align-items: start;
+  }
+
+  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > * {
+    grid-column: body-start / content-end;
+  }
+
+  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3 {
+    grid-column: content-start / body-start;
+    padding-inline-end: var(--grid-gap);
+  }
+
+  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3:first-child,
+  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3:first-child + * {
+    margin-top: 0;
+  }
+
+  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3:not(:first-child) + :not(.method, .flow, .topics, .facts) {
+    margin-top: var(--space-5);
+  }
+
+  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > :is(.method, .flow, .topics, .facts) {
+    grid-column: content;
+  }
+
+  /* A callout or crisis panel at page level with an h2: the same 4 + 8 split.
+     Its left rule and padding (--inset) sit inside column 1, so the first
+     track is shortened by them to keep column 5 on the page's line. */
+  .page > :is(.callout, .crisis--panel):has(> h2) {
+    display: grid;
+    grid-template-columns:
+      [content-start] minmax(0, calc((100% + var(--inset)) / 3 - var(--inset)))
+      [body-start] minmax(0, 1fr) [content-end];
+    gap: var(--space-4) 0;
+    align-items: start;
+  }
+
+  .page > .callout:has(> h2) {
+    --inset: calc(var(--space-5) + 2px);
+  }
+
+  .page > .crisis--panel:has(> h2) {
+    --inset: calc(var(--space-5) + 3px);
+  }
+
+  .page > :is(.callout, .crisis--panel):has(> h2) > * {
+    grid-column: body-start / content-end;
+  }
+
+  .page > :is(.callout, .crisis--panel):has(> h2) > h2 {
+    grid-column: content-start / body-start;
+    margin-top: 0;
+    padding-inline-end: var(--grid-gap);
+    font-size: var(--fs-h2-side);
+  }
+}
+
+/* A plum band (Section tone="plum"): the Re-Frame Method on About and Home.
+   Text in --on; links, lines and focus use the on-dark tokens. Contrast on
+   --ink: --on 11.4:1, --gilt-on-dark 5.4:1, --focus-on-dark 8.9:1. */
+.page > .section.section--plum {
+  --band: var(--ink);
+  background: var(--ink);
+  color: var(--on);
+}
+
+.section--plum :is(h2, h3, p, li, strong) {
+  color: var(--on);
+}
+
+.section--plum a {
+  color: var(--on);
+  text-decoration-color: var(--gilt-on-dark);
+}
+
+.section--plum a:hover {
+  color: var(--on);
+  text-decoration-color: currentColor;
+}
+
+.section--plum :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.section--plum ::selection {
+  background: var(--on);
+  color: var(--ink);
 }
 
 /* A page that ends on a section runs straight into the closing band. */

@@ -121,7 +121,7 @@ The layout is editorial rather than a template: a 12-column grid, headings in th
 
 ### Secondary
 
-- **Gilt** (`gilt`): the fanlight leading, the photo mat line, the active nav underline, link underlines, list dots and the focus ring. 3.68:1 on the ground and 3.13:1 on blush, enough for lines and rings, never for text.
+- **Gilt** (`gilt`): the fanlight leading, the photo mat line, the active nav underline, link underlines, list dots and the focus ring. 3.68:1 on the ground and 3.13:1 on blush, enough for lines and rings. The one text use is the large What to expect numerals (66px Gilda, so 3:1 is enough). On the plum band, gilt is `gilt-on-dark` (5.43:1 on plum), since `gilt` is only 3.1:1 there.
 - **Link** (`link`): link text, 5.67:1 on the ground and 4.83:1 on blush.
 
 ### Tertiary
@@ -135,7 +135,7 @@ The layout is editorial rather than a template: a 12-column grid, headings in th
 - **Line** (`line`): every hairline.
 - **Footer** (`footer`, `on-footer`): the dark footer, with `gilt-on-dark` and `focus-on-dark` for lines and focus there.
 
-**The Gilt Is Thread Rule.** Gilt is only ever a thin line, a dot or a ring. It never fills an area and never carries text.
+**The Gilt Is Thread Rule.** Gilt is only ever a thin line, a dot or a ring. The exceptions are the Re-Frame Method's nodes on the plum band (step 3 and the step under hover or focus are filled gilt) and the What to expect numerals.
 
 ## Typography
 
@@ -152,11 +152,11 @@ The layout is editorial rather than a template: a 12-column grid, headings in th
 ## Layout
 
 - **12-column grid:** `--grid-page` (with a gutter track on each side for full-width bands) and `--grid-12` (the same columns inside the content width). There are no column gaps. The left item pads its own end by `--grid-gap`, so every block lines up on the same lines.
-- **Split sections** (the default): the h2 in columns 1 to 4, the text in columns 5 to 12, from 960px. **Stacked sections** keep the heading above the content for lists that run on the full grid themselves: topics, facts and the method on About.
+- **Split sections** (the default): the h2 in columns 1 to 4, the text in columns 5 to 12, from 960px. **Stacked sections** keep the h2 above, still in columns 1 to 4, for content that runs on the full grid itself: topics, facts and the method on About. Inside a stacked section (or one without an h2), an h3 sits in columns 1 to 4 with its text beside it in 5 to 12, and the method, the What to expect row, and the topic and fact lists run across all 12. A page-level callout or crisis panel with an h2 uses the same 4 + 8 split.
 - **Other spans:** text and photo 7 + 5 (hero, page intros with a photo); two columns 6 + 6 with a hairline between (Fees and Visit on Home); the pull quote from column 2.
 - **Loose page text:** page intros and the About bio sit in columns 5 to 12, under an h1 that starts at column 1.
 - **Phones:** a single column. The hero photo comes first, at 180px.
-- **Rhythm:** sections alternate ground and blush, with padding from 64px on phones to 96px on desktop (`--space-8`). What I Help With uses hairline rows instead of bands. Home breaks the rhythm once with the pull quote on the ground.
+- **Rhythm:** sections alternate ground and blush, with padding from 64px on phones to 96px on desktop (`--space-8`). What I Help With uses hairline rows instead of bands. Home breaks the rhythm once with the pull quote on the ground. The Re-Frame Method sits on a full-width plum band (`Section tone="plum"`, `--ink` with `--on` text) on Home and About: the one dark band above the footer.
 - **Short windows** (under 560px tall, which includes 200% zoom on a laptop): the header stops sticking and the phone bottom bar hides.
 
 **The One Centered Thing Rule.** At most one centered element per page. The default is left-aligned on the grid.
@@ -197,14 +197,16 @@ The crisis note comes first, with a gilt rule on the left and no box. Then three
 
 - **Fanlight:** drawn from code (`src/lib/fanlight.ts`). The full version (96px) sits above nothing but the closing block, where it's shown at 72px. The mark version is the logo and favicon.
 - **Closing block** (every page): the small fanlight in columns 1 to 4, then the consultation line, the Book button and "or call…" in columns 5 to 12.
-- **Method path:** five numbered nodes on a line, step 3 filled blush with a gilt ring, and a return loop labeled "and again".
+- **Method path** (`MethodSteps.astro`, on the plum band): five numbered nodes on a line (vertical on phones). Nodes are 72px (56px compact) with a 1.5px gilt ring and a 36px Gilda numeral (28px compact); step 3 is a filled gilt circle with a plum numeral. A faint base line (gilt at 40%) runs node to node, with a full-strength segment over each gap, and a return loop labeled "and again". Each step is focusable: hover, focus or a tap fills its circle and thickens the line up to it. Nothing is dimmed or hidden.
+- **What to expect** (`Flow.astro`): four columns, a gilt hairline above each and a 66px gilt numeral.
 - **Topic and fact lists:** hairline rows on the same 4 + 8 columns, with labels and values sharing a baseline.
 - **Pull quote:** one sentence from her own copy, in Gilda, no quote marks or icon.
 
 ### Motion
 
 - **Hero:** it settles in on load.
-- **Scroll reveal:** short lists, the method path and the pull quote fade up once as they come into view.
+- **Scroll reveal:** short lists, What to expect and the pull quote fade up once as they come into view.
+- **Method path:** where scroll-driven animations are supported (`animation-timeline: view()`), the line fills from step 1 to step 5 as the path scrolls up the viewport, and each node lights as the line reaches it. It's CSS only and reverses if the reader scrolls back up. Elsewhere, the line draws in once (700ms) when the path comes into view. After the line reaches step 5, a small gilt dot travels the "and again" loop once (1.2s) and stops. Under reduced motion: the finished state, with no scroll-linking, dot or transitions.
 - **Limits:** 150 to 700ms, ease-out, at most 12px, never loops or bounces.
 - **Without motion:** content is fully visible without JavaScript, and nothing moves under `prefers-reduced-motion`.
 
@@ -235,7 +237,8 @@ House rules, adopted 2026-12-04. Every visual change follows them. Run `/impecca
 - **Surfaces:** no cards inside cards, no decorative shadows, no decorative gradients except the hero light layer. Hairlines and space do the separating.
 - **Icons:** functional only (menu, social, external link). No decorative icon sets.
 - **Imagery:** real photos only. No stock people, no AI-generated people.
-- **Motion:** 150 to 700ms, ease-out, 12px movement max, plays once, never bounces, and is off under `prefers-reduced-motion`. Content is visible without JavaScript.
+- **Motion:** 150 to 700ms, ease-out, 12px movement max, plays once, never bounces, and is off under `prefers-reduced-motion`. Content is visible without JavaScript. The method's traveling dot (1.2s) is the one longer movement. Scroll-linked progress follows the reader's own scrolling, so it has no duration.
+- **Motion budget:** motion must explain order, connection or change. One element moves at a time per screen view. Nothing loops. Hover enhances but never carries information.
 - **Accessibility:** WCAG AA contrast, visible focus, 44px tap targets, semantic HTML, keyboard reachable, works at 200% zoom.
 - **Privacy:** no third-party scripts, embeds, fonts or trackers.
 - **Copy in UI:** sentence case, plain verbs, no filler. Buttons too: "Book a free consultation".
