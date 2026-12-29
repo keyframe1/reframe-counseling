@@ -1,91 +1,45 @@
 ---
 import { Image } from "astro:assets";
 import { photos, type PhotoKey } from "@/lib/photos";
-import { site } from "@/content/site";
 
-// One of Melissa's real photos: a plain rectangle with a thin gilt "mat" line
-// offset down and to the right behind it, and a keyline just inside its edge. `plate` adds her name as a caption.
+// One of Melissa's real photos, inside the open frame from her logo.
 // `priority` loads it first (use for the photo at the top of a page).
 interface Props {
   photo: PhotoKey;
-  plate?: boolean;
   priority?: boolean;
   class?: string;
 }
 
-const { photo, plate = false, priority = false, class: className } = Astro.props;
+const { photo, priority = false, class: className } = Astro.props;
 const { src, alt, shape } = photos[photo];
 const landscape = shape === "landscape";
 ---
 
-<figure class:list={["photo", { "photo--landscape": landscape }, className]}>
-  <div class="photo__box">
-    <span class="photo__mat" aria-hidden="true"></span>
-    <Image
-      src={src}
-      alt={alt}
-      width={landscape ? 960 : 640}
-      widths={landscape ? [480, 720, 960] : [320, 480, 640]}
-      sizes={landscape ? "(max-width: 700px) 90vw, 480px" : "(max-width: 700px) 80vw, 340px"}
-      format="webp"
-      quality={80}
-      loading={priority ? "eager" : "lazy"}
-      fetchpriority={priority ? "high" : "auto"}
-      class="photo__img"
-    />
-    <span class="photo__keyline" aria-hidden="true"></span>
-  </div>
-  {
-    plate && (
-      <figcaption class="photo__caption">
-        {site.therapist.name}, {site.therapist.credentials}
-      </figcaption>
-    )
-  }
-</figure>
+<div class:list={["photo", { "photo--landscape": landscape }, className]}>
+  <Image
+    src={src}
+    alt={alt}
+    width={landscape ? 960 : 640}
+    widths={landscape ? [480, 720, 960] : [320, 480, 640]}
+    sizes={landscape ? "(max-width: 700px) 90vw, 480px" : "(max-width: 700px) 60vw, 340px"}
+    format="webp"
+    quality={80}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
+    class="photo__img"
+  />
+  <span class="photo__frame" aria-hidden="true"></span>
+</div>
 
 <style>
   .photo {
-    --offset: var(--mat-offset);
     position: relative;
     width: 100%;
-    max-width: 340px;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: calc(var(--offset) + var(--space-2));
-  }
-
-  .photo--landscape {
-    max-width: 520px;
-  }
-
-  .photo__box {
-    position: relative;
-    isolation: isolate;
-    margin-right: var(--offset);
     aspect-ratio: 4 / 5;
   }
 
-  .photo--landscape .photo__box {
+  .photo--landscape {
     aspect-ratio: 4 / 3;
-  }
-
-  .photo__mat {
-    position: absolute;
-    inset: var(--offset) calc(var(--offset) * -1) calc(var(--offset) * -1) var(--offset);
-    z-index: -1;
-    border: 1px solid var(--gilt);
-    border-radius: var(--r-sm);
-  }
-
-  /* A thin gilt keyline 6px inside the photo edge. */
-  .photo__keyline {
-    position: absolute;
-    inset: 6px;
-    border: 1px solid var(--gilt);
-    border-radius: 2px;
-    pointer-events: none;
   }
 
   .photo :global(.photo__img) {
@@ -95,16 +49,41 @@ const landscape = shape === "landscape";
     object-fit: cover;
     object-position: center top;
     border-radius: var(--r-sm);
-    background: var(--ph);
+    background: var(--sage-pale);
   }
 
   .photo--landscape :global(.photo__img) {
     object-position: center;
   }
 
-  .photo__caption {
-    font-size: var(--fs-small);
-    color: var(--muted);
-    line-height: 1.3;
+  /* The logo's frame around the photo: two corner strokes, tilted, open at the
+     top left and bottom right. */
+  .photo__frame {
+    position: absolute;
+    inset: -12px;
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+
+  .photo__frame::before,
+  .photo__frame::after {
+    content: "";
+    position: absolute;
+    width: 82%;
+    height: 82%;
+  }
+
+  .photo__frame::before {
+    top: 0;
+    right: 0;
+    border-top: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+  }
+
+  .photo__frame::after {
+    bottom: 0;
+    left: 0;
+    border-bottom: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
   }
 </style>

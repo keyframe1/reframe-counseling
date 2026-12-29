@@ -21,18 +21,18 @@ const { size = "md", quiet = false, class: className } = Astro.props;
     justify-content: center;
     align-self: flex-start;
     justify-self: start;
-    min-height: 48px;
+    min-height: 50px;
     padding: 0 var(--space-4);
     font-family: var(--bf);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.0625rem;
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
     border-radius: var(--r);
     background: var(--accent);
     color: var(--on);
-    border: 1.25px solid var(--accent);
+    border: 1.5px solid var(--accent);
     transition: background-color 0.15s var(--ease-out);
   }
 
@@ -52,7 +52,7 @@ const { size = "md", quiet = false, class: className } = Astro.props;
   }
 
   .btn--quiet:hover {
-    background: var(--ph);
+    background: var(--sage-pale);
     color: var(--ink);
   }
 </style>

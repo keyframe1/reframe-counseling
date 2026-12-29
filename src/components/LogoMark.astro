@@ -1,77 +1,86 @@
 ---
-import { markGeometry, MARK_VIEWBOX } from "@/lib/fanlight";
+import { FRAME_STROKES, FRAME_VIEWBOX } from "@/lib/logo";
 
-// Placeholder mark: an arch-topped door with the "mark" fanlight and "R".
-// Melissa's real logo replaces it. The favicon is drawn from the same geometry.
-// `tone="light"` draws it for the dark footer.
+// Her current logo, redrawn (src/lib/logo.ts), until she picks a new one.
+// `stacked` is the layout on her business card, used in the footer.
 interface Props {
-  tone?: "ink" | "light";
+  stacked?: boolean;
 }
-const { tone = "ink" } = Astro.props;
-const { door, fan, text } = markGeometry({ stroke: 1.25, spokes: 5 });
+const { stacked = false } = Astro.props;
 ---
 
-<svg class:list={["mark", `mark--${tone}`]} viewBox={MARK_VIEWBOX} aria-hidden="true" focusable="false">
-  <path class="mark__door" d={door} />
-  <g class="mark__glass">{fan.panes.map((p) => <path d={p.d} class={`pane pane--${p.tint}`} />)}</g>
-  <g class="mark__fan">{fan.leading.map((d) => <path d={d} />)}</g>
-  <text class="mark__r" x={text.x} y={text.y} font-size={text.size} text-anchor="middle">R</text>
-</svg>
+<span class:list={["logo-mark", { "logo-mark--stacked": stacked }]}>
+  <svg viewBox={FRAME_VIEWBOX} aria-hidden="true" focusable="false">
+    {FRAME_STROKES.map((d) => <path d={d} />)}
+  </svg>
+  <span class="logo-mark__text">
+    <span class="logo-mark__name">RE<span class="logo-mark__hyphen">-</span><span class="logo-mark__frame">FRAME</span></span>
+    <span class="logo-mark__sub">COUNSELING</span>
+  </span>
+</span>
 
 <style>
-  .mark {
-    --mark-line: var(--ink);
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--ink);
+    font-family: var(--lf);
+    line-height: 1;
+  }
+
+  svg {
     flex: none;
-    width: 30px;
-    height: 41.25px;
-    overflow: visible;
+    width: 54px;
+    height: auto;
   }
 
-  .mark--light {
-    --mark-line: var(--fton);
-  }
-
-  .mark path {
+  path {
     fill: none;
-    vector-effect: non-scaling-stroke;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke: currentColor;
+    stroke-width: 3;
   }
 
-  .mark__door {
-    stroke: var(--mark-line);
-    stroke-width: 1.25;
+  .logo-mark__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-top: 0.2rem; /* Josefin's capitals sit high in the line */
+    white-space: nowrap;
   }
 
-  .mark .pane {
-    stroke: none;
-    opacity: var(--glass-opacity);
+  .logo-mark__name {
+    font-size: 1.375rem;
+    letter-spacing: 0.24em;
+    margin-right: -0.24em; /* the space after the last letter */
   }
 
-  .mark .pane--blush {
-    fill: var(--glass-blush);
+  /* The hyphen sits closer, so the name reads as one word. */
+  .logo-mark__hyphen {
+    margin-inline: -0.1em;
   }
 
-  .mark .pane--gold {
-    fill: var(--glass-gold);
+  .logo-mark__frame {
+    color: var(--logo-accent);
   }
 
-  .mark .pane--plum {
-    fill: var(--glass-plum);
+  .logo-mark__sub {
+    /* Sized and spaced to run the same width as the line above. */
+    font-size: 0.88rem;
+    letter-spacing: 0.376em;
+    margin-right: -0.376em;
   }
 
-  .mark__fan path {
-    stroke: var(--gilt);
-    stroke-width: 1;
+  .logo-mark--stacked {
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
-  .mark--light .mark__fan path {
-    stroke: var(--gilt-on-dark);
+  .logo-mark--stacked svg {
+    width: 72px;
   }
 
-  .mark__r {
-    fill: var(--mark-line);
-    font-family: var(--hf);
-    font-weight: var(--hw);
+  .logo-mark--stacked .logo-mark__text {
+    align-items: center;
   }
 </style>

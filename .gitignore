@@ -29,3 +29,6 @@ content/*.HEIC
 
 # visual check screenshots
 screenshots/
+
+# Melissa's handouts, for reference only. Never committed.
+docs/reference/

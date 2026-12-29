@@ -18,39 +18,41 @@ const shareText = "Therapy in Metairie and across Louisiana";
 ---
 
 <footer class="footer">
-  <div class="wrap footer__inner">
-    <CrisisNote variant="footer" />
+  <div class="wide footer__inner">
+    <div class="footer__crisis"><CrisisNote variant="footer" /></div>
 
     <div class="footer__cols">
-      <div class="footer__col">
-        <p class="footer__brand">
-          <LogoMark tone="light" />
-          <span>{site.name}</span>
+      <div class="footer__brand">
+        <a href="/" aria-label={`${site.name}, home`}><LogoMark stacked /></a>
+        <ul class="footer__social">
+          {
+            social.map((s) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${s.label} (opens in a new tab)`}>
+                  <SocialIcon name={s.name} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="footer__share">
+          <a href="/" class="footer__share-link" data-share data-url={site.url} data-title={site.name} data-text={shareText}>Share this site</a>
+          <span role="status" aria-live="polite" data-share-status></span>
         </p>
-        <p>{`${a.street}, ${a.city}, ${a.region} ${a.postalCode}`}</p>
-        <p><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-        <div class="footer__connect">
-          <ul class="footer__social">
-            {
-              social.map((s) => (
-                <li>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on ${s.label} (opens in a new tab)`}>
-                    <SocialIcon name={s.name} />
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="footer__share">
-            <a href="/" class="footer__share-link" data-share data-url={site.url} data-title={site.name} data-text={shareText}>Share this site</a>
-            <span class="footer__share-status" role="status" aria-live="polite" data-share-status></span>
-          </p>
-        </div>
       </div>
 
-      <nav class="footer__col" aria-labelledby="footer-pages">
-        <h2 class="footer__heading" id="footer-pages">Pages</h2>
+      <div>
+        <h2>Reach me</h2>
+        <ul>
+          <li><a href={`sms:${site.phone.tel}`}>{site.contact.text} {site.phone.display}</a></li>
+          <li><a href={`tel:${site.phone.tel}`}>Call and leave a message</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{`${a.street}, ${a.city}, ${a.region} ${a.postalCode}`}</li>
+        </ul>
+      </div>
+
+      <nav aria-labelledby="footer-pages">
+        <h2 id="footer-pages">Pages</h2>
         <ul class="footer__links">
           {
             pageLinks.map((p) => (
@@ -61,18 +63,16 @@ const shareText = "Therapy in Metairie and across Louisiana";
           }
         </ul>
       </nav>
-
-      <div class="footer__col">
-        <p>
-          {t.name}, {t.credentials}<br />
-          {t.license}
-        </p>
-      </div>
     </div>
 
-    <p class="footer__bottom">
-      © {year} {site.name}<span class="sep" aria-hidden="true">·</span>Serving clients in Louisiana only<span class="sep" aria-hidden="true">·</span><a href="/fees-insurance#good-faith-estimate">Good Faith Estimate notice</a>
-    </p>
+    <div class="footer__bottom">
+      <p class="footer__line">
+        <span>{site.name}</span><span>{t.name}, {t.credentials}</span><span>{t.license}</span>
+      </p>
+      <p>
+        © {year}<span class="sep" aria-hidden="true">·</span>Serving clients in Louisiana only<span class="sep" aria-hidden="true">·</span><a href="/fees-insurance#good-faith-estimate">Good Faith Estimate notice</a>
+      </p>
+    </div>
   </div>
 </footer>
 
@@ -126,105 +126,92 @@ const shareText = "Therapy in Metairie and across Louisiana";
 
 <style>
   .footer {
-    background: var(--ftbg);
-    color: var(--fton);
     font-size: var(--fs-small);
-    line-height: 1.6;
   }
 
   .footer__inner {
     display: flex;
     flex-direction: column;
-    gap: var(--space-6);
+    gap: var(--space-7);
     padding-block: var(--space-7) var(--space-5);
   }
 
-  .footer :global(a) {
-    color: var(--fton);
-    text-decoration: none;
-  }
-
-  .footer :global(a:hover),
-  .footer :global(a:focus-visible) {
-    color: var(--fton);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  .footer :global(:focus-visible) {
-    outline-color: var(--focus-on-dark);
+  .footer__crisis {
+    width: min(100%, var(--read));
+    margin-inline: auto;
   }
 
   .footer__cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-    gap: var(--space-5) var(--space-6);
+    gap: var(--space-6);
   }
 
-  .footer__col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+  @media (min-width: 860px) {
+    .footer__cols {
+      grid-template-columns: auto auto auto;
+      justify-content: space-between;
+    }
   }
 
-  .footer__brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-2);
-    font-family: var(--hf);
-    font-weight: var(--hw);
-    font-size: 1.3rem;
-    line-height: 1.2;
-  }
-
-  .footer__heading {
-    font-family: var(--bf);
-    font-size: var(--fs-label);
-    font-weight: 600;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    color: var(--fton);
+  .footer h2 {
+    font-size: var(--fs-h3);
     margin-bottom: var(--space-1);
   }
 
-  .footer__links,
-  .footer__social {
+  .footer ul {
     list-style: none;
     padding: 0;
     margin: 0;
   }
 
-  .footer__links {
+  .footer li {
+    min-height: 36px;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: center;
+  }
+
+  .footer li a {
+    padding-block: 4px;
   }
 
   .footer__links a {
-    display: inline-block;
-    padding-block: 3px;
+    color: var(--ink);
+    text-decoration-color: var(--line);
   }
 
-  .footer__connect {
+  @media (min-width: 480px) {
+    .footer__links {
+      columns: 2;
+      column-gap: var(--space-5);
+    }
+  }
+
+  .footer__brand {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     align-items: center;
-    gap: var(--space-1) var(--space-3);
-    margin: var(--space-2) 0 0 -12px;
+    gap: var(--space-2);
   }
 
-  .footer__social {
+  .footer__brand > a {
+    text-decoration: none;
+  }
+
+  .footer .footer__social {
     display: flex;
     gap: var(--space-1);
   }
 
-  .footer__share {
-    display: flex;
-    flex-wrap: wrap;
+  .footer .footer__social a {
+    display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+  }
+
+  .footer__share {
+    text-align: center;
   }
 
   /* The link becomes a button with JS, so these styles are global to reach it. */
@@ -232,11 +219,10 @@ const shareText = "Therapy in Metairie and across Louisiana";
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
-    padding: 0 12px;
-    margin: 0;
+    padding: 0;
     border: 0;
     background: none;
-    color: var(--fton);
+    color: var(--link);
     font: inherit;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -248,32 +234,49 @@ const shareText = "Therapy in Metairie and across Louisiana";
     text-decoration-thickness: 2px;
   }
 
-
-  .footer__social a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--tap);
-    height: var(--tap);
-    opacity: 0.7;
-    transition: opacity 0.2s var(--ease-out);
-  }
-
-  .footer__social a:hover,
-  .footer__social a:focus-visible {
-    opacity: 1;
-  }
-
+  /* The line at the foot of her handouts: name, credentials, under a thin rule
+     with a small diamond. */
   .footer__bottom {
     padding-top: var(--space-4);
-    border-top: 1px solid var(--fton-line);
+    position: relative;
+    border-top: 1px solid var(--sage);
     font-size: var(--fs-fine);
+    text-align: center;
   }
 
-  .footer__bottom a {
-    text-decoration: underline;
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+  .footer__bottom::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    background: var(--gold);
+    outline: 8px solid var(--bg);
+    transform: rotate(45deg);
+  }
+
+  .footer__line {
+    color: var(--rust);
+    font-weight: 500;
+  }
+
+  .footer__line span + span {
+    margin-left: 0.7em;
+    padding-left: 0.7em;
+    border-left: 1px solid currentColor;
+  }
+
+  @media (max-width: 599.98px) {
+    .footer__line span {
+      display: block;
+    }
+
+    .footer__line span + span {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
   }
 </style>

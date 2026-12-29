@@ -28,9 +28,10 @@ const { topics, labelledby } = Astro.props;
     padding: 0;
     margin: 0;
     display: flex;
-    flex-direction: column;
-    gap: 0;
-    max-width: none;
+    flex-flow: row wrap;
+    justify-content: center;
+    column-gap: var(--space-4);
+    row-gap: 0;
   }
 
   .topic-index a {
@@ -38,13 +39,5 @@ const { topics, labelledby } = Astro.props;
     align-items: center;
     min-height: var(--tap);
     font-weight: 500;
-  }
-
-  @media (min-width: 768px) {
-    .topic-index ul {
-      flex-direction: row;
-      flex-wrap: wrap;
-      column-gap: var(--space-4);
-    }
   }
 </style>

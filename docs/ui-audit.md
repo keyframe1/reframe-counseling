@@ -108,3 +108,15 @@ Re-run on Home, About and What I Help With after dropping eyebrows, the bottom b
 - **Keyboard:** skip link, logo, nav, the outlined Book button, then the eight topic links, all with the gilt ring. Enter on a topic link jumps to its section.
 - **Contrast:** unchanged tokens. Jump list links use `--link` on the ground, 5.67:1.
 - **Home's consultation offer** now appears twice: the hero and the closing block. The callout after Fees and Visit was removed.
+
+## Handout redesign (2026-12-28)
+
+Run on the built site with Playwright (Chromium), axe-core and the Impeccable detector. The `/web-interface-guidelines` command wasn't available in that session, so it still needs a run.
+
+- **Layout:** all 10 pages at 1440, 1280, 768, 375, 320 and 720x450 (200% zoom). The header ran 39px too wide at 320. *Fixed:* the frame mark hides under 360px. No other overflow.
+- **axe-core** (WCAG 2.2 AA and best practices, 1440 and 375): one finding, FRAME in the logo at 3.9:1. Logos are exempt.
+- **Impeccable detector** (Home, About, Contact): the same logo contrast, plus `cramped-padding` on hairline rows and full-width bands, which are false positives, and `tight-leading` on the large quote (1.25 at display size).
+- **Quick exit:** button and Escape both leave, no referrer is sent, Back from the next site leaves again even with an earlier page of this site in history, and opening the site again on purpose works. Works as a plain link without JavaScript. With the menu open, Escape closes the menu only.
+- **Phone bar:** hidden at the top of Home, shown after the hero button scrolls away.
+- **Requests:** only the site's own host, apart from Vercel Web Analytics in production.
+- Not checked: Safari and Firefox, or a real phone.

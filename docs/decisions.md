@@ -97,3 +97,19 @@ Each decision with its reason. Newest at the bottom.
 - **The dot is the one place JS drives motion.** It needs a trigger once the line is complete and a path in pixels (the loop SVG stretches). It reads the last node's animation progress instead of duplicating the scroll ranges, and runs once per page view.
 - **Steps are focusable list items (`tabindex="0"`), not buttons.** They don't toggle anything that persists; focus is the state. Tapping a step focuses it, tapping elsewhere blurs it, so touch works with CSS only.
 - **The method path no longer fades up its nodes.** Under the motion budget only the line moves.
+
+## Handout redesign (2026-12-28)
+
+- **Transom replaced by a design drawn from Melissa's client guide.** She asked for green on December 20 and hoped on December 28 that her handouts would guide the site. Colors were sampled from the PDF.
+- **Section headings are Jost in a sage bar, not centered serif.** The brief asked for centered serif headings. In her guide only the page titles are; the section bars are bold Jost on the left. The site follows the guide.
+- **Method wording comes from her client guide,** replacing the copy doc's descriptions on Home and About. One line is adapted from "I" to "you": "you do not have to reframe away harm." It sits right after the method because some readers are living with abuse. The worksheet lines, the breathing sheet and the clinician worksheet aren't used.
+- **The plum band, scroll dot and "and again" loop are gone.** Her guide shows a plain vertical line. The line still fills with scrolling.
+- **Focus topics reordered** to trauma and PTSD, sexual abuse, grief, anxiety, relationship issues. Depression, life transitions and EMDR follow on What I Help With. Relationship work now says it's individual rather than couples therapy.
+- **Insurance:** BlueCross and BlueShield, Horizon BCBS of New Jersey and Independence Blue Cross came off until credentialing clears. UnitedHealthcare Medicare Advantage came off because she doesn't take Medicare. Anthem stayed; confirm with her, since it's a Blue Cross company in some states.
+- **Book stays the filled button, with Text beside it.** Booking goes to the free consultation in Headway. Text replaces Call in the hero, the closing block and the phone bar.
+- **Quick exit goes to weather.gov.** It's neutral, quick, and plausible on anyone's screen. Replacing the page only removes one history entry, so a flag in sessionStorage catches Back to an earlier page of this site. The referrer is withheld. With the phone menu open, Escape closes the menu first.
+- **The exit's limits are on the Privacy page.** It can't clear browser history, and someone relying on it for safety needs to know.
+- **Real photos kept.** The brief said placeholders, but the headshot and office photos already on the site are hers.
+- **Fontsource pinned to version 5.** Version 6 dropped the WOFF files Satori needs.
+
+Copy to carry back into the Claude Doc: ages 13 and up, the topic order, EMDR-trained, the insurance list, text-first contact, the method wording, and the new "Leave this site" section on Privacy.

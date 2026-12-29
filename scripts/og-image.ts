@@ -1,20 +1,19 @@
-// Generates the link-preview image (public/og/default.png, 1200x630) and the
-// Apple touch icon (public/apple-touch-icon.png, 180x180).
-// Run with `npm run og` after changing the wording, the tokens or the fanlight,
-// and commit the PNGs. Nothing here runs at build time or in the browser.
+// Generates the images made from the logo and the design tokens:
+// - public/og/default.png (1200x630), the link preview
+// - public/apple-touch-icon.png (180x180)
+// - brand/: Melissa's logo as transparent PNGs, for her cards, handouts and profiles
+// Run with `npm run og` after changing the wording, the tokens or the logo, and
+// commit the PNGs. Nothing here runs at build time or in the browser.
 //
 // Text is laid out by Satori with the self-hosted Fontsource files (no web
 // requests) and turned into paths, then Sharp renders the SVG to PNG.
-// Colors are read from src/styles/tokens.css so the image follows the design.
-//
-// TODO: after Melissa's photo shoot, make a version with her headshot.
 
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import satori from "satori";
 import sharp from "sharp";
-import { fullFanlight, FULL_VIEWBOX, markGeometry, MARK_VIEWBOX, type GlassTint } from "../src/lib/fanlight.ts";
+import { FRAME_STROKES, FRAME_VIEWBOX } from "../src/lib/logo.ts";
 import { site } from "../src/content/site.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,18 +30,10 @@ const token = (name: string): string => {
 };
 
 const c = {
-  bg: token("bg"),
-  ph: token("ph"),
   ink: token("ink"),
-  muted: token("muted"),
-  gilt: token("gilt"),
-  glassOpacity: Number(token("glass-opacity")),
-  grainOpacity: Number(token("grain-opacity")),
-};
-const glass: Record<GlassTint, string> = {
-  blush: token("glass-blush"),
-  gold: token("glass-gold"),
-  plum: token("glass-plum"),
+  pale: token("sage-pale"),
+  rust: token("rust"),
+  orange: token("logo-accent"),
 };
 
 // --- Fonts (local Fontsource files; Satori reads WOFF but not WOFF2) ---------
@@ -51,9 +42,9 @@ const font = (pkg: string, file: string): Buffer =>
   readFileSync(fromRoot(`node_modules/@fontsource/${pkg}/files/${file}`));
 
 const fonts = [
-  { name: "Gilda Display", data: font("gilda-display", "gilda-display-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
-  { name: "Gantari", data: font("gantari", "gantari-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
-  { name: "Gantari", data: font("gantari", "gantari-latin-500-normal.woff"), weight: 500 as const, style: "normal" as const },
+  { name: "Playfair", data: font("playfair-display", "playfair-display-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
+  { name: "Jost", data: font("jost", "jost-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
+  { name: "Josefin", data: font("josefin-sans", "josefin-sans-latin-400-normal.woff"), weight: 400 as const, style: "normal" as const },
 ];
 
 // --- Satori elements, without React ------------------------------------------
@@ -72,111 +63,98 @@ const render = async (el: El, width: number, height: number): Promise<string> =>
   // Satori is typed for React nodes; this plain object has the same shape.
   satori(el as unknown as Parameters<typeof satori>[0], { width, height, fonts });
 
-// --- Drawings ----------------------------------------------------------------
+// --- The logo -----------------------------------------------------------------
 
-// The "full" fanlight, as on the closing call to action. `stroke` is in viewBox units.
-function fanlightSvg(stroke: number): string {
-  const { panes, leading, dots } = fullFanlight();
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FULL_VIEWBOX}">` +
-    `<g opacity="${c.glassOpacity}">${panes.map((p) => `<path d="${p.d}" fill="${glass[p.tint]}"/>`).join("")}</g>` +
-    `<g fill="none" stroke="${c.gilt}" stroke-width="${stroke}" stroke-linecap="round">${leading.map((d) => `<path d="${d}"/>`).join("")}</g>` +
-    `<g fill="${c.gilt}">${dots.map((d) => `<circle cx="${d.cx}" cy="${d.cy}" r="${d.r}"/>`).join("")}</g>` +
-    `</svg>`
-  );
+const frameSvg = (color: string, stroke: number): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FRAME_VIEWBOX}">` +
+  `<g fill="none" stroke="${color}" stroke-width="${stroke}">${FRAME_STROKES.map((d) => `<path d="${d}"/>`).join("")}</g></svg>`;
+
+interface LogoColors {
+  ink: string;
+  accent: string;
 }
 
-// The logo's door and "mark" fanlight, without the R (Satori sets the R in Gilda Display).
-function doorSvg(stroke: number): string {
-  const { door, fan } = markGeometry({ stroke, spokes: 5 });
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${MARK_VIEWBOX}">` +
-    `<g opacity="${c.glassOpacity}">${fan.panes.map((p) => `<path d="${p.d}" fill="${glass[p.tint]}"/>`).join("")}</g>` +
-    `<g fill="none" stroke="${c.gilt}" stroke-width="${stroke * 0.8}" stroke-linecap="round">${fan.leading.map((d) => `<path d="${d}"/>`).join("")}</g>` +
-    `<path d="${door}" fill="none" stroke="${c.ink}" stroke-width="${stroke}" stroke-linejoin="round"/>` +
-    `</svg>`
-  );
+// `u` is the height of the big letters' font size; everything scales from it.
+// Letterspacing adds space after the last letter, so the lines pull it back.
+function logo(u: number, colors: LogoColors, stacked: boolean): El {
+  const spaced = (size: number, em: number): Style => ({
+    fontFamily: "Josefin",
+    fontSize: size,
+    lineHeight: 1,
+    letterSpacing: size * em,
+    marginRight: -size * em,
+  });
+  const markW = u * (stacked ? 3.7 : 3);
+  return div({ flexDirection: stacked ? "column" : "row", alignItems: "center" }, [
+    img(dataUri(frameSvg(colors.ink, stacked ? 2.4 : 3)), markW, (markW * 72) / 96),
+    div(
+      {
+        flexDirection: "column",
+        alignItems: stacked ? "center" : "flex-start",
+        ...(stacked ? { marginTop: u * 0.6 } : { marginLeft: u * 0.7, marginTop: u * 0.14 }),
+      },
+      [
+        div(spaced(u, 0.24), [
+          div({ color: colors.ink }, "RE"),
+          // The hyphen sits closer, so the name reads as one word.
+          div({ color: colors.ink, marginLeft: -u * 0.1, marginRight: -u * 0.1 }, "-"),
+          div({ color: colors.accent }, "FRAME"),
+        ]),
+        // Sized and spaced to run the same width as the line above.
+        div({ ...spaced(u * 0.64, 0.376), color: colors.ink, marginTop: u * 0.32 }, "COUNSELING"),
+      ],
+    ),
+  ]);
 }
 
-// Paper grain: the same noise tile as --grain, tinted ink, at --grain-opacity.
-const grain = (w: number, h: number): string =>
-  `<filter id="grain" x="0" y="0" width="100%" height="100%">` +
-  `<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>` +
-  `<feColorMatrix values="0 0 0 0 0.29 0 0 0 0 0.17 0 0 0 0 0.23 0 0 0 1 0"/>` +
-  `</filter>` +
-  `<rect width="${w}" height="${h}" filter="url(#grain)" opacity="${c.grainOpacity}"/>`;
-
-// Wraps Satori's output (text as paths) over a solid ground.
-const onGround = (inner: string, w: number, h: number, ground: string, withGrain: boolean): string =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
-  `<rect width="${w}" height="${h}" fill="${ground}"/>` +
-  (withGrain ? grain(w, h) : "") +
-  inner +
-  `</svg>`;
-
-async function writePng(svg: string, out: string): Promise<void> {
+async function writePng(svg: string, out: string, palette = false): Promise<void> {
   const path = fromRoot(out);
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer());
+  writeFileSync(path, await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette, quality: 95 }).toBuffer());
   console.log(`Wrote ${out}`);
 }
 
-// --- Open Graph image: 1200x630 ---------------------------------------------
-
-async function ogImage(): Promise<void> {
-  const W = 1200;
-  const H = 630;
-  const fanW = 300;
-  const fanH = (fanW * 63) / 120;
-  const t = site.therapist;
-
-  const layout = div(
-    { width: W, height: H, flexDirection: "column", alignItems: "center", justifyContent: "center" },
-    [
-      img(dataUri(fanlightSvg(1.1)), fanW, fanH, { marginBottom: 32 }),
-      div({ fontFamily: "Gilda Display", fontSize: 92, lineHeight: 1.05, color: c.ink }, site.name),
-      div({ fontFamily: "Gantari", fontWeight: 500, fontSize: 40, lineHeight: 1.3, color: c.ink, marginTop: 22 }, "Therapy in Metairie and across Louisiana"),
-      div({ fontFamily: "Gantari", fontWeight: 400, fontSize: 30, lineHeight: 1.3, color: c.muted, marginTop: 14 }, `${t.name}, ${t.credentials}`),
-    ],
-  );
-
-  await writePng(onGround(await render(layout, W, H), W, H, c.ph, true), "public/og/default.png");
+// Trims to the artwork and adds an even clear margin, so every file is
+// optically centered however it's placed.
+async function writeLogo(el: El, out: string, margin: number, square = false): Promise<void> {
+  const svg = await render(div({ width: 4200, height: 3200, alignItems: "center", justifyContent: "center" }, el), 4200, 3200);
+  const art = await sharp(Buffer.from(svg)).trim({ threshold: 0 }).toBuffer({ resolveWithObject: true });
+  const { width, height } = art.info;
+  const side = Math.max(width, height);
+  const padX = margin + (square ? Math.floor((side - width) / 2) : 0);
+  const padY = margin + (square ? Math.floor((side - height) / 2) : 0);
+  const path = fromRoot(out);
+  mkdirSync(dirname(path), { recursive: true });
+  const clear = { r: 0, g: 0, b: 0, alpha: 0 };
+  await sharp(art.data)
+    .extend({ top: padY, bottom: padY, left: padX, right: padX, background: clear })
+    .withMetadata({ density: 300 })
+    .png({ compressionLevel: 9 })
+    .toFile(path);
+  console.log(`Wrote ${out}`);
 }
 
-// --- Apple touch icon: 180x180, the logo mark on --bg ------------------------
+const onGround = (inner: string, w: number, h: number, ground: string): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+  `<rect width="${w}" height="${h}" fill="${ground}"/>${inner}</svg>`;
 
-async function touchIcon(): Promise<void> {
-  const S = 180;
-  const doorH = 140;
-  const scale = doorH / 44;
-  const doorW = 32 * scale;
-  const left = (S - doorW) / 2;
-  const top = (S - doorH) / 2;
-  const { text } = markGeometry({ stroke: 1.6, spokes: 5 });
-  const rSize = text.size * scale;
+const color: LogoColors = { ink: c.ink, accent: c.orange };
+const white: LogoColors = { ink: "#ffffff", accent: "#ffffff" };
 
-  const layout = div({ width: S, height: S, position: "relative" }, [
-    img(dataUri(doorSvg(1.6)), doorW, doorH, { position: "absolute", left, top }),
-    // Center the R on the mark's text position; the box is one em tall.
-    div(
-      {
-        position: "absolute",
-        left: left + text.x * scale - rSize / 2,
-        top: top + text.y * scale - rSize * 0.86,
-        width: rSize,
-        height: rSize,
-        justifyContent: "center",
-        fontFamily: "Gilda Display",
-        fontSize: rSize,
-        lineHeight: 1,
-        color: c.ink,
-      },
-      "R",
-    ),
-  ]);
+// Link preview: the logo as it is on her card, on the same sage.
+const t = site.therapist;
+const preview = div({ width: 1200, height: 630, flexDirection: "column", alignItems: "center", justifyContent: "center" }, [
+  logo(74, color, true),
+  div({ fontFamily: "Playfair", fontSize: 46, color: c.ink, marginTop: 52 }, "Therapy in Metairie and across Louisiana"),
+  div({ fontFamily: "Jost", fontSize: 30, color: c.rust, marginTop: 14 }, `${t.name}, ${t.credentials}`),
+]);
+await writePng(onGround(await render(preview, 1200, 630), 1200, 630, c.pale), "public/og/default.png", true);
 
-  await writePng(onGround(await render(layout, S, S), S, S, c.bg, false), "public/apple-touch-icon.png");
-}
+const icon = div({ width: 180, height: 180, alignItems: "center", justifyContent: "center" }, img(dataUri(frameSvg(c.ink, 5)), 136, 102));
+await writePng(onGround(await render(icon, 180, 180), 180, 180, c.pale), "public/apple-touch-icon.png", true);
 
-await ogImage();
-await touchIcon();
+await writeLogo(logo(340, color, true), "brand/re-frame-logo-stacked.png", 160);
+await writeLogo(logo(340, white, true), "brand/re-frame-logo-stacked-white.png", 160);
+await writeLogo(logo(340, color, false), "brand/re-frame-logo-horizontal.png", 160);
+await writeLogo(logo(340, white, false), "brand/re-frame-logo-horizontal-white.png", 160);
+await writeLogo(img(dataUri(frameSvg(c.ink, 3.4)), 1600, 1200), "brand/re-frame-mark.png", 260, true);

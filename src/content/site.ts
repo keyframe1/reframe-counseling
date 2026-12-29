@@ -16,6 +16,14 @@ export const site = {
     ],
   },
   phone: { display: "(504) 613-0063", tel: "+15046130063" },
+  // Texting is how she prefers to be reached (Dec 20, 2026).
+  contact: {
+    text: "Text",
+    call: "If you call, please leave a message. I’m usually in session.",
+    privacy: "Please don’t text health details, because texts aren’t secure.",
+  },
+  // The quick exit. The address is also in public/exit.js, which can't import this.
+  exit: { label: "Leave this site", url: "https://www.weather.gov/" },
   email: "Melissa@Re-FrameCounseling.com",
   address: {
     street: "3200 N. Turnbull Dr.",
@@ -54,23 +62,21 @@ export const site = {
     full:
       "Re-Frame Counseling is not a crisis service, and email and messages are not monitored around the clock. If you’re in crisis or thinking about harming yourself, call 911, call or text 988 to reach the Suicide and Crisis Lifeline, call CopeLine at 211, or go to your nearest emergency room.",
   },
+  // Blue Cross Blue Shield plans stay off until her credentialing clears
+  // (expected end of February 2027). No Medicare or Medicaid.
   insurance: [
     "Aetna",
     "Anthem",
     "Anthem EAP - Expanded",
-    "BlueCross and BlueShield",
     "Carelon Behavioral Health",
     "Cigna and Evernorth",
     "Curative",
-    "Horizon BCBS of New Jersey (virtual network, telehealth only)",
-    "Independence Blue Cross Pennsylvania (virtual network, telehealth only)",
     "Optum",
     "Oscar Health",
     "Oxford",
     "Providence Health Plan",
     "Quest Behavioral Health",
     "UnitedHealthcare UHC | UBH",
-    "UnitedHealthcare Medicare Advantage",
   ],
 } as const;
 
@@ -88,19 +94,19 @@ export type PageEntry = {
 export const pages: readonly PageEntry[] = [
   { slug: "/", nav: "Home", placement: "none", launch: true,
     title: "Therapy in Metairie, LA | Re-Frame Counseling",
-    description: "Melissa Robles, M.Ed., LPC, offers therapy for trauma, anxiety, depression, grief and life changes in Metairie and by telehealth across Louisiana." },
+    description: "Melissa Robles, M.Ed., LPC, is EMDR-trained and helps teens and adults with trauma, sexual abuse, grief, anxiety and relationship issues in Metairie and across Louisiana." },
   { slug: "/about", nav: "About", placement: "header", launch: true,
     title: "About Melissa Robles, M.Ed., LPC | Re-Frame Counseling",
     description: "Licensed Professional Counselor in Louisiana, born and raised in the New Orleans area. Her background, the Re-Frame Method and what to expect." },
   { slug: "/what-i-help-with", nav: "What I Help With", placement: "header", launch: true,
     title: "Trauma, Anxiety, Grief and More | Re-Frame Counseling",
-    description: "Therapy for trauma and PTSD, anxiety and panic, depression, grief, life transitions, relationship concerns and sexual abuse support in Metairie, LA." },
+    description: "Therapy for trauma and PTSD, sexual abuse, grief, anxiety, relationship issues, depression and life transitions in Metairie, LA." },
   { slug: "/fees-insurance", nav: "Fees & Insurance", placement: "header", launch: true,
     title: "Fees & Insurance | Re-Frame Counseling",
-    description: "$150 per 60-minute session, a sliding scale if eligible, and in-network with Aetna, Anthem, BlueCross and BlueShield, Cigna, Optum and more." },
+    description: "$150 per 60-minute session, a sliding scale if eligible, and in-network with Aetna, Anthem, Cigna, Optum, UnitedHealthcare and more." },
   { slug: "/contact", nav: "Contact", placement: "header", launch: true,
     title: "Contact | Re-Frame Counseling, Metairie",
-    description: "Call (504) 613-0063, email, or book a free 15-minute consultation. Office at 3200 N. Turnbull Dr., Metairie, LA 70002." },
+    description: "Text (504) 613-0063, email, or book a free 15-minute consultation. Office at 3200 N. Turnbull Dr., Metairie, LA 70002." },
   { slug: "/faq", nav: "FAQ", placement: "footer", launch: true,
     title: "FAQ | Re-Frame Counseling",
     description: "Who Melissa sees, licensing, cost, cancellations, EMDR, telehealth, confidentiality, and what to do in a crisis." },
