@@ -12,12 +12,8 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
 <header class="header" data-header>
   <div class="header__bar">
-    <a class="logo" href="/">
+    <a class="logo" href="/" aria-label={`${site.name}, home`}>
       <LogoMark />
-      <span class="logo__text">
-        <span class="logo__name">{site.name}</span>
-        <span class="logo__loc">{site.address.city}, {site.address.region}</span>
-      </span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
       <span class="menu-toggle__bars" aria-hidden="true"></span>
@@ -44,7 +40,6 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
 <script>
   // Mobile menu: a disclosure button. Without JS the nav simply stays open as a list.
-  // Also marks the header as scrolled so it can shrink.
   const header = document.querySelector<HTMLElement>("[data-header]");
   const button = header?.querySelector<HTMLButtonElement>(".menu-toggle");
   const nav = document.getElementById("site-nav");
@@ -69,13 +64,6 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
       }
     });
 
-    // Shrinks the sticky header after 80px of scrolling (CSS skips the shrink
-    // under reduced motion).
-    const onScroll = (): void => {
-      header.toggleAttribute("data-scrolled", window.scrollY > 80);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
 
     window.matchMedia("(min-width: 1200px)").addEventListener("change", (event) => {
       if (event.matches) setOpen(false);
@@ -84,14 +72,11 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 </script>
 
 <style>
+  /* Scrolls away on phones and tablets, where the strip and the bottom bar stay
+     on screen. Sticks under the strip on desktop. */
   .header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--header-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--gilt);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
   }
 
   .header__bar {
@@ -99,10 +84,10 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     max-width: var(--wrap-wide);
     margin-inline: auto;
     padding: var(--space-2) var(--gutter);
-    min-height: var(--header-h-small);
+    min-height: 72px;
     display: grid;
     align-items: center;
-    gap: var(--space-2) var(--space-4);
+    gap: 0 var(--space-4);
     grid-template-columns: 1fr auto;
     grid-template-areas:
       "logo toggle"
@@ -112,37 +97,14 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
   .logo {
     grid-area: logo;
     justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--ink);
     text-decoration: none;
   }
 
-  .logo:hover {
-    color: var(--ink);
-  }
-
-  .logo__text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .logo__name {
-    font-family: var(--hf);
-    font-weight: var(--hw);
-    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
-    line-height: 1.1;
-  }
-
-  .logo__loc {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    color: var(--muted);
+  /* The narrowest phones: the lettering alone, so the Menu button fits. */
+  @media (max-width: 359.98px) {
+    .logo :global(svg) {
+      display: none;
+    }
   }
 
   .nav {
@@ -168,11 +130,11 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     padding: var(--space-2) 0;
     color: var(--ink);
     text-decoration: none;
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 500;
   }
 
-  /* A thin gilt underline that grows from the center on hover, focus and the
+  /* A thin sage underline that grows from the center on hover, focus and the
      current page. */
   .nav__list a::after {
     content: "";
@@ -181,7 +143,7 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     right: 0;
     bottom: 0.3em;
     height: 1.5px;
-    background: var(--gilt);
+    background: var(--sage);
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 0.3s var(--ease-out);
@@ -209,13 +171,13 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
       font: 600 1rem/1 var(--bf);
       color: var(--ink);
       background: transparent;
-      border: 1.25px solid var(--ink);
+      border: 1.5px solid var(--sage-deep);
       border-radius: var(--r);
       cursor: pointer;
     }
 
     .header[data-js] .menu-toggle:hover {
-      background: var(--ph);
+      background: var(--sage-pale);
     }
 
     .header[data-js]:not([data-open]) .nav {
@@ -223,8 +185,6 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
     }
 
     .header[data-open] .nav {
-      max-height: calc(100dvh - var(--header-h-small));
-      overflow-y: auto;
       padding-bottom: var(--space-2);
     }
 
@@ -272,26 +232,15 @@ const links = pages.filter((p) => p.placement === "header" && p.launch);
 
     .nav__list a {
       padding: var(--space-2) 0;
-      font-size: 1rem;
+      font-size: 1.125rem;
     }
   }
 
-  /* Short windows (including 200% zoom on a laptop): the header scrolls away
-     instead of sticking, so it doesn't eat the reading space. */
-  @media (max-height: 560px) {
+  @media (min-width: 1200px) and (min-height: 560.02px) {
     .header {
-      position: relative;
-    }
-  }
-
-  /* Shrinks after scrolling, except under reduced motion. */
-  @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
-    .header__bar {
-      transition: min-height 0.3s var(--ease-out);
-    }
-
-    .header[data-scrolled] .header__bar {
-      min-height: var(--header-h-small);
+      position: sticky;
+      top: var(--strip-h);
+      z-index: 50;
     }
   }
 

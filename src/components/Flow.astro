@@ -1,8 +1,6 @@
 ---
-// A numbered sequence as a clean row: a gilt hairline above each column and a
-// large gilt numeral (Gilda, 1.5x --fs-numeral; gilt is 3.7:1 on the ground,
-// enough for text this large). Four across on desktop, two on tablets, one on
-// phones. No boxes.
+// What to expect: a numbered sequence, two across on wider screens. Large sage
+// numerals rather than circles, so it doesn't read as a second Re-Frame Method.
 ---
 
 <div class="flow" data-reveal="items">
@@ -10,49 +8,35 @@
 </div>
 
 <style>
-  .flow {
-    max-width: none;
-  }
-
   .flow :global(ol) {
     list-style: none;
     padding: 0;
     margin: 0;
-    max-width: none;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-5) var(--space-5);
+    gap: var(--space-5) var(--space-6);
     counter-reset: flow;
-  }
-
-  @media (min-width: 600px) {
-    .flow :global(ol) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 960px) {
-    .flow :global(ol) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
   }
 
   .flow :global(li) {
     counter-increment: flow;
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--gilt);
-    line-height: 1.55;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-items: baseline;
   }
 
   .flow :global(li)::before {
     content: counter(flow);
-    display: block;
     font-family: var(--hf);
     font-weight: var(--hw);
-    font-size: calc(var(--fs-numeral) * 1.5);
+    font-size: 2.25rem;
     font-variant-numeric: lining-nums;
     line-height: 1;
-    color: var(--gilt);
-    margin-bottom: var(--space-3);
+    color: var(--sage);
+  }
+
+  @media (min-width: 760px) {
+    .flow :global(ol) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

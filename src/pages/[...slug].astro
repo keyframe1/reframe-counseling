@@ -10,8 +10,10 @@ import Callout from "@/components/Callout.astro";
 import Columns from "@/components/Columns.astro";
 import Directions from "@/components/Directions.astro";
 import FactList from "@/components/FactList.astro";
+import TextLink from "@/components/TextLink.astro";
 import Topics from "@/components/Topics.astro";
 import TopicIndex from "@/components/TopicIndex.astro";
+import ContactActions from "@/components/ContactActions.astro";
 import CrisisNote from "@/components/CrisisNote.astro";
 import CrisisText from "@/components/CrisisText.astro";
 import Email from "@/components/Email.astro";
@@ -23,6 +25,7 @@ import LicensingBoard from "@/components/LicensingBoard.astro";
 import MethodSteps from "@/components/MethodSteps.astro";
 import Phone from "@/components/Phone.astro";
 import Placeholder from "@/components/Placeholder.astro";
+import Note from "@/components/Note.astro";
 import PullQuote from "@/components/PullQuote.astro";
 import Section from "@/components/Section.astro";
 import WithPhoto from "@/components/WithPhoto.astro";
@@ -65,6 +68,7 @@ const components = {
   BookButton,
   Callout,
   Columns,
+  ContactActions,
   CrisisNote,
   CrisisText,
   Directions,
@@ -76,10 +80,12 @@ const components = {
   InsuranceList,
   LicensingBoard,
   MethodSteps,
+  Note,
   Phone,
   Placeholder,
   PullQuote,
   Section,
+  TextLink,
   Topics,
   TopicIndex,
   WithPhoto,
@@ -88,7 +94,6 @@ const components = {
 const faq = page.slug === "/faq" ? faqSchema(parseFaq(entry.body ?? "")) : null;
 const pageClasses: Record<string, string> = {
   "/": "page--home",
-  "/what-i-help-with": "page--topics",
   "/faq": "page--faq",
 };
 const pageClass = pageClasses[page.slug];

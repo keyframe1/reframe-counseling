@@ -1,7 +1,7 @@
 ---
 import { site } from "@/content/site";
 
-// Phones (under 768px): a slim bar fixed to the bottom with Book and Call.
+// Phones (under 768px): a slim bar fixed to the bottom with Book and Text.
 // One filled button per screen view: with JS, the bar waits until no filled
 // Book button in the page is in view (on Home, until the hero's has scrolled
 // away; on pages without a hero button, also until 200px of scroll). Without
@@ -10,9 +10,9 @@ import { site } from "@/content/site";
 // the crisis note.
 ---
 
-<nav class="mobile-bar" aria-label="Book or call">
+<nav class="mobile-bar" aria-label="Book or text">
   <a class="mobile-bar__btn mobile-bar__btn--book" href={site.booking.url}><span aria-hidden="true">Book</span><span class="visually-hidden">{site.booking.label} {site.booking.leaves}</span></a>
-  <a class="mobile-bar__btn mobile-bar__btn--call" href={`tel:${site.phone.tel}`} aria-label={`Call ${site.phone.display}`}>Call</a>
+  <a class="mobile-bar__btn mobile-bar__btn--text" href={`sms:${site.phone.tel}`} aria-label={`Text ${site.phone.display}`}>Text</a>
 </nav>
 
 <script>
@@ -71,10 +71,8 @@ import { site } from "@/content/site";
       grid-template-columns: 1fr 1fr;
       gap: var(--space-2);
       padding: var(--space-1) var(--gutter) calc(var(--space-1) + env(safe-area-inset-bottom));
-      background: var(--header-bg);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--gilt);
+      background: var(--bg);
+      border-top: 1px solid var(--line);
     }
 
     /* With JS, hidden until the script shows it (see the script above). */
@@ -132,13 +130,13 @@ import { site } from "@/content/site";
     color: var(--on);
   }
 
-  .mobile-bar__btn--call {
-    border: 1.25px solid var(--ink);
-    color: var(--ink);
+  .mobile-bar__btn--text {
+    border: 1.5px solid var(--sage-deep);
+    color: var(--sage-dark);
   }
 
-  .mobile-bar__btn--call:hover {
-    background: var(--ph);
-    color: var(--ink);
+  .mobile-bar__btn--text:hover {
+    background: var(--sage-pale);
+    color: var(--sage-dark);
   }
 </style>

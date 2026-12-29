@@ -1,34 +1,25 @@
 ---
-// One sentence from her own copy, set large in Gilda Display across the grid on
-// the page ground. No quote marks and no icon: it's her voice, not a testimonial.
-// The words go in the slot, copied exactly from the page they come from.
+// One line of her own, set large on a full-width blush band. No quote marks and
+// no icon: it's her voice, not a testimonial.
 ---
 
-<blockquote class="pullquote" data-reveal="self">
-  <slot />
+<blockquote class="pullquote bleed">
+  <div class="wide" data-reveal="self"><slot /></div>
 </blockquote>
 
 <style>
   .pullquote {
-    margin: 0;
-    padding-block: var(--section-pad);
+    margin: var(--space-7) 0 var(--space-3);
+    padding-block: var(--space-7);
+    background: var(--blush);
   }
 
   .pullquote :global(p) {
     font-family: var(--hf);
     font-weight: var(--hw);
     font-size: var(--fs-quote);
-    line-height: 1.2;
-    color: var(--ink);
+    line-height: 1.25;
+    text-align: center;
     text-wrap: balance;
-    max-width: 22ch;
-  }
-
-  /* Starts at column 2 and runs most of the way across. */
-  @media (min-width: 960px) {
-    .pullquote :global(p) {
-      margin-inline-start: var(--col);
-      max-width: 24ch;
-    }
   }
 </style>

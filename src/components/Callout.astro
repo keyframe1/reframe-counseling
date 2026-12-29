@@ -1,5 +1,6 @@
 ---
-// A call to action set off by a gilt rule on the left and space, not a box.
+// A call to action in the middle of a page, in
+// a hairline panel, with its heading in the same sage panel as the sections.
 ---
 
 <aside class="callout prose">
@@ -8,8 +9,20 @@
 
 <style>
   .callout {
-    margin-block: var(--space-5);
-    padding-inline-start: var(--space-5);
-    border-inline-start: 2px solid var(--gilt);
+    align-items: center;
+    margin-top: var(--space-6);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--r-panel) + var(--space-3));
+    text-align: center;
+  }
+
+  .callout > :global(h2) {
+    align-self: stretch;
+    text-align: left;
+  }
+
+  .callout > :global(.btn) {
+    align-self: center;
   }
 </style>

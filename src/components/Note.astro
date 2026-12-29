@@ -1,0 +1,25 @@
+---
+// A reassurance panel, like the one at the foot of each page of her guide: a
+// bold line, then a plain one, centered on pale sage. Her own words only.
+---
+
+<aside class="note" data-reveal="self">
+  <slot />
+</aside>
+
+<style>
+  .note {
+    padding: var(--space-3) var(--space-4);
+    background: var(--sage-pale);
+    border-radius: var(--r-panel);
+    text-align: center;
+  }
+
+  .note :global(p) {
+    text-wrap: balance;
+  }
+
+  .note :global(strong) {
+    display: block;
+  }
+</style>

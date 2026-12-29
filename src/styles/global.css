@@ -1,7 +1,8 @@
-@import "@fontsource/gilda-display/latin-400.css";
-@import "@fontsource/gantari/latin-400.css";
-@import "@fontsource/gantari/latin-500.css";
-@import "@fontsource/gantari/latin-600.css";
+@import "@fontsource/playfair-display/latin-400.css";
+@import "@fontsource/jost/latin-400.css";
+@import "@fontsource/jost/latin-500.css";
+@import "@fontsource/jost/latin-600.css";
+@import "@fontsource/josefin-sans/latin-400.css";
 @import "./tokens.css";
 
 *,
@@ -13,14 +14,20 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Keep anchored headings clear of the sticky header. */
-  scroll-padding-top: calc(var(--header-h-small) + var(--space-4));
+  accent-color: var(--sage-deep);
+  /* Keep anchored headings clear of the fixed strip. */
+  scroll-padding-top: calc(var(--strip-h) + var(--space-4));
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1200px) and (min-height: 560.02px) {
   html {
-    scroll-padding-top: calc(var(--header-h) + var(--space-4));
+    scroll-padding-top: calc(var(--strip-h) + var(--header-h) + var(--space-4));
   }
+}
+
+/* The quick exit (public/exit.js) blanks the page while the next site loads. */
+html.leaving body {
+  display: none;
 }
 
 body {
@@ -39,8 +46,8 @@ main {
   flex: 1;
 }
 
-/* Room for the mobile Book/Call bar (MobileBar.astro), so it never covers the
-   footer, the crisis note or a focused link. */
+/* Room for the phone Book and Text bar (MobileBar.astro), so it never covers
+   the footer, the crisis note or a focused link. */
 @media (max-width: 767.98px) and (min-height: 560.02px) {
   html {
     scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
@@ -54,40 +61,35 @@ main {
 h1,
 h2,
 h3 {
+  margin: 0;
   color: var(--ink);
   text-wrap: balance;
-  margin: 0;
 }
 
-/* Gilda Display for h1 and h2 only */
-h1,
-h2 {
+/* Page titles are centered Playfair; section headings are Jost, left, in a
+   sage panel. Both as on her handouts. */
+h1 {
   font-family: var(--hf);
   font-weight: var(--hw);
-}
-
-h1 {
+  text-align: center;
   font-size: var(--fs-h1);
-  line-height: 1.05;
-}
-
-p,
-li,
-dd,
-blockquote {
-  text-wrap: pretty;
+  line-height: 1.12;
 }
 
 h2 {
+  font-family: var(--bf);
+  font-weight: 600;
   font-size: var(--fs-h2);
-  line-height: 1.15;
+  line-height: 1.3;
 }
 
+/* Subtitles are terracotta, as on the handouts. */
 h3 {
   font-family: var(--bf);
   font-weight: 600;
   font-size: var(--fs-h3);
-  line-height: 1.3;
+  line-height: 1.35;
+  color: var(--rust);
 }
 
 p,
@@ -97,62 +99,47 @@ dl {
   margin: 0;
 }
 
-a {
-  color: var(--link);
-  text-decoration-color: var(--gilt);
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-}
-
-a:hover {
-  color: var(--link-hover);
-  text-decoration-color: currentColor;
-}
-
-:focus-visible {
-  outline: 2px solid var(--gilt);
-  outline-offset: 2px;
-  border-radius: var(--r-sm);
-}
-
-::selection {
-  background: var(--ph);
-  color: var(--ink);
-}
-
-/* Small capitals: the hero's name line. No labels above h2s; the heading
-   column does that job. Gantari has
-   no true small caps, so these are capitals at a small size, letterspaced. */
-.label {
-  font-family: var(--bf);
-  font-size: var(--fs-label);
-  font-weight: 600;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  line-height: 1.5;
-  color: var(--muted);
-  margin: 0 0 var(--space-2);
-}
-
-/* A link that stands on its own line gets a full 44px tap target. */
-.link-row {
-  display: flex;
-  align-items: center;
-  min-height: var(--tap);
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
 }
 
 strong {
   font-weight: 600;
 }
 
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
-/* A middle-dot separator in a line of text, with even space on both sides. */
+a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+::selection {
+  background: var(--sage-deep);
+  color: var(--on);
+}
+
+/* A link that stands on its own line gets a full 44px tap target. */
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+}
+
 .sep {
   margin-inline: 0.45em;
 }
@@ -169,19 +156,22 @@ strong {
   border: 0;
 }
 
+/* Two centered columns: --read for text, --wide for photo rows and pairs. */
+.read,
+.wide {
+  width: min(100% - 2 * var(--gutter), var(--read));
+  margin-inline: auto;
+}
+
+.wide {
+  width: min(100% - 2 * var(--gutter), var(--wide));
+}
+
 /* Page body copy rendered from MDX */
 .prose {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-}
-
-.prose :where(p, ul, ol, h1, h2, h3) {
-  max-width: var(--measure);
-}
-
-.prose :where(p, ul, ol) + :where(p, ul, ol) {
-  margin-top: 0;
 }
 
 .prose :where(ul, ol) {
@@ -191,7 +181,6 @@ strong {
   gap: var(--space-2);
 }
 
-/* Bullets: a small gilt dot, set on the first line of the item. */
 .prose > ul {
   list-style: none;
 }
@@ -208,275 +197,79 @@ strong {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--marker);
+  background: var(--sage);
 }
 
-.prose ol > li::marker {
-  color: var(--muted);
-  font-variant-numeric: lining-nums;
+/* A subtitle belongs to the text under it. */
+.prose > h3 {
+  margin-top: var(--space-3);
 }
 
-.prose h2 {
-  margin-top: var(--space-2);
+.prose > h3 + * {
+  margin-top: calc(-1 * var(--space-2));
 }
 
-/* More space above an h3 than below, so it belongs to the text it introduces. */
-.prose h3 {
-  margin-top: var(--space-5);
-}
-
-.prose h3 + * {
-  margin-top: calc(var(--space-2) - var(--space-4));
-}
-
-/* More room for a heading that follows the method path or a step row. */
-.prose :is(.method, .flow) + h3 {
-  margin-top: var(--space-6);
-}
-
-/* Content pages: the 12-column grid (--grid-page in tokens.css), with
-   full-width bands. Loose content sits in the content columns. */
+/* The page: one centered text column, like a handout. */
 .page.prose {
-  display: grid;
-  grid-template-columns: var(--grid-page);
-  /* No column gap: .prose sets `gap` on both axes, which pushed every
-     page-level item off the 12 columns. */
-  column-gap: 0;
-  row-gap: var(--space-4);
-  align-content: start;
-  padding-block: var(--space-6) var(--section-pad);
-}
-
-.page > * {
-  grid-column: content;
-}
-
-.page > .bleed,
-.page > .section {
-  grid-column: full;
+  padding-block: var(--space-7) var(--space-8);
 }
 
 .page--home.prose {
   padding-top: 0;
 }
 
-/* Loose text at the page level (page intros, the About bio) sits in the text
-   columns, 5 to 12, with the h1 on its own line from column 1. */
-@media (min-width: 960px) {
-  .page > :is(p, ul, ol, .topic-index) {
-    grid-column: body-start / content-end;
-  }
+.page > :not(.bleed, .wide, .section, .btn) {
+  width: min(100% - 2 * var(--gutter), var(--read));
+  margin-inline: auto;
 }
 
-/* Sections: generous padding, alternating ground and blush bands. The section
-   repeats the page grid, so its columns line up with everything else. */
-.page > .section {
-  --band: var(--bg);
-  display: grid;
-  grid-template-columns: var(--grid-page);
-  row-gap: var(--space-4);
-  align-items: start;
-  padding-block: var(--section-pad);
-  background: var(--band);
+.page > h1 {
+  max-width: 16ch;
+  margin-bottom: var(--space-2);
 }
 
-.page > .section:nth-of-type(even) {
-  --band: var(--ph);
+/* The short intro under a page title with no photo. */
+.page > h1 + p {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  text-align: center;
 }
 
-/* A hairline where a section on the page ground follows other page-ground
-   content, spanning the content columns only. */
-.page > .section {
-  position: relative;
+.page > .btn {
+  align-self: auto;
+  margin-inline: max(var(--gutter), (100% - var(--read)) / 2) auto;
 }
 
-.page > :not(.section, .hero) + .section:nth-of-type(odd)::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline: max(var(--gutter), (100% - var(--wrap)) / 2 + var(--gutter));
+.page > .hero + p {
+  margin-top: var(--space-5);
+}
+
+/* Every heading that opens a section sits in a pale sage panel. */
+.panel-heading > h2,
+.callout > h2,
+.crisis--panel > h2 {
+  padding: 0.55rem 1.125rem 0.65rem;
+  background: var(--sage-pale);
+  border-radius: var(--r-panel);
+}
+
+/* FAQ: questions read as questions, not section titles, so no panels. */
+.page--faq > h2 {
+  font-size: var(--fs-topic);
+  padding-top: var(--space-5);
+  margin-top: var(--space-2);
   border-top: 1px solid var(--line);
 }
 
-.section > * {
-  grid-column: content;
-}
-
-.section > .section__body {
-  min-width: 0;
-}
-
-/* Split: heading in columns 1 to 4, text in 5 to 12, from 960px. */
-@media (min-width: 960px) {
-  .section--split > .section__head {
-    grid-column: content-start / body-start;
-    grid-row: 1;
-    padding-inline-end: var(--grid-gap);
-  }
-
-  .section--split > .section__body {
-    grid-column: body-start / content-end;
-    grid-row: 1;
-  }
-
-  .section--split > .section__head h2 {
-    font-size: var(--fs-h2-side);
-  }
-}
-
-/* Stacked sections, and sections without an h2 that use h3s: the h2 above in columns 1 to
-   4, an h3 in the body in 1 to 4 with its text beside it in 5 to 12, and the
-   components that run on the full grid themselves across all 12. Auto-placement
-   keeps the text level with its h3. */
-@media (min-width: 960px) {
-  .section--stack > .section__head {
-    grid-column: content-start / body-start;
-    padding-inline-end: var(--grid-gap);
-  }
-
-  .section--stack > .section__head h2 {
-    font-size: var(--fs-h2-side);
-  }
-
-  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body {
-    display: grid;
-    grid-template-columns: var(--grid-12);
-    gap: var(--space-4) 0;
-    align-items: start;
-  }
-
-  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > * {
-    grid-column: body-start / content-end;
-  }
-
-  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3 {
-    grid-column: content-start / body-start;
-    padding-inline-end: var(--grid-gap);
-  }
-
-  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3:first-child,
-  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3:first-child + * {
-    margin-top: 0;
-  }
-
-  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > h3:not(:first-child) + :not(.method, .flow, .topics, .facts) {
-    margin-top: var(--space-5);
-  }
-
-  :is(.section--stack, .section--plain:has(> .section__body > h3)) > .section__body > :is(.method, .flow, .topics, .facts) {
-    grid-column: content;
-  }
-
-  /* A callout or crisis panel at page level with an h2: the same 4 + 8 split.
-     Its left rule and padding (--inset) sit inside column 1, so the first
-     track is shortened by them to keep column 5 on the page's line. */
-  .page > :is(.callout, .crisis--panel):has(> h2) {
-    display: grid;
-    grid-template-columns:
-      [content-start] minmax(0, calc((100% + var(--inset)) / 3 - var(--inset)))
-      [body-start] minmax(0, 1fr) [content-end];
-    gap: var(--space-4) 0;
-    align-items: start;
-  }
-
-  .page > .callout:has(> h2) {
-    --inset: calc(var(--space-5) + 2px);
-  }
-
-  .page > .crisis--panel:has(> h2) {
-    --inset: calc(var(--space-5) + 3px);
-  }
-
-  .page > :is(.callout, .crisis--panel):has(> h2) > * {
-    grid-column: body-start / content-end;
-  }
-
-  .page > :is(.callout, .crisis--panel):has(> h2) > h2 {
-    grid-column: content-start / body-start;
-    margin-top: 0;
-    padding-inline-end: var(--grid-gap);
-    font-size: var(--fs-h2-side);
-  }
-}
-
-/* A plum band (Section tone="plum"): the Re-Frame Method on About and Home.
-   Text in --on; links, lines and focus use the on-dark tokens. Contrast on
-   --ink: --on 11.4:1, --gilt-on-dark 5.4:1, --focus-on-dark 8.9:1. */
-.page > .section.section--plum {
-  --band: var(--ink);
-  background: var(--ink);
-  color: var(--on);
-}
-
-.section--plum :is(h2, h3, p, li, strong) {
-  color: var(--on);
-}
-
-.section--plum a {
-  color: var(--on);
-  text-decoration-color: var(--gilt-on-dark);
-}
-
-.section--plum a:hover {
-  color: var(--on);
-  text-decoration-color: currentColor;
-}
-
-.section--plum :focus-visible {
-  outline-color: var(--focus-on-dark);
-}
-
-.section--plum ::selection {
-  background: var(--on);
-  color: var(--ink);
-}
-
-/* A page that ends on a section runs straight into the closing band. */
-.page:has(> .section:last-child) {
-  padding-bottom: 0;
-}
-
-/* What I Help With: an editorial list. Topic on the left, text on the right,
-   hairlines between rows, no bands. */
-.page--topics > .section,
-.page--topics > .section:nth-of-type(even) {
-  grid-column: content;
-  grid-template-columns: var(--grid-12);
-  padding-block: var(--space-6);
-  background: none;
-  border-top: 1px solid var(--line);
-}
-
-/* Matches the specificity of the band hairline rule above, so it wins. */
-.page.page--topics > .section:nth-of-type(n)::before {
-  content: none;
-}
-
-/* FAQ: question on the left, answer on the right. Auto-placement keeps each
-   answer's first paragraph level with its question. */
-@media (min-width: 960px) {
-  .page--faq > h2 {
-    grid-column: content-start / body-start;
-    padding-inline-end: var(--grid-gap);
-    margin-top: var(--space-5);
-    font-size: var(--fs-h2-side);
-  }
-
-  .page--faq > h2 ~ :not(h2) {
-    grid-column: body-start / content-end;
-  }
-
-  .page--faq > h2 + * {
-    margin-top: var(--space-5);
-  }
+.page--faq > h2 + * {
+  margin-top: calc(-1 * var(--space-2));
 }
 
 /* Scroll reveal. The hidden state applies only after /reveal.js has set .js on
    <html>, which it skips under reduced motion or without IntersectionObserver,
    so content is always visible without JavaScript. The script adds .is-in to a
-   [data-reveal] container once, and sets --i on each item for the stagger.
-   data-reveal="items" reveals the container's list items; "self" the element. */
-html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="items"] > dl > div, [data-reveal="self"]) {
+   [data-reveal] container once, and sets --i on each item for the stagger. */
+html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="self"]) {
   opacity: 0;
   transform: translateY(var(--rise));
   transition:
@@ -485,17 +278,9 @@ html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="items"] > dl
   transition-delay: calc(var(--i, 0) * var(--stagger));
 }
 
-html.js :is([data-reveal="items"].is-in > :is(ol, ul) > li, [data-reveal="items"].is-in > dl > div, [data-reveal="self"].is-in) {
+html.js :is([data-reveal="items"].is-in > :is(ol, ul) > li, [data-reveal="self"].is-in) {
   opacity: 1;
   transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.js :is([data-reveal="items"] > :is(ol, ul) > li, [data-reveal="items"] > dl > div, [data-reveal="self"]) {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

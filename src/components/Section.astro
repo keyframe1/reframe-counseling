@@ -1,37 +1,29 @@
 ---
-// A page section on the 12-column grid (see .page and .section in global.css).
-// On content pages sections run full width and alternate between the page
-// ground and a blush band.
-//
-// When the section starts with an h2, the h2 goes in a heading column on the
-// left, columns 1 to 4, and the rest in columns 5 to 12. The heading column
-// does the job an eyebrow label would, so there are none. `layout="stack"`
-// keeps the heading above instead, for content that runs on the full grid
-// itself (the topic and fact lists). In a stacked section, or one without an
-// h2, an h3 in the body takes columns 1 to 4 with its text in 5 to 12, and the
-// method, flow, topic and fact lists run across all 12 (global.css).
-// `tone="plum"` sets the section on a full-width --ink band with --on text.
+// A page section. When it starts with an h2, the h2 sits in a pale sage panel,
+// like the section headers on her handouts, with the text below it.
+// `wide` is for content that needs more than the text column.
 interface Props {
   id?: string;
-  layout?: "split" | "stack";
-  tone?: "plum";
+  wide?: boolean;
 }
-const { id, layout = "split", tone } = Astro.props;
+const { id, wide = false } = Astro.props;
 
 const html = (await Astro.slots.render("default")).trim();
 // MDX renders "## Heading" as <h2 id="…">…</h2>; split it off if it comes first.
-const match = /^<h2\b[^>]*>[\s\S]*?<\/h2>/.exec(html);
-const heading = match?.[0];
+const heading = /^<h2\b[^>]*>[\s\S]*?<\/h2>/.exec(html)?.[0];
 const body = heading ? html.slice(heading.length).trim() : html;
 ---
 
-<section class:list={["section", `section--${heading ? layout : "plain"}`, tone && `section--${tone}`]} id={id}>
-  {
-    heading && (
-      <div class="section__head">
-        <Fragment set:html={heading} />
-      </div>
-    )
-  }
+<section class:list={["section", wide ? "wide" : "read"]} id={id}>
+  {heading && <div class="panel-heading" set:html={heading} />}
   <div class="section__body prose" set:html={body} />
 </section>
+
+<style>
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+  }
+</style>

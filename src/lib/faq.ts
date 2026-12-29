@@ -7,6 +7,7 @@ const componentText: Record<string, string> = {
   LicensingBoard: site.licensingBoard,
   CrisisText: site.crisis.full,
   Phone: site.phone.display,
+  TextLink: site.phone.display,
   Email: site.email,
   Address: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
 };

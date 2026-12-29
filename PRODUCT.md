@@ -12,7 +12,7 @@ People who are stressed, hurting or hesitant, often reading on a phone, and ofte
 
 ## Product Purpose
 
-The website for Re-Frame Counseling, a solo therapy practice in Metairie, Louisiana, run by Melissa Robles, M.Ed., LPC. She sees preteens, teens and adults, in person in Metairie and by telehealth across Louisiana.
+The website for Re-Frame Counseling, a solo therapy practice in Metairie, Louisiana, run by Melissa Robles, M.Ed., LPC. She sees teens 13 and up and adults, in person in Metairie and by telehealth across Louisiana.
 
 The job of every page: build trust quickly, answer "can she help me, can I afford it, how do I start", and make booking easy without pressure.
 
@@ -31,8 +31,8 @@ Booking and intake happen in Headway, linked from the site ("Book a free consult
 
 - Voice: warm, plain, calm, direct. Never salesy. Writing standards from CLAUDE.md: no em dashes, plain words, contractions, no hype, no made-up facts, lists only for real lists.
 - Page copy comes from the Claude Doc "Re-Frame Counseling Website Copy" (snapshot in `content/copy.md`) and is not reworded in code.
-- The logo is a placeholder until her real logo arrives.
-- Anti-references: the generic therapist template. Everything centered, stock sunsets, leaves and stones, pastel blobs, icon grids of services, "Welcome to my practice" heroes, testimonial carousels, pop-ups.
+- The logo is her business card mark, redrawn, until she picks a new one.
+- Anti-references: the generic therapist template. Stock sunsets, leaves and stones, pastel blobs, icon grids of services, "Welcome to my practice" heroes, testimonial carousels, pop-ups.
 
 ## Evidence on Hand
 

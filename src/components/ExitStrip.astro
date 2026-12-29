@@ -1,0 +1,76 @@
+---
+import { site } from "@/content/site";
+
+// The strip at the top of every page, always on screen: the 988 line and the
+// quick exit. public/exit.js does the leaving; without JS it's a plain link.
+---
+
+<aside class="strip" aria-label="Crisis line and quick exit">
+  <p>In crisis? Call or text <a href="tel:988">988</a><span class="strip__more">, any time</span></p>
+  <a class="strip__exit" href={site.exit.url} rel="noreferrer nofollow" data-exit>{site.exit.label}</a>
+</aside>
+
+<style>
+  .strip {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: var(--strip-h);
+    padding-inline: max(var(--gutter), (100% - var(--wrap-wide)) / 2 + var(--gutter));
+    background: var(--sage-dark);
+    color: var(--on);
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .strip a {
+    color: var(--on);
+  }
+
+  .strip p a {
+    display: inline-block;
+    padding-block: 0.75rem;
+    font-weight: 600;
+  }
+
+  .strip :focus-visible {
+    outline-color: var(--on);
+    outline-offset: -4px;
+  }
+
+  .strip__exit {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    padding-inline: var(--space-4);
+    margin-right: calc(-1 * var(--gutter));
+    background: var(--rust);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .strip__exit:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 1200px) {
+    .strip__exit {
+      margin-right: 0;
+    }
+  }
+
+  @media (max-width: 419.98px) {
+    .strip__more {
+      display: none;
+    }
+
+    .strip__exit {
+      padding-inline: var(--space-3);
+    }
+  }
+</style>
