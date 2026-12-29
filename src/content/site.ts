@@ -1,6 +1,18 @@
 // Single source for facts that appear on more than one page.
 // Change a fact here, never in page copy. Must match Google Business Profile,
 // Psychology Today and Headway exactly (name, address, phone).
+// Hours, the fee and the insurance list are the exception: Melissa edits those
+// at /keystatic, and they come from src/content/practice/*.json.
+
+import { fees, hours, insurance } from "./practice.ts";
+
+const price = `$${fees.amount}`;
+
+// Plans named in the Fees page description. One drops out if it leaves her list.
+const namedPlans = ["Aetna", "Anthem", "Cigna", "Optum", "UnitedHealthcare"].filter((name) =>
+  insurance.some((plan) => plan.startsWith(name)),
+);
+const network = namedPlans.length ? `${namedPlans.join(", ")} and more` : "many plans";
 
 export const site = {
   name: "Re-Frame Counseling",
@@ -32,13 +44,10 @@ export const site = {
     postalCode: "70002",
     country: "US",
   },
-  hours: [
-    { days: "Monday, Wednesday, and Friday", schemaDays: ["Monday", "Wednesday", "Friday"], opens: "09:00", closes: "15:00", display: "9 AM to 3 PM" },
-    { days: "Tuesday and Thursday", schemaDays: ["Tuesday", "Thursday"], opens: "13:00", closes: "20:00", display: "1 PM to 8 PM" },
-  ],
+  hours,
   serviceArea: "In person in Metairie (New Orleans metro) and by telehealth anywhere in Louisiana",
   sessionLength: "60 minutes",
-  fee: { amount: 150, display: "$150 per 60-minute session" },
+  fee: { amount: fees.amount, price, display: `${price} per 60-minute session` },
   booking: {
     label: "Book a free consultation",
     // Visually hidden inside every Book link, so screen readers hear that it leaves the site.
@@ -62,22 +71,7 @@ export const site = {
     full:
       "Re-Frame Counseling is not a crisis service, and email and messages are not monitored around the clock. If you’re in crisis or thinking about harming yourself, call 911, call or text 988 to reach the Suicide and Crisis Lifeline, call CopeLine at 211, or go to your nearest emergency room.",
   },
-  // Blue Cross Blue Shield plans stay off until her credentialing clears
-  // (expected end of February 2027). No Medicare or Medicaid.
-  insurance: [
-    "Aetna",
-    "Anthem",
-    "Anthem EAP - Expanded",
-    "Carelon Behavioral Health",
-    "Cigna and Evernorth",
-    "Curative",
-    "Optum",
-    "Oscar Health",
-    "Oxford",
-    "Providence Health Plan",
-    "Quest Behavioral Health",
-    "UnitedHealthcare UHC | UBH",
-  ],
+  insurance,
 } as const;
 
 export type PageEntry = {
@@ -103,7 +97,7 @@ export const pages: readonly PageEntry[] = [
     description: "Therapy for trauma and PTSD, sexual abuse, grief, anxiety, relationship issues, depression and life transitions in Metairie, LA." },
   { slug: "/fees-insurance", nav: "Fees & Insurance", placement: "header", launch: true,
     title: "Fees & Insurance | Re-Frame Counseling",
-    description: "$150 per 60-minute session, a sliding scale if eligible, and in-network with Aetna, Anthem, Cigna, Optum, UnitedHealthcare and more." },
+    description: `${price} per 60-minute session, a sliding scale if eligible, and in-network with ${network}.` },
   { slug: "/contact", nav: "Contact", placement: "header", launch: true,
     title: "Contact | Re-Frame Counseling, Metairie",
     description: "Text (504) 613-0063, email, or book a free 15-minute consultation. Office at 3200 N. Turnbull Dr., Metairie, LA 70002." },

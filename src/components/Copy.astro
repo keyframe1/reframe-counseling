@@ -1,0 +1,15 @@
+---
+// Wording Melissa edits at /keystatic. A blank line starts a new paragraph.
+// `inline` is for text that sits inside a paragraph in the MDX file.
+import { typographic, wording, type WordingKey } from "@/content/practice";
+
+interface Props {
+  name: WordingKey;
+  inline?: boolean;
+}
+const { name, inline = false } = Astro.props;
+const value = typographic(wording[name].trim());
+const paragraphs = value.split(/\n\s*\n/);
+---
+
+{inline ? value : paragraphs.map((p) => <p>{p}</p>)}

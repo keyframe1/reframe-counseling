@@ -19,11 +19,18 @@
     "@fontsource/josefin-sans": "^5.3.1",
     "@fontsource/jost": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
     "@vercel/analytics": "^2.0.1",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/react": "^7.1.11",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "satori": "^0.64.3",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3"

@@ -1,0 +1,31 @@
+---
+// Melissa's editor. A static page: she signs in with Keystatic Cloud, which
+// saves her changes to GitHub, so the site needs no server or keys of its own.
+// vercel.json sends every /keystatic/... address here and gives this page alone
+// a looser Content-Security-Policy. The script mounts React itself, because
+// Astro's client:only adds inline scripts that the policy blocks.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Edit the website | Re-Frame Counseling</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="editor"></div>
+    <noscript>The editor needs JavaScript turned on.</noscript>
+    <script>
+      import { createElement } from "react";
+      import { createRoot } from "react-dom/client";
+      import { makePage } from "@keystatic/astro/ui";
+      import config from "../../keystatic.config";
+
+      const root = document.getElementById("editor");
+      if (root) createRoot(root).render(createElement(makePage(config)));
+    </script>
+  </body>
+</html>
