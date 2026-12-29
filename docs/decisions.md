@@ -118,7 +118,7 @@ Copy to carry back into the Claude Doc: ages 13 and up, the topic order, EMDR-tr
 
 - **Keystatic Cloud, free plan.** Melissa signs in without a GitHub account, and the plan covers 3 people. GitHub sign-in would be free too, but she'd need an account with write access to the code.
 - **The editor is a static page, so the site still has no server.** In cloud mode the browser talks to Keystatic Cloud directly and the usual API routes only answer 404, so they and the Vercel adapter are left out. The page mounts React itself because Astro's `client:only` adds inline scripts, which the Content-Security-Policy blocks.
-- **A separate, looser policy for `/keystatic` only.** The editor needs inline styles and `api.keystatic.cloud`. Public pages keep the strict policy. Its Google Fonts request stays blocked; the editor falls back to a system font.
+- **A separate, looser policy for `/keystatic` only.** The editor needs inline styles, `api.keystatic.cloud`, and `raw.githubusercontent.com`, where it reads files directly because the repo is public. Public pages keep the strict policy. Its Google Fonts request stays blocked; the editor falls back to a system font.
 - **Six short screens instead of whole pages.** Melissa asked to change hours, insurance and wording. Full MDX editing would put layout tags in front of her and let a slip remove a required notice.
 - **Hours are set per day, from lists.** Days with matching hours are grouped on the page, and the structured data follows, so nobody types a time format.
 - **Checks in the form for Blue Cross, Medicare, Medicaid and "certified".** The message says why. Remove the Blue Cross part in `keystatic.config.ts` when credentialing clears.
