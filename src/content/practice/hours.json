@@ -20,7 +20,7 @@
     "closes": "15:00"
   },
   "saturday": {
-    "opens": "09:00",
+    "opens": "closed",
     "closes": "closed"
   },
   "sunday": {
